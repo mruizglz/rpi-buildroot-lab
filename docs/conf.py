@@ -24,7 +24,7 @@ version = '1.0'
 extensions = ['sphinx_simplepdf','sphinx_rtd_theme','myst_parser']
 
 templates_path = ['_templates']
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
+exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', 'diagrams/README.md']
 
 
 # -- Options for HTML output -------------------------------------------------

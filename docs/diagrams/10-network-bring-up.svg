@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 692" width="760" height="692" role="img" aria-label="At boot, S40network brings up every interface in /etc/network/interfaces">
+<title>At boot, S40network brings up every interface in /etc/network/interfaces</title>
+<defs><marker id="arrow-6b7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6B7280"/></marker></defs>
+<rect width="760" height="692" fill="#FFFFFF"/>
+<text x="24" y="32" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#1F2937">At boot, S40network brings up every interface in /etc/network/interfaces</text>
+<text x="24" y="52" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563">Lab 3: Ethernet only needs DHCP; Wi-Fi first needs firmware and wpa_supplicant</text>
+<rect x="230" y="72" width="300" height="50" rx="8" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="380" y="93" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">/etc/init.d/S40network</text>
+<text x="380" y="111" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">runs: ifup -a</text>
+<rect x="230" y="152" width="300" height="50" rx="8" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="380" y="173" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">/etc/network/interfaces</text>
+<text x="380" y="191" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">from the rootfs overlay, in git</text>
+<path d="M380 122 L380 152" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="40" y="248" width="300" height="50" rx="8" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="190" y="269" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">auto eth0</text>
+<text x="190" y="287" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">iface eth0 inet dhcp</text>
+<rect x="420" y="248" width="316" height="67" rx="8" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="578" y="269" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">auto wlan0</text>
+<text x="578" y="287" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">iface wlan0 inet dhcp</text>
+<text x="578" y="304" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">pre-up wpa_supplicant ...</text>
+<path d="M380 202 L380 222 L190 222 L190 248" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<path d="M380 202 L380 222 L578 222 L578 248" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="420" y="346" width="316" height="50" rx="8" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="578" y="367" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">brcmfmac driver + firmware</text>
+<text x="578" y="385" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">package brcmfmac-sdio-firmware-rpi</text>
+<rect x="420" y="428" width="316" height="67" rx="8" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="578" y="449" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">wpa_supplicant</text>
+<text x="578" y="467" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">joins the network listed in</text>
+<text x="578" y="484" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">/etc/wpa_supplicant.conf</text>
+<path d="M578 315 L578 346" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<path d="M578 396 L578 428" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="40" y="520" width="340" height="50" rx="8" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="210" y="541" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">udhcpc gets an IP address</text>
+<text x="210" y="559" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">check: ip addr, ping &lt;PC address&gt;</text>
+<path d="M190 298 L190 520" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<path d="M578 495 L578 545 L380 545" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="24" y="596" width="712" height="50" rx="8" fill="#FDECEC" stroke="#C62828" stroke-width="1.25"/>
+<text x="36" y="617" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">Wi-Fi password</text>
+<text x="36" y="635" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" xml:space="preserve">wpa_supplicant.conf holds it: the file is in .gitignore, never commit it.</text>
+<rect x="24" y="664" width="16" height="12" rx="3" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="46" y="674" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Runs on the Raspberry Pi</text>
+<rect x="216.25" y="664" width="16" height="12" rx="3" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="238.25" y="674" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Tracked in git</text>
+<rect x="341.10546875" y="664" width="16" height="12" rx="3" fill="#FDECEC" stroke="#C62828" stroke-width="1.25"/>
+<text x="363.105" y="674" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Common mistake</text>
+</svg>

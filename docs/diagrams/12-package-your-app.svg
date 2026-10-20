@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 616" width="760" height="616" role="img" aria-label="A package recipe puts your program inside the image">
+<title>A package recipe puts your program inside the image</title>
+<defs><marker id="arrow-6b7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6B7280"/></marker></defs>
+<rect width="760" height="616" fill="#FFFFFF"/>
+<text x="24" y="32" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#1F2937">A package recipe puts your program inside the image</text>
+<text x="24" y="52" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563">Lab 5: a recipe in br2-external turns src/accel-mpu into /usr/bin/accel-mpu</text>
+<rect x="24" y="72" width="236" height="50" rx="8" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="142" y="93" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">src/accel-mpu/</text>
+<text x="142" y="111" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">main.c, Makefile (Lab 1)</text>
+<rect x="24" y="136" width="236" height="50" rx="8" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="142" y="157" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">package/.../Config.in</text>
+<text x="142" y="175" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">adds the menu entry</text>
+<rect x="24" y="200" width="236" height="50" rx="8" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="142" y="221" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">package/.../accel-mpu.mk</text>
+<text x="142" y="239" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">how to build, install</text>
+<rect x="24" y="264" width="236" height="50" rx="8" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="142" y="285" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">upm_rpi4_defconfig</text>
+<text x="142" y="303" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">BR2_PACKAGE_ACCEL_MPU=y</text>
+<line x1="260" y1="97" x2="280" y2="97" stroke="#6B7280" stroke-width="1.5"/>
+<line x1="260" y1="161" x2="280" y2="161" stroke="#6B7280" stroke-width="1.5"/>
+<line x1="260" y1="225" x2="280" y2="225" stroke="#6B7280" stroke-width="1.5"/>
+<line x1="260" y1="289" x2="280" y2="289" stroke="#6B7280" stroke-width="1.5"/>
+<line x1="280" y1="97" x2="280" y2="289" stroke="#6B7280" stroke-width="1.5"/>
+<rect x="306" y="72" width="236" height="242" rx="10" fill="#E8F0FB" fill-opacity="0.45" stroke="#2F6DB5" stroke-width="1.5"/>
+<text x="318" y="94" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="14" fill="#2F6DB5" font-weight="bold" xml:space="preserve">make</text>
+<rect x="318" y="104" width="212" height="50" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="424" y="125" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">1. extract</text>
+<text x="424" y="143" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">copies src/ to build/</text>
+<rect x="318" y="174" width="212" height="50" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="424" y="195" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">2. build</text>
+<text x="424" y="213" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">your Makefile, with $CC</text>
+<rect x="318" y="244" width="212" height="50" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="424" y="265" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">3. install</text>
+<text x="424" y="283" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">into output/target/</text>
+<path d="M280 193 L306 193" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<path d="M424 154 L424 174" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<path d="M424 224 L424 244" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="566" y="236" width="170" height="67" rx="8" fill="#F4F4F5" stroke="#6B7280" stroke-width="1.25"/>
+<text x="651" y="257" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">output/target/</text>
+<text x="651" y="275" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">/usr/bin/accel-mpu</text>
+<text x="651" y="292" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">/etc/init.d/S99accel</text>
+<rect x="566" y="104" width="170" height="67" rx="8" fill="#F4F4F5" stroke="#6B7280" stroke-width="2"/>
+<text x="651" y="125" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">sdcard.img</text>
+<text x="651" y="143" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">S99accel starts</text>
+<text x="651" y="160" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">it at boot</text>
+<path d="M530 269 L566 269" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<path d="M651 236 L651 171" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="24" y="336" width="712" height="220" rx="8" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.25"/>
+<text x="36" y="357" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">accel-mpu.mk: the whole recipe</text>
+<text x="36" y="375" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">ACCEL_MPU_VERSION = 1.0</text>
+<text x="36" y="392" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">ACCEL_MPU_SITE = $(BR2_EXTERNAL_UPM_RPI_PATH)/../src/accel-mpu</text>
+<text x="36" y="409" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">ACCEL_MPU_SITE_METHOD = local</text>
+<text x="36" y="426" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">define ACCEL_MPU_BUILD_CMDS</text>
+<text x="36" y="443" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">    $(MAKE) $(TARGET_CONFIGURE_OPTS) -C $(@D)</text>
+<text x="36" y="460" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">endef</text>
+<text x="36" y="477" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">define ACCEL_MPU_INSTALL_TARGET_CMDS</text>
+<text x="36" y="494" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">    $(INSTALL) -D -m 0755 $(@D)/accel-mpu $(TARGET_DIR)/usr/bin/accel-mpu</text>
+<text x="36" y="511" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">    $(INSTALL) -D -m 0755 $(ACCEL_MPU_PKGDIR)/S99accel $(TARGET_DIR)/etc/init.d/S99accel</text>
+<text x="36" y="528" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">endef</text>
+<text x="36" y="545" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">$(eval $(generic-package))</text>
+<rect x="24" y="588" width="16" height="12" rx="3" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="46" y="598" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Tracked in git</text>
+<rect x="148.85546875" y="588" width="16" height="12" rx="3" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="170.855" y="598" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Runs on the host PC (Ubuntu VM)</text>
+<rect x="388.68359375" y="588" width="16" height="12" rx="3" fill="#F4F4F5" stroke="#6B7280" stroke-width="1.25"/>
+<text x="410.684" y="598" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Generated file (not in git)</text>
+</svg>
