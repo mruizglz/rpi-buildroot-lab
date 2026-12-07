@@ -1,4 +1,5 @@
 name: documentation
+
 on: [push, pull_request, workflow_dispatch]
 
 permissions:
@@ -6,7 +7,9 @@ permissions:
 
 jobs:
   docs:
-    runs-on: ubuntu-latest
+    # Pinned: on the ubuntu-26.04 image (ubuntu-latest since late 2026)
+    # weasyprint segfaults while building the PDF; ubuntu-24.04 works.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -21,7 +24,8 @@ jobs:
             "sphinx==8.2.3" \
             "sphinx_rtd_theme==3.0.2" \
             "myst_parser==4.0.1" \
-            "sphinx-simplepdf==1.7.0"
+            "sphinx-simplepdf==1.7.0" \
+            "weasyprint==70.0"
 
       - name: Sphinx build (HTML)
         run: |
@@ -30,9 +34,12 @@ jobs:
       - name: Sphinx build (PDF)
         run: |
           sphinx-build -M simplepdf docs _build
+          # sphinx-simplepdf only warns when weasyprint crashes: fail here,
+          # where the cause is, instead of in the upload step
+          ls _build/simplepdf/*.pdf > /dev/null 2>&1 || { echo "::error::No PDF was produced (see weasyprint errors above)"; exit 1; }
           # Put the generated PDF into the HTML tree so it gets published
           mkdir -p _build/html/downloads
-          cp -v _build/simplepdf/*.pdf _build/html/downloads/ || true
+          cp -v _build/simplepdf/*.pdf _build/html/downloads/
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
