@@ -44,8 +44,9 @@ In a Terminal window execute the following commands:
    # change the directory to the folder where `build` directory is 
    $ cd ./build/host
    $ source environment-setup
-   # run eclipse in the same terminal. In this case eclipse is available in your ubuntu user folder
-   $ /home/ubuntu/eclipse/cpp-2024-09/eclipse/eclipse &
+   # run eclipse in the same terminal. Use the path where Eclipse is installed
+   # in your VM, for example ~/eclipse/<release>/eclipse/eclipse
+   $ ~/eclipse/<release>/eclipse/eclipse &
    
 
 The **environment-setup** file contains the code listed below.

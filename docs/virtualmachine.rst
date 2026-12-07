@@ -6,11 +6,11 @@ Download VMware Workstation Player.
 
 The software can be downloaded from this `link <https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware+Workstation+Pro>`_. Follow the instructions to set up the application on your computer.
 
-Installing Ubuntu 24.04.01 LTS as a virtual machine.
+Installing Ubuntu 24.04 LTS as a virtual machine.
 -------------------------------------------------
 
 .. note::
-   It is mandatory to install Ubuntu 24.04.01 LTS version. Use this link to download it
+   It is mandatory to install Ubuntu 24.04 LTS (its latest point release). Use this link to download it
    `http://ftp.rediris.es/sites/releases.ubuntu.com/noble <http://ftp.rediris.es/sites/releases.ubuntu.com/noble>`_ 
    
 
@@ -48,24 +48,30 @@ packages that would be installed (see :numref:`synaptic`).
 
    Synaptic window
 
-Installing putty
-----------------
+Installing the serial terminal programs
+---------------------------------------
 
 You need to execute:
 
--  sudo apt-get install putty
+.. code-block:: bash
+
+   $ sudo apt-get install picocom putty
+   $ sudo usermod -aG dialout $USER
+
+The second command gives your user access to the serial ports, so the
+terminal programs do not need `sudo`. Log out and log in again to apply it.
 
 Installing packages for supporting Buildroot.
 ---------------------------------------------
 
 Using buildroot requires some software packages that have to be
-installed in the VM. These are listed in this link
-http://buildroot.uclibc.org/downloads/manual/manual.html#requirement.
-You need to install at least:
+installed in the VM. These are listed in the
+`Buildroot manual <https://buildroot.org/downloads/manual/manual.html#requirement>`_.
+Install them with:
 
-- build-essential
-- git
-- libncurses-dev
+.. code-block:: bash
+
+   $ sudo apt-get install build-essential git libncurses-dev file wget cpio unzip rsync bc
 
 Installing packages supporting Eclipse
 --------------------------------------
