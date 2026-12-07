@@ -23,7 +23,7 @@ Document Overview
 This document describes the steps to develop an embedded Linux-based
 system using the Raspberry PI board. The document has been specifically
 written to use a Raspberry Pi 4 Model B, based on the Broadcom BCM2711
-processor (four ARM Cortex-A72 cores). All the software elements used have a GPL license.
+processor (four :term:`ARM` Cortex-A72 cores). All the software elements used have a :term:`GPL` license.
 
 .. note:: 
    The time necessary to  complete all the tutorial steps is approximately 8 hours.    
@@ -35,7 +35,7 @@ at [RD1]
 
 .. important::
 
-   **Your host PC.** In the laboratory you work on Ubuntu 24.04 LTS, in one
+   **Your host PC.** In the laboratory you work on Ubuntu 24.04 :term:`LTS`, in one
    of two ways:
 
    - **Ubuntu installed on the lab PC.** You start the PC in Ubuntu and work
@@ -71,17 +71,17 @@ Elements needed for the execution of these LABS
 
 In order to execute this lab properly, you need the following elements:
 
-1. A host PC with Ubuntu 24.04 LTS and all the software packages
+1. A :term:`host PC` with Ubuntu 24.04 LTS and all the software packages
    installed: the lab PC with Ubuntu, or the Ubuntu virtual machine
    available on the Desktop of the lab PC. The virtual machine runs in
    VMware Workstation Player 17.6.1 or above, already installed on the lab
    PC. To prepare your own virtual machine, for example on your laptop,
    follow :doc:`virtualmachine`.
 
-2. Your git repository for the course, cloned on the host PC in
+2. Your git :term:`repository` for the course, cloned on the host PC in
    ``~/Documents/rpi``.
 
-3. A Raspberry Pi, accessories and a USB cable are available at the
+3. A Raspberry Pi, accessories and a :term:`USB` cable are available at the
    laboratory.
 
 4. Basic knowledge of Linux commands.
@@ -104,7 +104,7 @@ Starting Ubuntu
    :height: 8cm
    :align: center
 
-   Main screen of VMware player with some VM available to be executed
+   Main screen of VMware player with some :term:`VM` available to be executed
     
     
 .. figure:: rpi/media/image5.png
@@ -142,8 +142,8 @@ install it in Ubuntu).
 Configuring Buildroot for RPI4
 ------------------------------
 
-Buildroot is a tool that generates an embedded Linux system on your PC; that
-system is then installed on the target, the Raspberry Pi. You do not download
+:term:`Buildroot` is a tool that generates an embedded Linux system on your PC; that
+system is then installed on the :term:`target`, the Raspberry Pi. You do not download
 Buildroot: it is already in the git repository you cloned at the start of the
 course, together with a starting configuration for the Raspberry Pi 4. Every
 change you make to the configuration is saved in the repository, so you can
@@ -168,7 +168,7 @@ The ``README.md`` file of the repository describes all of them.
      - Contents
    * - ``buildroot/``
      - Buildroot 2025.02.20, the Long Term Support release used in this
-       course. It is a git submodule: a fixed version of another repository
+       course. It is a git :term:`submodule`: a fixed version of another repository
        inside yours. **Never edit it.**
    * - ``br2-external/``
      - Your Buildroot customisation. Buildroot calls a folder like this a
@@ -179,7 +179,7 @@ The ``README.md`` file of the repository describes all of them.
    * - ``br2-external/board/upm-rpi4/``
      - Files for your board: ``config.txt`` for the boot partition,
        ``post-build.sh``, and ``rootfs-overlay/`` (files copied as they are
-       into the root filesystem)
+       into the :term:`root filesystem`)
    * - ``output/``
      - Created by Buildroot. It is **not** saved in git: it can always be
        rebuilt from what is in git
@@ -261,7 +261,7 @@ bar, and open a menu or a text field with Enter.
    Buildroot setup screen.
 
 The starting configuration already sets the processor (Cortex-A72, 64 bits),
-the toolchain, the Raspberry Pi kernel, the firmware, the filesystem type and
+the :term:`toolchain`, the Raspberry Pi :term:`kernel`, the :term:`firmware`, the filesystem type and
 the host utilities. Change the options in :numref:`options-to-change` and
 leave the rest with their values.
 
@@ -318,7 +318,7 @@ leave the rest with their values.
      ``br2-external/board/upm-rpi4/post-build.sh`` from your repository.
    - *Path to a file stored as boot/config.txt* is
      ``br2-external/board/upm-rpi4/config.txt``. To change ``config.txt``,
-     edit that file and commit it.
+     edit that file and :term:`commit` it.
 
    If you point these options to files inside ``buildroot/``, your changes
    to those files are not saved in your repository.
@@ -376,7 +376,7 @@ and ``-`` is the value you replaced (press ``q`` to exit):
     +BR2_TARGET_ROOTFS_EXT2_SIZE="400M"
 
 ``BR2_TARGET_GENERIC_HOSTNAME`` disappears because ``buildroot`` is the
-default value, and the defconfig only keeps values that differ from the
+default value, and the :term:`defconfig` only keeps values that differ from the
 defaults.
 
 If a line shows a change you did not intend, go back to ``output``, run
@@ -550,7 +550,7 @@ everything that was on the card.
 
 .. seealso::
 
-    `gparted` shows the two partitions written on the card (FAT32 boot and ext4 root filesystem).
+    `gparted` shows the two partitions written on the card (:term:`FAT32` boot and ext4 root filesystem).
 
 .. _sec-booting:
 
@@ -561,7 +561,7 @@ Booting the Raspberry Pi.
 functionalities, interfaces, and connectors are explained in the ref
 [RD2]. The fundamental connection requires:
 
-a) To connect a USB to RS232 adapter (provided) to the raspberry-pi
+a) To connect a USB to :term:`RS232` adapter (provided) to the raspberry-pi
    expansion header (see  :numref:`conn`, and :numref:`fdti`). This adapter provides the
    serial line interface as a console in the Linux host operating
    system.
@@ -620,13 +620,13 @@ adapter.
 
 
 The booting process of the Raspberry Pi `BCM2711 <https://www.raspberrypi.com/documentation/computers/processors.html#bcm2711>`_ processor is depicted
-in :numref:`RPIBoot`. Take into account that this System On Chip (SoC), the
+in :numref:`RPIBoot`. Take into account that this System On Chip (:term:`SoC`), the
 BCM2711, contains two different processors: a :term:`GPU` and an ARM
-CPU. The GPU starts first and runs closed Broadcom firmware, whose source
+:term:`CPU`. The GPU starts first and runs closed Broadcom firmware, whose source
 code is not available:
 
-1. A boot ROM inside the BCM2711 loads the bootloader stored in the SPI
-   EEPROM of the board. (The Raspberry Pi 3 used *bootcode.bin* on the SD
+1. A boot :term:`ROM` inside the BCM2711 loads the bootloader stored in the :term:`SPI`
+   EEPROM of the board. (The Raspberry Pi 3 used *bootcode.bin* on the :term:`SD`
    card instead; the Raspberry Pi 4 does not use that file.)
 
 2. The EEPROM bootloader finds the FAT boot partition of the microSD card
@@ -648,7 +648,7 @@ code is not available:
 
    Booting process for BCM2711 processor in the raspberry-pi.
 
-The config.txt file contains essential information to boot the Linux OS
+The config.txt file contains essential information to boot the Linux :term:`OS`
 and perform the configuration of different hardware elements (look at
 the official `config.txt documentation <https://www.raspberrypi.com/documentation/computers/config_txt.html>`_
 and check the meaning of the different configuration parameters). Verify the content of the config.txt file
@@ -757,7 +757,7 @@ the username *root* (password in case you have configured it), and the Linux she
 
 .. tip::
 
-    **[DHCP Server]:** The DHCP server providing the IP address  to the RPI should be active in your network. In the UPM ETSIST labs, there is no cabled network, only WIFI. If you are using the RPI at home, the DHCP server is running in your router. The method used to assing IP addresses is different from one manufactures to others. If you want to know the IP address assigned, you have two options: use a serial cable connected to the RPI (`ip addr` command) or check the router status web page and display the table of the DHCP clients connected. Looking for the MAC in the list, you will obtain the IP address.         
+    **[DHCP Server]:** The :term:`DHCP` server providing the :term:`IP` address  to the RPI should be active in your network. In the UPM ETSIST labs, there is no cabled network, only WIFI. If you are using the RPI at home, the DHCP server is running in your router. The method used to assing IP addresses is different from one manufactures to others. If you want to know the IP address assigned, you have two options: use a serial cable connected to the RPI (`ip addr` command) or check the router status web page and display the table of the DHCP clients connected. Looking for the :term:`MAC` in the list, you will obtain the IP address.         
 
 
 Check the version of your image
@@ -774,7 +774,7 @@ from:
     DATE=2026-02-16T10:42Z
 
 The ``post-build.sh`` script of your repository writes this file during the
-build. ``lab1-1-g1a2b3c4`` means: one commit after the tag ``lab1``, commit
+build. ``lab1-1-g1a2b3c4`` means: one commit after the :term:`tag` ``lab1``, commit
 ``1a2b3c4``. If it ends in ``-dirty``, the image was built with changes that
 were not committed. :numref:`fig-traceability` explains how to go back from
 an image to its commit.
@@ -922,7 +922,7 @@ d. Create the Wi-Fi configuration file. From the folder of your repository,
       $ cp wpa_supplicant.conf.example wpa_supplicant.conf
 
    Edit ``wpa_supplicant.conf`` with the network values (ask the professors
-   for the SSID and the password). You can define as many Wi-Fi networks as
+   for the :term:`SSID` and the password). You can define as many Wi-Fi networks as
    you want, one ``network`` block each:
 
 .. code-block:: bash

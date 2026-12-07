@@ -1,5 +1,5 @@
-Preparing the VMware Ubuntu Virtual Machine.
-============================================
+Appendix A. Preparing the Ubuntu virtual machine
+================================================
 
 You only need this chapter if you work in an Ubuntu virtual machine that you
 prepare yourself, for example on your own laptop. In the laboratory, the lab
@@ -14,7 +14,7 @@ Installing Ubuntu 24.04 LTS as a virtual machine.
 -------------------------------------------------
 
 .. note::
-   It is mandatory to install Ubuntu 24.04 LTS (its latest point release). Use this link to download it
+   It is mandatory to install Ubuntu 24.04 :term:`LTS` (its latest point release). Use this link to download it
    `http://ftp.rediris.es/sites/releases.ubuntu.com/noble <http://ftp.rediris.es/sites/releases.ubuntu.com/noble>`_ 
    
 
@@ -22,7 +22,7 @@ The first step is to download Ubuntu. You will download an
 ISO image with this Linux operating System. Run WMware player and install
 Ubuntu using the VMWare player instructions. Select the *Typical* configuration and 
 reserve at least 100G/150G for the hard disk.
-In the hardware configuration select 8GByte of RAM, if possible 4 processors, and the USB 3.1 support.
+In the hardware configuration select 8GByte of :term:`RAM`, if possible 4 processors, and the :term:`USB` 3.1 support.
 The installation time will be half an hour, more or less, depending on
 your computer. Moving a virtual machine from one computer to another is
 a time-consuming task; therefore, take this into account to minimize the
@@ -69,7 +69,7 @@ Installing packages for supporting Buildroot.
 ---------------------------------------------
 
 Using buildroot requires some software packages that have to be
-installed in the VM. These are listed in the
+installed in the :term:`VM`. These are listed in the
 `Buildroot manual <https://buildroot.org/downloads/manual/manual.html#requirement>`_.
 Install them with:
 

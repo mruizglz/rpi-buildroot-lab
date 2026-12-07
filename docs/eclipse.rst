@@ -4,7 +4,7 @@ Using the integrated development environment Eclipse/CDT
 Eclipse IDE for C/C++ developers
 --------------------------------
 
-The Eclipse IDE CDT is installed on the host PC (the lab PC with Ubuntu or
+The Eclipse :term:`IDE` :term:`CDT` is installed on the :term:`host PC` (the lab PC with Ubuntu or
 the Ubuntu virtual machine). You can execute
 it running eclipse in a window terminal.
 
@@ -13,7 +13,7 @@ Cross-Compiling applications using Eclipse
 
 How will a program be compiled and linked? Remember that we are developing cross
 applications. We are developing and compiling the code in a Linux x86_64
-architecture, and we are executing it on an ARM one (see :numref:`crosstoolschain`).
+architecture, and we are executing it on an :term:`ARM` one (see :numref:`crosstoolschain`).
 
 
 .. figure:: rpi/media/cross-toolchain.jpg
@@ -24,8 +24,8 @@ architecture, and we are executing it on an ARM one (see :numref:`crosstoolschai
 
    Cross Toolchain. Figure copied from “Free Electrons” training materials (http://free-electrons.com/training/)
 
-The first question is where the cross-compiler and other cross-tools are
-located. The answer is this: in the folder `output/host/usr/bin` of your repository. If you
+The first question is where the :term:`cross-compiler` and other cross-tools are
+located. The answer is this: in the folder `output/host/usr/bin` of your :term:`repository`. If you
 inspect this folder's content, you can see the entire compiling,
 linking, and debugging tools (see :numref:`crosstools`). These programs are executed
 in your x86_64 computer, but they generate code for the ARM processor.
@@ -264,7 +264,7 @@ project (remove the executable and objects) with *Clean*.
 Moving the binary to the target
 -------------------------------
 
-In order to copy the executable to the target, you have different
+In order to copy the executable to the :term:`target`, you have different
 options. You can use the Linux application called `scp` or other similar
 applications. In our case, we are going to use the “Other Locations….”
 utility included in the nautilus explorer ( :numref:`scp` ). Specify in Server Address `ssh://<ip address>`
@@ -314,7 +314,7 @@ Application*. You need to complete the different tabs available in this
 window. The first one is the main tab (see Fig. 33). You need to
 configure here the path to the C/C++ application to be debugged, the
 project name, the connection with the target (you will need to create a
-new one using the IP address of your RPI), the remote path where your
+new one using the :term:`IP` address of your RPI), the remote path where your
 executable file will be downloaded, and the mode for the debugging
 (Automatic Remote Debugging Launcher). Secondly, in the argument tab,
 you can specify the arguments of your executable program. It is very
@@ -332,7 +332,7 @@ rights in this folder).
 In the debugger window you need to configure the path of your cross gdb
 application. Remember that we are working with a cross-compiler, cross
 debugging. Therefore, you need to provide here the correct path of your
-gdb. The GDB command file (.gdbinit) must be specified, providing a path
+gdb. The :term:`GDB` command file (.gdbinit) must be specified, providing a path
 with an empty file. In the Gdbserver settings tab, you need to provide
 the path to the gdbserver in the target and the TCP/IP port used (by
 default 2345).

@@ -3,7 +3,7 @@ Getting started with RPI
 
 This document describes the essential steps students have to follow to
 boot the Raspberry Pi with a Linux-based distribution such as Raspberry
-PI OS. After performing the operating system installation, the student
+PI :term:`OS`. After performing the operating system installation, the student
 must investigate the software tools installed and their potential.
 Finally, the student must implement a software application that measures
 3D acceleration using a transducer. The following variants of
@@ -59,9 +59,9 @@ Follow the steps below to install the Raspbian Operating System:
    4) Now, set the device hostname (see :numref:`imagerhostname`).
    5) Then, set the localisation options (see :numref:`imagerlocalisation`). Set the keyboard to your language.
    6) Next, set the user configuration (see :numref:`imageruser`). Set the username to **rpi-student** and the password to **rpi**.
-   7) Now, set the WiFi configuration (see :numref:`imagerwifi`). Set the SSID to **RPI** and the password that your instructor gives you in class.
-   8) Enable SSH so you can connect remotely to the RPI (see :numref:`imagerssh`).
-   9) Finally, write the image to the SD card (see :numref:`imagerwrite`).
+   7) Now, set the WiFi configuration (see :numref:`imagerwifi`). Set the :term:`SSID` to **RPI** and the password that your instructor gives you in class.
+   8) Enable :term:`SSH` so you can connect remotely to the RPI (see :numref:`imagerssh`).
+   9) Finally, write the image to the :term:`SD` card (see :numref:`imagerwrite`).
 
 .. warning::
    **[VERY IMPORTANT]:** Confirm the destination device where the image is burned because this information is not recoverable.
@@ -150,7 +150,7 @@ Setting up the Raspberry Pi
 We need to interact with the Raspberry Pi for the activities described
 in this document. There are three ways to establish this interaction:
 
--  The easiest one is connecting an HDMI monitor, a USB keyboard, and a
+-  The easiest one is connecting an HDMI monitor, a :term:`USB` keyboard, and a
    USB mouse. This configuration allows us to use the Raspberry Pi as we
    would with a regular computer. Once the RPI is booted, we can set the
    WiFi connections and other settings such as enable the use of a
@@ -161,10 +161,10 @@ in this document. There are three ways to establish this interaction:
    is known as headless start (use the `rpi-student` login). 
 
    The Raspberry Pi must be connected to the same network as your
-   computer. First, you need to discover the Raspberry Pi IP address
+   computer. First, you need to discover the Raspberry Pi :term:`IP` address
    (see the section `Discovering the RPI IP address`_).
 
--  Use the serial USB-TTL cable that you need to connect to the GPIO
+-  Use the serial USB-TTL cable that you need to connect to the :term:`GPIO`
    expansion connector. This requires first to enable the serial line in
    the Raspberry PI OS using the `raspi-config <https://www.raspberrypi.com/documentation/computers/configuration.html#list-of-options>`_ tool.
    The connection of the USB-TTL cable is depicted in :numref:`rpiwithconnector`.
@@ -176,7 +176,7 @@ in this document. There are three ways to establish this interaction:
    :height: 8cm
    :align: center
 
-   Detail of expansion connector highlighting the USB-TTL RS232
+   Detail of expansion connector highlighting the USB-TTL :term:`RS232`
 
 
 .. note::
@@ -199,7 +199,7 @@ Reviewing the SD card content
      **[VERY IMPORTANT]:** This is the partition used by Raspberry to make the necessary hardware configuration before starting the operating system. Beware of not    deleting or modifying files other than those described in this  manual, or the Raspberry may not boot.  
 
 
-3) List the content of the boot partition (FAT32) and identify the files
+3) List the content of the boot partition (:term:`FAT32`) and identify the files
    as in :numref:`usdcardfat` (Ubuntu Linux).
 
 .. figure:: rpi/media/usdcardfat.png
@@ -236,7 +236,7 @@ a) Use an `IP Scanner utility <https://www.softperfect.com/products/networkscann
    Raspberry Pi as they use the hostname "raspberrypi.local" by default.
    This tool cannot be used at the UPM lab.
    
-b) If you know your Raspberry Pi MAC address, you can set the DHCP
+b) If you know your Raspberry Pi :term:`MAC` address, you can set the :term:`DHCP`
    server to assign a static IP to the Raspberry Pi MAC. This is
    typically done in the router configuration. Please, consider that
    Ethernet and WiFi ports have different MAC addresses. In the
@@ -275,7 +275,7 @@ The student must investigate functions and commands and implement a C
 program to get the following requirements:
 
 1. Show the values of the 3-axis acceleration obtained from the MPU-6000
-   I2C sensor.
+   :term:`I2C` sensor.
 
 2. The measurement readings are shown every 3 seconds.
 

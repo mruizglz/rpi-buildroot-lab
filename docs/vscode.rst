@@ -2,9 +2,9 @@ Using Visual Studio Code for Raspberry Pi Development
 ========================================================
 
 VSCode is one of the most popular code editors available today. This guide will help you set up VSCode
-for developing applications for Raspberry Pi. First, we will setup the IDE for remote development on the 
+for developing applications for Raspberry Pi. First, we will setup the :term:`IDE` for remote development on the 
 Raspberry Pi, and then we will configure it for cross-compiling applications for our custom embedded Linux
-system built with Buildroot.
+system built with :term:`Buildroot`.
 
 Installing VSCode in Ubuntu
 ----------------------------
@@ -57,9 +57,9 @@ A window should pop up with the VSCode interface (see :numref:`vscode`).
 Setting up VSCode for Remote Development
 --------------------------------------
 Now we are going to set up VSCode for remote development on the Raspberry Pi. In this case we will be able to
-edit, compile and debug applications on the Raspberry Pi from the VSCode running on our host machine (the Ubuntu host PC).
+edit, compile and debug applications on the Raspberry Pi from the VSCode running on our host machine (the Ubuntu :term:`host PC`).
 In this use case, **we will not be cross-compiling applications**, but compiling then natively on the Raspberry Pi. This is possible
-because the Raspberry Pi OS that we installed on the Pi includes all the necessary development tools.
+because the Raspberry Pi :term:`OS` that we installed on the Pi includes all the necessary development tools.
 
 Installing the Remote - SSH Extension
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -73,7 +73,7 @@ by Microsoft (see :numref:`vscoderemotessh`).
    :height: 6cm
    :align: center
 
-   Remote - SSH extension installation
+   Remote - :term:`SSH` extension installation
 
 This extension allows us to open remote folders and files on any remote machine with SSH access and work with them 
 just as if they were on our local machine.
@@ -99,7 +99,7 @@ Next, select *Add New SSH Host...* and add the SSH connection command to connect
     ssh <username>@<raspberry_pi_ip_address>
 
 Replace ``<username>`` with the username (**rpi-student**) you use to log in to the Raspberry Pi and 
-``<raspberry_pi_ip_address>`` with the IP address of your Raspberry Pi.
+``<raspberry_pi_ip_address>`` with the :term:`IP` address of your Raspberry Pi.
 After adding the SSH command, you will be prompted to select the SSH configuration file to update. Select the default option
 (*~/.ssh/config*). This will add the Raspberry Pi connection details to the SSH configuration file.
 
@@ -367,7 +367,7 @@ In this section we will see how to set up VSCode for cross-compiling application
 
 .. important::
 
-    This section assumes that you have already generated the custom embedded Linux image as well as the cross-compile toolchain.
+    This section assumes that you have already generated the custom embedded Linux image as well as the cross-compile :term:`toolchain`.
 
 In this case we will be running VSCode on the host machine (the Ubuntu host PC) and we will use the buildroot-generated cross-compile 
 toolchain to compile applications for the Raspberry Pi. We will copy the compilated applications to the Raspberry Pi 
@@ -458,8 +458,8 @@ Now, lets configure the tasks that tell VSCode how to build and deploy our appli
 This configuration defines the following tasks:
 
 - ``Build``: This task builds the application using the Buildroot-generated toolchain. First, it **sources the Buildroot environment setup script to set up the necessary environment variables for cross-compilation**, and then it uses the Makefile to build the application.
-- ``Deploy``: This task deploys the compiled application to the Raspberry Pi. It does so by first removing any existing executable with the same name on the Raspberry Pi and then copying the new executable using SCP (using the SSH protocol).
-- ``Start GDBServer``: This task starts a GDB server on the Raspberry Pi to allow remote debugging.
+- ``Deploy``: This task deploys the compiled application to the Raspberry Pi. It does so by first removing any existing executable with the same name on the Raspberry Pi and then copying the new executable using :term:`SCP` (using the SSH protocol).
+- ``Start GDBServer``: This task starts a :term:`GDB` server on the Raspberry Pi to allow remote debugging.
 - ``Kill GDBServer on Target``: This task kills any running GDB server on the Raspberry Pi.
 
 Now, we need to configure the debug configuration to allow debugging the application running on the Raspberry Pi. Create a file named *launch.json* inside the *.vscode* folder and add the following content:
@@ -499,7 +499,7 @@ This defines a debug configuration named **Debug on Target** that uses the GDB s
 Some important fields in this configuration are:
 
 - ``program``: The name of the executable file to debug.
-- ``miDebuggerPath``: The path to the GDB executable on the host machine (the Buildroot-generated GDB). Remember that we are debugging from an x86_64 machine an application running on an ARM machine, so we need to use the Buildroot-generated GDB that supports cross-debugging.
+- ``miDebuggerPath``: The path to the GDB executable on the host machine (the Buildroot-generated GDB). Remember that we are debugging from an x86_64 machine an application running on an :term:`ARM` machine, so we need to use the Buildroot-generated GDB that supports cross-debugging.
 - ``miDebuggerServerAddress``: The address of the GDB server running on the Raspberry Pi (IP address and port).
 - ``preLaunchTask``: The task to run before starting the debug session (in this case, we start the GDB server, which also builds and deploys the application).
 
@@ -508,7 +508,7 @@ Some important fields in this configuration are:
     You can customize this debug configuration to fit your needs, e.g. by adding arguments to the application (use the "args" field), setting environment variables ("environment" field), etc.
 
 This is enough configuration to allow us to build, deploy and debug our application. However, you may have noticed that
-VSCode reports errors in the source code because it cannot find the header files and libraries for our target system.
+VSCode reports errors in the source code because it cannot find the header files and libraries for our :term:`target` system.
 To fix this, and get proper code completion and error checking, we need to configure the C/C++ extension to use the Buildroot sysroot.
 To do this, create a file named *c_cpp_properties.json* inside the *.vscode* folder and add the following content:
 
@@ -545,7 +545,7 @@ To do this, create a file named *c_cpp_properties.json* inside the *.vscode* fol
 This tells the C/C++ extension to use the Buildroot sysroot for code completion and error checking. The most important fields are:
 
 - ``includePath``: This field specifies the include paths for header files. We add the Buildroot sysroot include directory to the include path.
-- ``compilerPath``: This field specifies the path to the compiler to use for code analysis. We set it to the Buildroot-generated cross-compiler.
+- ``compilerPath``: This field specifies the path to the compiler to use for code analysis. We set it to the Buildroot-generated :term:`cross-compiler`.
 - ``compilerArgs``: This field allows us to specify additional arguments to pass to the compiler for code analysis. We use it to specify the sysroot to use for code analysis.
 
 At this point your VSCode project should look like shown in figure :numref:`vscodecrossproject`.

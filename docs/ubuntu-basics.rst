@@ -3,7 +3,7 @@
 Ubuntu, the terminal and git (Lab 0)
 ====================================
 
-In this course you work on a PC with Ubuntu 24.04 LTS: the lab PC with
+In this course you work on a PC with Ubuntu 24.04 :term:`LTS`: the lab PC with
 Ubuntu, or an Ubuntu virtual machine. This document calls it *the host PC*.
 Almost everything is done by typing commands in a terminal, and every piece
 of work is saved with git.
@@ -11,6 +11,12 @@ of work is saved with git.
 This chapter explains the basic use of Ubuntu, the terminal and git, and ends
 with the first lab exercise (:ref:`sec-lab0`). If you already use Linux and
 git, read the exercise and do it directly.
+
+.. tip::
+
+   The acronyms and technical words of the course are explained in the
+   :ref:`ch-glossary` at the end of this documentation. Linked words, such
+   as :term:`SSH`, take you to their explanation.
 
 .. note::
 
@@ -35,10 +41,10 @@ applications. The terminal shows a *prompt* and waits for a command:
 
     ubuntu@rpi-vm:~/Documents$
 
-The prompt shows the user (``ubuntu``), the computer (``rpi-vm``) and the
+The :term:`prompt` shows the user (``ubuntu``), the computer (``rpi-vm``) and the
 current folder (``~/Documents``). It ends with ``$`` for a normal user and
 with ``#`` for the administrator, ``root``. In this documentation, the
-commands you type start with ``$`` (on the host PC) or ``#`` (on the
+commands you type start with ``$`` (on the :term:`host PC`) or ``#`` (on the
 Raspberry Pi as ``root``). **Do not type** the ``$`` or ``#`` itself.
 
 A command is a name followed by options and arguments, separated by spaces:
@@ -296,8 +302,8 @@ git
 
 git saves the history of a folder, the *repository*: each saved version is a
 *commit*, with its author, its date and a message that explains the change.
-Your repository for the course lives on GitHub, and you have a copy, a
-*clone*, on the host PC. You work on the clone and upload your commits to
+Your :term:`repository` for the course lives on GitHub, and you have a copy, a
+*clone*, on the host PC. You work on the :term:`clone` and upload your :term:`commits <commit>` to
 GitHub with ``git push``.
 
 Saving a change always takes three steps (:numref:`fig-git-basics`):
@@ -331,7 +337,7 @@ Saving a change always takes three steps (:numref:`fig-git-basics`):
    * - ``git tag <name>``
      - Gives a name, such as ``lab0``, to the current commit
    * - ``git push origin <tag>``
-     - Uploads the tag to GitHub
+     - Uploads the :term:`tag` to GitHub
 
 .. tip::
 
@@ -450,7 +456,7 @@ of your repository:
     $ cd <repository>
     $ tree -L 1
 
-``--recurse-submodules`` also downloads Buildroot into the ``buildroot/``
+``--recurse-submodules`` also downloads :term:`Buildroot` into the ``buildroot/``
 folder; it takes a few minutes. ``tree -L 1`` shows the folders of your
 repository; the ``README.md`` file explains each one. You will use this
 repository during the whole course.

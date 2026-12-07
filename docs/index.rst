@@ -8,18 +8,21 @@ Building Embedded Linux for Raspberry PI
    :caption: Contents:
    :numbered:
 
-   acronyms
    ubuntu-basics
    gettingstartedrpi
    rpi-tutorial
    eclipse
-   virtualmachine
    vscode
    concepts
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Appendices:
+
+   virtualmachine
    annex-manual-config
-   
-  
-   
+   glossary
+
 Indices and tables
 ==================
 

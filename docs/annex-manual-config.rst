@@ -1,9 +1,9 @@
 .. _annex-manual-config:
 
-Annex: Configuring Buildroot manually
-=====================================
+Appendix B. Configuring Buildroot manually
+==========================================
 
-This annex keeps the original way of preparing Buildroot: downloading it from
+This appendix keeps the original way of preparing :term:`Buildroot`: downloading it from
 its web page and filling in the whole configuration by hand, starting from an
 empty configuration. The tables in :ref:`sec-configure-manual` list every
 option of the course configuration with its value and an explanation.
@@ -28,7 +28,7 @@ to the **Documents** folder in your account (:numref:`download`).
    Buildroot home page.
 
 Buildroot is a tool to generate embedded Linux systems in our PC, and
-then this Linux will be installed in the target.
+then this Linux will be installed in the :term:`target`.
 
 .. figure:: rpi/media/buildrootdownload.png
    :name: download
@@ -103,7 +103,7 @@ This is the  selection of the processor to use (:numref:`target-options`).
 
    * - Target Architecture
      - AArch64 (little endian) 
-     - ARM 64 bits
+     - :term:`ARM` 64 bits
    * - Target Architecture Variants.
      - Cortex-A72
      - 
@@ -114,19 +114,19 @@ This is the  selection of the processor to use (:numref:`target-options`).
      - 4KB
      -
    * - Target Binary Format
-     - ELF
+     - :term:`ELF`
      - 
 
 Toolchain
 ^^^^^^^^^
-Cross Compiler, linker, and libraries to be  built to compile our embedded application. Select the options shown in the following table (:numref:`toolchain`). 
+:term:`Cross Compiler <cross-compiler>`, linker, and libraries to be  built to compile our embedded application. Select the options shown in the following table (:numref:`toolchain`). 
 
 .. list-table:: Toolchain
    :name: toolchain
    :widths: 5 5 5
    
    * - Toolchain type
-     - Buildroot toolchain
+     - Buildroot :term:`toolchain`
      - The Embedded Linux System will be compiled with tools integrated  into Buildroot
    * - Custom toolchain vendor name.
      - buildroot
@@ -135,7 +135,7 @@ Cross Compiler, linker, and libraries to be  built to compile our embedded appli
      - glibc
      - Library    containing the typical C  libraries used in  Linux    environments   (stdlib, stdio,   etc)
    * - Kernel Headers
-     - Same as kernel being built
+     - Same as :term:`kernel` being built
      - Include files for kernel
    * - Kernel Header Options
      - 6.6.x kernel headers
@@ -145,13 +145,13 @@ Cross Compiler, linker, and libraries to be  built to compile our embedded appli
      - Binutils contains  tools to manage    the binary files obtained in the   compilation of   the different     applications    
    * - GCC  compiler Version
      - gcc 13.x   
-     - GCC tools version to be installed  
+     - :term:`GCC` tools version to be installed  
    * - Enable C++ support
      - Yes. 
      - Including support for C++ programming, compiling, and    linking. 
    * - Build cross gdb for the host
      - Yes. 
-     - Includes the  support for GDB.  
+     - Includes the  support for :term:`GDB`.  
    * - Add Python support 
      - Yes
      -
@@ -243,7 +243,7 @@ This is the configuration of the Linux kernel. The specific location and version
       - Custom tarball. 
       - $(call github,raspberrypi,linux,576cc10e1ed50a9eacffc7a05c796051d7343ea4)/linux-576cc10e1ed50a9eacffc7a05c796051d7343ea4.tar.gz  
     * - Kernel configuration 
-      - Using and intree defconfig file
+      - Using and intree :term:`defconfig` file
       -
     * - Defconfigname
       - bcm2711
@@ -273,7 +273,7 @@ This is the configuration of the Linux kernel. The specific location and version
 Target Packages
 ^^^^^^^^^^^^^^^
 
-Target packages option allows to select the software elements that will be installed in the filesystem of the embedded Linux. Additionally, this option installs the busybox package that contains the basic Linux commands (:numref:`busybox`). Buildroot creates the filesystem hierarchy following the Linux standard organization.
+Target :term:`packages <package>` option allows to select the software elements that will be installed in the filesystem of the embedded Linux. Additionally, this option installs the busybox package that contains the basic Linux commands (:numref:`busybox`). Buildroot creates the filesystem hierarchy following the Linux standard organization.
 
 
 .. list-table:: Busybox and target packages	
@@ -346,7 +346,7 @@ Target packages option allows to select the software elements that will be insta
 File System Images
 ^^^^^^^^^^^^^^^^^^
 
-This option selects the format of the root filesystem and the size (:numref:`filesystemimage`).
+This option selects the format of the :term:`root filesystem` and the size (:numref:`filesystemimage`).
 
 .. list-table:: Filesystem images
     :name: filesystemimage
@@ -367,7 +367,7 @@ This option selects the format of the root filesystem and the size (:numref:`fil
 Boot-loaders
 ^^^^^^^^^^^^
 
-The Raspberry PI does not need an specific bootloader because it is incorporated in the firmware provided by Broadcom.
+The Raspberry PI does not need an specific bootloader because it is incorporated in the :term:`firmware` provided by Broadcom.
 
       
 Host Utilities

@@ -8,7 +8,7 @@ the diagrams it uses; this page collects them all in course order.
 
    The diagrams are generated from ``docs/diagrams/make_diagrams.py``. To change
    one, edit that script, run ``python3 make_diagrams.py`` inside
-   ``docs/diagrams/`` and commit both the script and the ``.svg`` files.
+   ``docs/diagrams/`` and :term:`commit` both the script and the ``.svg`` files.
 
 The big picture
 ---------------
@@ -18,14 +18,14 @@ The big picture
    :width: 100%
    :align: center
 
-   Host PC and Raspberry Pi: what runs where and how they are connected.
+   :term:`Host PC <host PC>` and Raspberry Pi: what runs where and how they are connected.
 
 .. figure:: diagrams/01-lab-roadmap.svg
    :name: fig-roadmap
    :width: 100%
    :align: center
 
-   Course roadmap: each lab ends with a git tag in the student repository.
+   Course roadmap: each lab ends with a git :term:`tag` in the student :term:`repository`.
 
 Lab 0: shell and git
 --------------------
@@ -45,7 +45,7 @@ Lab 1: Raspberry Pi OS and the sensor
    :width: 100%
    :align: center
 
-   From your C program to the accelerometer through the kernel I2C drivers.
+   From your C program to the accelerometer through the :term:`kernel` :term:`I2C` drivers.
 
 Lab 2: first Buildroot image
 ----------------------------
@@ -55,7 +55,7 @@ Lab 2: first Buildroot image
    :width: 100%
    :align: center
 
-   The eight steps Buildroot runs to turn the defconfig into ``sdcard.img``.
+   The eight steps :term:`Buildroot` runs to turn the :term:`defconfig` into ``sdcard.img``.
 
 .. figure:: diagrams/05-output-folders.svg
    :name: fig-output-folders
@@ -84,7 +84,7 @@ Lab 2: first Buildroot image
    :width: 100%
    :align: center
 
-   Boot sequence of the Raspberry Pi 4, from power-on to the login prompt.
+   Boot sequence of the Raspberry Pi 4, from power-on to the login :term:`prompt`.
 
 Lab 3: make it yours
 --------------------
@@ -108,7 +108,7 @@ Lab 3: make it yours
    :width: 100%
    :align: center
 
-   Tracing an SD card image back to the commit that built it.
+   Tracing an :term:`SD` card image back to the commit that built it.
 
 Lab 4: cross-development
 ------------------------
@@ -128,7 +128,7 @@ Lab 5: package your application
    :width: 100%
    :align: center
 
-   How a Buildroot package recipe installs your program in the image.
+   How a Buildroot :term:`package` recipe installs your program in the image.
 
 Lab 6: kernel configuration
 ---------------------------
