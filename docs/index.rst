@@ -9,6 +9,7 @@ Building Embedded Linux for Raspberry PI
    :numbered:
 
    acronyms
+   ubuntu-basics
    gettingstartedrpi
    rpi-tutorial
    eclipse
