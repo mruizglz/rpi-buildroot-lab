@@ -59,7 +59,7 @@ Follow the steps below to install the Raspbian Operating System:
    4) Now, set the device hostname (see :numref:`imagerhostname`).
    5) Then, set the localisation options (see :numref:`imagerlocalisation`). Set the keyboard to your language.
    6) Next, set the user configuration (see :numref:`imageruser`). Set the username to **rpi-student** and the password to **rpi**.
-   7) Now, set the WiFi configuration (see :numref:`imagerwifi`). Set the SSID to **RPI** and the password to **UPMRPI2024**.
+   7) Now, set the WiFi configuration (see :numref:`imagerwifi`). Set the SSID to **RPI** and the password that your instructor gives you in class.
    8) Enable SSH so you can connect remotely to the RPI (see :numref:`imagerssh`).
    9) Finally, write the image to the SD card (see :numref:`imagerwrite`).
 
@@ -179,7 +179,7 @@ in this document. There are three ways to establish this interaction:
    Detail of expansion connector highlighting the USB-TTL RS232
 
 
-.. note..
+.. note::
 
    **[VERY IMPORTANT]:** In the UPM lab, there is no option to connect the RPI to the ethernet cabled network; only a      
    dedicated WIFI (with no internet connection) is available  (SSID: RPI)
@@ -245,7 +245,7 @@ b) If you know your Raspberry Pi MAC address, you can set the DHCP
    configuration). 
 
 c) You could open an RS232 serial connection in the Raspberry Pi GPIO
-   ports and use the command line (`ifconfig` command) to obtain the IP or
+   ports and use the command line (`ip addr` command) to obtain the IP or
    set the desired IP and netmask.
 
 

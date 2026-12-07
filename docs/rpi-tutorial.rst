@@ -4,7 +4,7 @@
 
 
 |image1|\ Embedded Linux Systems: Using Buildroot for building Embedded
-Linux Systems on Raspberry Pi 4 and 3 Model B by Mariano Ruiz is licensed
+Linux Systems on Raspberry Pi 4 Model B by Mariano Ruiz is licensed
 under a `Creative Commons Attribution-ShareAlike 4.0 International
 License <http://creativecommons.org/licenses/by-sa/4.0/>`__.
 
@@ -22,8 +22,8 @@ Document Overview
 
 This document describes the steps to develop an embedded Linux-based
 system using the Raspberry PI board. The document has been specifically
-written to use a Raspberry PI development system based on the BCM2837
-processor. All the software elements used have a GPL license.
+written to use a Raspberry Pi 4 Model B, based on the Broadcom BCM2711
+processor (four ARM Cortex-A72 cores). All the software elements used have a GPL license.
 
 .. note:: 
    The time necessary to  complete all the tutorial steps is approximately 8 hours.    
@@ -44,9 +44,10 @@ References
 3. Mastering Embedded Linux Programming - Second Edition. Packt.
    https://www.packtpub.com/product/mastering-embedded-linux-programming-second-edition/9781787283282
 
-4. Raspberry-Pi User Guide. Reference Manual.
+4. Raspberry Pi documentation. `Raspberry Pi hardware <https://www.raspberrypi.com/documentation/computers/raspberry-pi.html>`_
+   and `config.txt <https://www.raspberrypi.com/documentation/computers/config_txt.html>`_.
 
-   `www.myraspberry-pi.org/wp-content/.../Raspberry.Pi_.User_.Guide_.pdf‎ <http://www.myraspberry-pi.org/wp-content/.../Raspberry.Pi_.User_.Guide_.pdf‎>`__
+5. The Buildroot user manual. https://buildroot.org/downloads/manual/manual.html
 
 Building Linux using buildroot
 ------------------------------
@@ -97,9 +98,10 @@ welcome screen is displayed (see :numref:`vmplayer` and :numref:`vmplayer-ubuntu
    Ubuntu Virtual Machine login screen.
 
 Open the **Firefox** web browser and download from
-https://buildroot.org/, the version identified as **buildroot2025.02.9**
-(use the download link, see :numref:`webbuildroot`, and navigate searching for earlier
-releases if necessary, https://buildroot.org/downloads/ ). Save the file
+https://buildroot.org/, the version identified as **buildroot-2025.02.20**,
+the Long Term Support release used in this course (use the download link, see
+:numref:`webbuildroot`, and navigate searching for earlier releases if
+necessary, https://buildroot.org/downloads/ ). Save the file
 to the **Documents** folder in your account (:numref:`download`).
 
 .. figure:: rpi/media/buildrootweb.png
@@ -151,7 +153,7 @@ commands:
 
     $ mkdir build
     $ cd build
-    $ make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.9/ menuconfig
+    $ make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ menuconfig
 
 .. important::
     
@@ -323,13 +325,13 @@ Here you can define the basic configuration of the embedded Linux to generate an
      - 
      -
    * - Custom scripts to run path **before** creating filesystem images
-     - **your path**/buildroot-2025.02.9/board/raspberrypi4-64/post-build.sh 
+     - **your path**/buildroot-2025.02.20/board/raspberrypi4-64/post-build.sh 
      - your path -> "/home/...." os where you have decompressed buildroot
    * - Custom scripts to run inside the fakeroot environment 
      - 
      -
    * - Custom scripts to run **after** creating filesystem images
-     - **your path**/buildroot-2025.02.9/board/raspberrypi4-64/post-image.sh 
+     - **your path**/buildroot-2025.02.20/board/raspberrypi4-64/post-image.sh 
      -                                                        
 
 
@@ -510,14 +512,14 @@ In the Terminal Window execute the following command (:numref:`buildbuildroot`):
    :caption: Build Buildroot
    :name: buildbuildroot
 
-    $ make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.9/ 
+    $ make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ 
 
 If everything is correct, you will see a final window similar to the one
 represented in :numref:`buildrootok`.
 
 .. warning::
 
-    In this step, buildroot will connect, using the internet, to different repositories. After downloading the code, Buildroot will compile the applications and generate a lot of files and folders. Depending on your internet speed access and the   configuration chosen, this step could take up to **two hours**. If you have errors in the buildroot configuration,  you could obtain errors in this compilation phase. Check your configuration correctly. Use “make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.9/ clean” to clean up  your partial compilation.
+    In this step, buildroot will connect, using the internet, to different repositories. After downloading the code, Buildroot will compile the applications and generate a lot of files and folders. Depending on your internet speed access and the   configuration chosen, this step could take up to **two hours**. If you have errors in the buildroot configuration,  you could obtain errors in this compilation phase. Check your configuration correctly. Use “make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ clean” to clean up  your partial compilation.
 
 
 .. note::
@@ -530,9 +532,9 @@ represented in :numref:`buildrootok`.
    
    .. list-table:: actions
    
-       * - make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.9/ clean
+       * - make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ clean
          - Build again buildroot
-       * - make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.9/ distclean
+       * - make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ distclean
          - configure and build again buildroot
    
    
@@ -566,7 +568,7 @@ file system.
 
    Schematic representation of the Buildroot tool. Buildroot generates the root file system, the kernel image, the bootloader, and
    the toolchain. Figure copied from “Bootlin” training materials
-   (`http://bootlin.com/training/ <http://bootlins.com/training/>`__)
+   (`https://bootlin.com/training/ <https://bootlin.com/training/>`__)
 
 In our specific case, the folder content is shown in :numref:`outbuidlroot`
 
@@ -578,24 +580,40 @@ In our specific case, the folder content is shown in :numref:`outbuidlroot`
 
    The images folder contains the binary files for our embedded system.
 
-Copy the `sdcard.img` file to your SDcard using this Linux command in the
-Buildroot folder (`sdb` is typically the device assigned to the sdcard,
-unless you have other removable devices connected to the system):
+Write the `sdcard.img` file to your microSD card from the **build** folder.
+`sdcard.img` already contains the partition table and both partitions, so the
+card does not need to be formatted first, and writing it again replaces
+everything that was on the card.
 
-.. code-block:: bash
+1. Insert the card and find its device name. Compare the list before and after
+   inserting it: the card is the new disk whose size matches your card
+   (for example `sdb`, 29.7G).
 
-   $ sudo dd if=./images/sdcard.img of=/dev/sd<x> bs=10M 
-   
-.. warning::   
-   <x> is the identification used by Linux for your microSD card,
-   tipically “b” or “c”.  **Never** use “a” because this is the operating system hardisk
+   .. code-block:: bash
 
+      $ lsblk
 
-Remember to format again the microSDcard if you need to repeat this process otherwise you will have errors when Linux is booting.
+2. Unmount every partition of the card that Ubuntu mounted automatically
+   (`sdb1`, `sdb2`, ...):
+
+   .. code-block:: bash
+
+      $ sudo umount /dev/sd<x>?*
+
+3. Write the image and wait until the command returns:
+
+   .. code-block:: bash
+
+      $ sudo dd if=./images/sdcard.img of=/dev/sd<x> bs=4M status=progress conv=fsync
+
+.. warning::
+   `<x>` is the letter Linux gives to your microSD card, typically “b” or “c”.
+   Check it with `lsblk` every time. **Never** use “a”: `/dev/sda` is the disk
+   of the virtual machine, and `dd` would erase Ubuntu.
 
 .. seealso::
-    
-    Linux `gparted` is an excellent tool for partitioning and formatting the SD card.
+
+    `gparted` shows the two partitions written on the card (FAT32 boot and ext4 root filesystem).
 
 Booting the Raspberry Pi.
 -------------------------
@@ -609,8 +627,8 @@ a) To connect a USB to RS232 adapter (provided) to the raspberry-pi
    serial line interface as a console in the Linux host operating
    system.
 
-b) To connect the power supply with the micro-USB connector provided (5
-   v).
+b) To connect the power supply to the USB-C connector (5 V, 3 A). The
+   Raspberry Pi 4 has no micro-USB power input.
 
 c) To connect the Ethernet cable to the RJ45 port if it is available
    (at home, not the case of UPM's Lab).
@@ -640,20 +658,24 @@ c) To connect the Ethernet cable to the RJ45 port if it is available
    
    Identification of the terminals in the USB-RS232 adapter
    
-   
-.. list-table:: FDTI Terminals
+The data lines are crossed: the adapter transmits (TXD, orange) to the
+receive pin of the Raspberry Pi (RXD), and receives (RXD, yellow) from its
+transmit pin (TXD). Never connect pins 2 or 4 of the header (5 V) to the
+adapter.
+
+.. list-table:: FTDI Terminals
     :widths: 25 25
     :header-rows: 1
     :align: center
     
     * - RPI connector
-      - FDTI Terminal
-    * - RXD UART (GPIO16) Pin 10
-      - Terminal 4 (Orange)
-    * - TXD UART (GPIO15) Pin 8
-      - Terminal 5 (Yellow)
+      - FTDI Terminal
+    * - RXD UART (GPIO15) Pin 10
+      - Terminal 4, TXD (Orange)
+    * - TXD UART (GPIO14) Pin 8
+      - Terminal 5, RXD (Yellow)
     * - Ground (GND) Pin 6
-      - Pin 1
+      - Terminal 1, GND (Black)
 
 
 
@@ -661,12 +683,20 @@ c) To connect the Ethernet cable to the RJ45 port if it is available
 The booting process of the Raspberry Pi `BCM2711 <https://www.raspberrypi.com/documentation/computers/processors.html#bcm2711>`_ processor is depicted
 in :numref:`RPIBoot`. Take into account that this System On Chip (SoC), the
 BCM2711, contains two different processors: a :term:`GPU` and an ARM
-CPU. The programs *bootcode.bin* and *start.elf* are written
-explicitly for the GPU, and the source code is unavailable. Broadcom
-only provides details of this to customers who sign a commercial
-agreement. The last executable (*start.elf*) boots the ARM processor and
-allows the execution of ARM programs such as Linux OS kernel or other
-binaries such as u-boot bootloader.
+CPU. The GPU starts first and runs closed Broadcom firmware, whose source
+code is not available:
+
+1. A boot ROM inside the BCM2711 loads the bootloader stored in the SPI
+   EEPROM of the board. (The Raspberry Pi 3 used *bootcode.bin* on the SD
+   card instead; the Raspberry Pi 4 does not use that file.)
+
+2. The EEPROM bootloader finds the FAT boot partition of the microSD card
+   and loads the GPU firmware, *start4.elf* together with *fixup4.dat*.
+
+3. *start4.elf* reads `config.txt`, loads the kernel (`Image`), the device
+   tree (`bcm2711-rpi-4-b.dtb`) and `cmdline.txt`, and then starts the ARM
+   cores, which run the Linux kernel (or another binary such as the U-Boot
+   bootloader).
 
 
 
@@ -681,8 +711,8 @@ binaries such as u-boot bootloader.
 
 The config.txt file contains essential information to boot the Linux OS
 and perform the configuration of different hardware elements (look at
-http://elinux.org/RPiconfig and check the meaning of the different
-configuration parameters). Verify the content of the config.txt file
+the official `config.txt documentation <https://www.raspberrypi.com/documentation/computers/config_txt.html>`_
+and check the meaning of the different configuration parameters). Verify the content of the config.txt file
 generated by buildroot and complete it as depicted below ( :numref:`aa` ).
 
 
@@ -698,7 +728,7 @@ generated by buildroot and complete it as depicted below ( :numref:`aa` ).
     start_file=start4.elf
     fixup_file=fixup4.dat
     
-    kernel=**Image**
+    kernel=Image
     
     # To use an external initramfs file
     #initramfs rootfs.cpio.gz
@@ -715,6 +745,9 @@ generated by buildroot and complete it as depicted below ( :numref:`aa` ).
     
     # Enable UART0 for serial console on ttyAMA0
     dtoverlay=miniuart-bt
+    
+    # enable 64bits support
+    arm_64bit=1
     
     # enable autoprobing of Bluetooth driver without need of hciattach/btattach
     dtparam=krnbt=on	
@@ -733,11 +766,24 @@ default, Buildroot generates this one (:numref:`cmdline`):
     
     root=/dev/mmcblk0p2 rootwait console=tty1 console=ttyAMA0,115200
 
-In the Linux machine, open a Terminal and execute the program `sudo putty` with
-**sudo rights** (sudo putty), in a second a window appears. Configure the
-parameters using the information displayed in :numref:`putty` (for the specific
-case of `putty`), and then press “Open”. **Apply the power to the
-Raspberry PI,** and you will see the booting messages.
+To open the serial console you need access to the serial port. Do this
+once in the virtual machine, then log out and log in again:
+
+.. code-block:: bash
+
+   $ sudo usermod -aG dialout $USER
+
+Then open a Terminal and run `picocom` (no `sudo` needed). To exit picocom,
+press Ctrl+A and then Ctrl+X.
+
+.. code-block:: bash
+
+   $ picocom -b 115200 /dev/ttyUSB0
+
+**Apply the power to the Raspberry PI,** and you will see the booting
+messages. If you prefer a graphical program, `putty` works the same way
+(also without `sudo`): configure it as shown in :numref:`putty` and press
+“Open”.
 
 .. tip::
     **[Serial interface identification in Linux]:** In Linux the  serial devices are identified typically with the names       /dev/ttyS0, /dev/ttyS1, etc. In the figure, the example has   been checked with a serial port implemented with a USB-RS232 converter. This is the reason why the name is **/dev/ttyUSB0**.   In your computer, you need to find the identification of   your serial port. Use Linux **dmesg** command to do this.    
@@ -768,7 +814,7 @@ the username *root* (password in case you have configured it), and the Linux she
 
 .. tip::
 
-    **[DHCP Server]:** The DHCP server providing the IP address  to the RPI should be active in your network. In the UPM ETSIST labs, there is no cabled network, only WIFI. If you are using the RPI at home, the DHCP server is running in your router. The method used to assing IP addresses is different from one manufactures to others. If you want to know the IP address assigned, you have two options: use a serial cable connected to the RPI (`ifconfig` command) or check the router status web page and display the table of the DHCP clients connected. Looking for the MAC in the list, you will obtain the IP address.         
+    **[DHCP Server]:** The DHCP server providing the IP address  to the RPI should be active in your network. In the UPM ETSIST labs, there is no cabled network, only WIFI. If you are using the RPI at home, the DHCP server is running in your router. The method used to assing IP addresses is different from one manufactures to others. If you want to know the IP address assigned, you have two options: use a serial cable connected to the RPI (`ip addr` command) or check the router status web page and display the table of the DHCP clients connected. Looking for the MAC in the list, you will obtain the IP address.         
 
 
 Connecting the RPI to the cabled ethernet network
@@ -814,17 +860,15 @@ Adding mdev support to Embedded Linux
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
-The folder <buildroot-folder>\ */package/busybox* contains two files
-named S10mdev and mdev.conf. These files have to be added to the target
-filesystem. This step is done by adding these commands to the
-*<buildroot-folder>/board/raspberrypi4-64/post-build.sh* script:
-
+The Wi-Fi chip needs its firmware loaded when the driver starts, and
+`mdev` does that. Because the System Configuration selects
+**/dev management: Dynamic using devtmpfs + mdev**, Buildroot already
+installs the two files that `mdev` needs. You do not need to copy them.
+Check that they are in the target filesystem:
 
 .. code-block:: bash
 
-   cp <buildroot-folder>/package/busybox/S10mdev ${TARGET_DIR}/etc/init.d/S10mdev
-   chmod 755 ${TARGET_DIR}/etc/init.d/S10mdev
-   cp <buildroot-folder>/package/busybox/mdev.conf ${TARGET_DIR}/etc/mdev.conf
+   $ ls build/target/etc/init.d/S10mdev build/target/etc/mdev.conf
 
 .. note::
 
@@ -840,23 +884,19 @@ include the software packages with the firmware’s chip and the wireless
 utilities.
 
 1. Execute “make ……. menuconfig”. Navigate to “Target Packages->Hardware
-   Handling->Firmware-> bcrmfmac-sdio-firmware-rpi” and select the
-   “bcrmfmac-sdio-firmware-rpi-wifi”.
+   Handling->Firmware-> brcmfmac-sdio-firmware-rpi” and select the
+   “brcmfmac-sdio-firmware-rpi-wifi”.
 
 2. Before compiling Buildroot we need to add more software supporting
    the configuration of the WIFI.
 
    a. Navigate to “Target Packages->Networking Applications” and select
 
-      -  “crda”
-
       -  “ifupdown scripts”
 
       -  “iw”
 
       -  “wireless-regdb”
-
-      -  “wireless tools”
 
       -  “wpa_supplicant”
 
@@ -868,9 +908,13 @@ utilities.
 
          4. “Install wpa_client shared library”
 
-         5. “Instal wpa_passphrase binary”
+         5. “Install wpa_passphrase binary”
 
-   b. Add these lines to ./board/rapsberrypi4-64/post-build.sh.
+      Do not select “crda” or “wireless tools”: since Linux 4.15 the kernel
+      reads the regulatory database (`wireless-regdb`) itself, and `iw`
+      replaces the old `iwconfig` command.
+
+   b. Add these lines to ./board/raspberrypi4-64/post-build.sh.
 
 .. code-block:: bash
 
@@ -926,16 +970,16 @@ Execute the following command to configure the Linux Kernel in Buildroot
 
 .. code-block:: bash
    
-   $ make  O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.9/ linux-menuconfig
+   $ make  O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ linux-menuconfig
    
 Using the different menus you can configure specific kernel features, add support for specific device drivers and multiple additional functionalities. The compilation of the Linux kernel package is done with this command:
 
 .. code-block:: bash
    
-   $ make  O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.9/ linux-rebuild
+   $ make  O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ linux-rebuild
 
 In order to get the new sdcard.img file execute:
 
  .. code-block:: bash
    
-   $ make  O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.9/  
+   $ make  O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/  
