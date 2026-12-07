@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-label="Git saves your work in three steps: add, commit, push">
+<title>Git saves your work in three steps: add, commit, push</title>
+<defs><marker id="arrow-6b7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6B7280"/></marker></defs>
+<rect width="760" height="420" fill="#FFFFFF"/>
+<text x="24" y="32" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#1F2937">Git saves your work in three steps: add, commit, push</text>
+<text x="24" y="52" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563">Lab 0: nothing reaches GitHub (and your instructor) until you push</text>
+<rect x="20" y="76" width="168" height="67" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="104" y="97" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">Working directory</text>
+<text x="104" y="115" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">the files you edit</text>
+<text x="104" y="132" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">(nano, VS Code)</text>
+<rect x="204" y="76" width="168" height="67" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="288" y="97" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">Staging area</text>
+<text x="288" y="115" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">changes chosen for</text>
+<text x="288" y="132" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">the next commit</text>
+<rect x="388" y="76" width="168" height="67" rx="8" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="472" y="97" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">Local repository</text>
+<text x="472" y="115" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">commits: snapshots</text>
+<text x="472" y="132" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">with id and message</text>
+<rect x="572" y="76" width="168" height="67" rx="8" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="656" y="97" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">GitHub</text>
+<text x="656" y="115" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">your course repo,</text>
+<text x="656" y="132" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">seen by instructors</text>
+<path d="M134 143 L134 173 L258 173 L258 143" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<text x="196" y="193" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="bold" text-anchor="middle" xml:space="preserve" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">git add</text>
+<text x="196" y="193" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">git add</text>
+<path d="M318 143 L318 173 L442 173 L442 143" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<text x="380" y="193" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="bold" text-anchor="middle" xml:space="preserve" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">git commit</text>
+<text x="380" y="193" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">git commit</text>
+<path d="M502 143 L502 173 L626 173 L626 143" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<text x="564" y="193" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="bold" text-anchor="middle" xml:space="preserve" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">git push</text>
+<text x="564" y="193" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">git push</text>
+<path d="M686 143 L686 225 L74 225 L74 143" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-6b7280)"/>
+<text x="380" y="245" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="middle" xml:space="preserve" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">git clone (first time) / git pull (later)</text>
+<text x="380" y="245" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" fill="#4B5563" text-anchor="middle" xml:space="preserve">git clone (first time) / git pull (later)</text>
+<rect x="20" y="284" width="720" height="101" rx="8" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.25"/>
+<text x="32" y="305" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">Check before every commit</text>
+<text x="32" y="323" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">git status          what has changed?</text>
+<text x="32" y="340" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">git diff            which lines changed?</text>
+<text x="32" y="357" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">git log --oneline   the history of commits</text>
+<text x="32" y="374" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">git tag lab0        mark the end of a lab   (git push --tags)</text>
+</svg>

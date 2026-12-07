@@ -14,6 +14,7 @@ Building Embedded Linux for Raspberry PI
    eclipse
    virtualmachine
    vscode
+   concepts
    
   
    

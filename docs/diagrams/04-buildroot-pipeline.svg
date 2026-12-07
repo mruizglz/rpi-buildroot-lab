@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" width="760" height="600" role="img" aria-label="Buildroot turns a defconfig into a bootable SD card image">
+<title>Buildroot turns a defconfig into a bootable SD card image</title>
+<defs><marker id="arrow-6b7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6B7280"/></marker></defs>
+<rect width="760" height="600" fill="#FFFFFF"/>
+<text x="24" y="32" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#1F2937">Buildroot turns a defconfig into a bootable SD card image</text>
+<text x="24" y="52" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563">Lab 2: one make command runs all eight steps in order</text>
+<rect x="272" y="70" width="228" height="50" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="386" y="91" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">Configure</text>
+<text x="386" y="109" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">make upm_rpi4_defconfig</text>
+<circle cx="258" cy="95" r="11" fill="#2F6DB5"/>
+<text x="258" y="99.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="272" y="132" width="228" height="50" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="386" y="153" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">Toolchain</text>
+<text x="386" y="171" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">GCC 13 + glibc, built once</text>
+<circle cx="258" cy="157" r="11" fill="#2F6DB5"/>
+<text x="258" y="161.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+<path d="M386 120 L386 132" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="272" y="194" width="228" height="50" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="386" y="215" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">Target packages</text>
+<text x="386" y="233" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">BusyBox, openssh, ... → target/</text>
+<circle cx="258" cy="219" r="11" fill="#2F6DB5"/>
+<text x="258" y="223.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+<path d="M386 182 L386 194" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="272" y="256" width="228" height="50" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="386" y="277" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">Linux kernel</text>
+<text x="386" y="295" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">Image + device trees (DTB)</text>
+<circle cx="258" cy="281" r="11" fill="#2F6DB5"/>
+<text x="258" y="285.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4</text>
+<path d="M386 244 L386 256" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="272" y="318" width="228" height="50" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="386" y="339" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">Raspberry Pi firmware</text>
+<text x="386" y="357" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">start4.elf, config.txt, overlays</text>
+<circle cx="258" cy="343" r="11" fill="#2F6DB5"/>
+<text x="258" y="347.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5</text>
+<path d="M386 306 L386 318" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="272" y="380" width="228" height="50" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="386" y="401" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">post-build.sh</text>
+<text x="386" y="419" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">last changes to target/</text>
+<circle cx="258" cy="405" r="11" fill="#2F6DB5"/>
+<text x="258" y="409.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">6</text>
+<path d="M386 368 L386 380" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="272" y="442" width="228" height="50" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="386" y="463" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">Root filesystem image</text>
+<text x="386" y="481" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">target/ → rootfs.ext4</text>
+<circle cx="258" cy="467" r="11" fill="#2F6DB5"/>
+<text x="258" y="471.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">7</text>
+<path d="M386 430 L386 442" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="272" y="504" width="228" height="50" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="386" y="525" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">post-image.sh</text>
+<text x="386" y="543" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">genimage → sdcard.img</text>
+<circle cx="258" cy="529" r="11" fill="#2F6DB5"/>
+<text x="258" y="533.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">8</text>
+<path d="M386 492 L386 504" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="24" y="70" width="210" height="50" rx="8" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="129" y="91" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">upm_rpi4_defconfig</text>
+<text x="129" y="109" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">your saved choices</text>
+<path d="M234 95 L244 95" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="24" y="194" width="210" height="50" rx="8" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="129" y="215" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">buildroot/ (submodule)</text>
+<text x="129" y="233" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">pinned to 2025.02.20</text>
+<path d="M234 219 L244 219" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="24" y="256" width="210" height="50" rx="8" fill="#F4F4F5" stroke="#6B7280" stroke-width="1.25"/>
+<text x="129" y="277" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">Internet → dl/</text>
+<text x="129" y="295" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">sources, hash-checked</text>
+<path d="M234 281 L244 281" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="24" y="380" width="210" height="50" rx="8" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="129" y="401" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">br2-external/board/</text>
+<text x="129" y="419" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">post-build.sh, overlay</text>
+<path d="M234 405 L244 405" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="536" y="132" width="200" height="50" rx="8" fill="#F4F4F5" stroke="#6B7280" stroke-width="1.25"/>
+<text x="636" y="153" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">output/host/</text>
+<text x="636" y="171" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">cross toolchain + SDK</text>
+<path d="M500 157 L536 157" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="536" y="256" width="200" height="50" rx="8" fill="#F4F4F5" stroke="#6B7280" stroke-width="1.25"/>
+<text x="636" y="277" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">Image, *.dtb</text>
+<text x="636" y="295" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">in output/images/</text>
+<path d="M500 281 L536 281" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="536" y="318" width="200" height="50" rx="8" fill="#F4F4F5" stroke="#6B7280" stroke-width="1.25"/>
+<text x="636" y="339" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">rpi-firmware/</text>
+<text x="636" y="357" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">in output/images/</text>
+<path d="M500 343 L536 343" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="536" y="442" width="200" height="50" rx="8" fill="#F4F4F5" stroke="#6B7280" stroke-width="1.25"/>
+<text x="636" y="463" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">rootfs.ext4</text>
+<text x="636" y="481" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">in output/images/</text>
+<path d="M500 467 L536 467" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="536" y="504" width="200" height="50" rx="8" fill="#F4F4F5" stroke="#6B7280" stroke-width="2"/>
+<text x="636" y="525" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">sdcard.img</text>
+<text x="636" y="543" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">write this to the card</text>
+<path d="M500 529 L536 529" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="24" y="574" width="16" height="12" rx="3" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="46" y="584" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Runs on the host PC (Ubuntu VM)</text>
+<rect x="263.828125" y="574" width="16" height="12" rx="3" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="285.828" y="584" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Tracked in git</text>
+<rect x="388.68359375" y="574" width="16" height="12" rx="3" fill="#F4F4F5" stroke="#6B7280" stroke-width="1.25"/>
+<text x="410.684" y="584" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Generated file (not in git)</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 670" width="760" height="670" role="img" aria-label="The GPU firmware starts first, then hands over to Linux on the ARM cores">
+<title>The GPU firmware starts first, then hands over to Linux on the ARM cores</title>
+<defs><marker id="arrow-6b7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6B7280"/></marker></defs>
+<rect width="760" height="670" fill="#FFFFFF"/>
+<text x="24" y="32" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#1F2937">The GPU firmware starts first, then hands over to Linux on the ARM cores</text>
+<text x="24" y="52" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563">Lab 2: what happens between power-on and the login prompt</text>
+<rect x="24" y="66" width="712" height="246" rx="10" fill="#F1E8FB" fill-opacity="0.45" stroke="#7B4FB8" stroke-width="1.5"/>
+<text x="36" y="88" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="14" fill="#7B4FB8" font-weight="bold" xml:space="preserve">Closed firmware (VideoCore GPU)</text>
+<rect x="24" y="326" width="712" height="304" rx="10" fill="#E6F4EA" fill-opacity="0.45" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="724" y="348" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="14" fill="#2E7D4F" font-weight="bold" text-anchor="end" xml:space="preserve">Open source (ARM Cortex-A72)</text>
+<rect x="68" y="100" width="360" height="50" rx="8" fill="#F1E8FB" stroke="#7B4FB8" stroke-width="1.25"/>
+<text x="248" y="121" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">Boot ROM (inside the BCM2711)</text>
+<text x="248" y="139" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">loads the bootloader from SPI EEPROM</text>
+<circle cx="48" cy="125" r="11" fill="#7B4FB8"/>
+<text x="48" y="129.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="68" y="166" width="360" height="50" rx="8" fill="#F1E8FB" stroke="#7B4FB8" stroke-width="1.25"/>
+<text x="248" y="187" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">EEPROM bootloader</text>
+<text x="248" y="205" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">finds the FAT boot partition (p1)</text>
+<circle cx="48" cy="191" r="11" fill="#7B4FB8"/>
+<text x="48" y="195.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+<path d="M248 150 L248 166" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="68" y="232" width="360" height="50" rx="8" fill="#F1E8FB" stroke="#7B4FB8" stroke-width="1.25"/>
+<text x="248" y="253" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">start4.elf + fixup4.dat</text>
+<text x="248" y="271" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">GPU firmware: reads config.txt</text>
+<circle cx="48" cy="257" r="11" fill="#7B4FB8"/>
+<text x="48" y="261.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+<path d="M248 216 L248 232" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="68" y="360" width="360" height="50" rx="8" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="248" y="381" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">Linux kernel (Image)</text>
+<text x="248" y="399" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">starts drivers, mounts p2 as /</text>
+<circle cx="48" cy="385" r="11" fill="#2E7D4F"/>
+<text x="48" y="389.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4</text>
+<path d="M248 282 L248 360" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="68" y="426" width="360" height="50" rx="8" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="248" y="447" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">BusyBox init (/sbin/init)</text>
+<text x="248" y="465" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">follows /etc/inittab</text>
+<circle cx="48" cy="451" r="11" fill="#2E7D4F"/>
+<text x="48" y="455.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5</text>
+<path d="M248 410 L248 426" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="68" y="492" width="360" height="50" rx="8" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="248" y="513" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">/etc/init.d/rcS</text>
+<text x="248" y="531" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">runs every S* script in order</text>
+<circle cx="48" cy="517" r="11" fill="#2E7D4F"/>
+<text x="48" y="521.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">6</text>
+<path d="M248 476 L248 492" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="68" y="558" width="360" height="50" rx="8" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="248" y="579" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">getty on ttyAMA0</text>
+<text x="248" y="597" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">prints the login prompt</text>
+<circle cx="48" cy="583" r="11" fill="#2E7D4F"/>
+<text x="48" y="587.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">7</text>
+<path d="M248 542 L248 558" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<text x="258" y="350" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" xml:space="preserve" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">hands over to the ARM cores</text>
+<text x="258" y="350" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#C62828" xml:space="preserve">hands over to the ARM cores</text>
+<rect x="472" y="196" width="248" height="101" rx="8" fill="#F4F4F5" stroke="#6B7280" stroke-width="1.25"/>
+<text x="484" y="217" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">Read from partition 1</text>
+<text x="484" y="235" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">config.txt</text>
+<text x="484" y="252" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">cmdline.txt</text>
+<text x="484" y="269" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">Image</text>
+<text x="484" y="286" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">bcm2711-rpi-4-b.dtb</text>
+<path d="M472 257 L428 257" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-6b7280)"/>
+<rect x="472" y="351.5" width="248" height="67" rx="8" fill="#F4F4F5" stroke="#6B7280" stroke-width="1.25"/>
+<text x="484" y="372.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">cmdline.txt says</text>
+<text x="484" y="390.5" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">root=/dev/mmcblk0p2</text>
+<text x="484" y="407.5" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">console=ttyAMA0,115200</text>
+<path d="M472 385 L428 385" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-6b7280)"/>
+<rect x="472" y="474" width="248" height="67" rx="8" fill="#F4F4F5" stroke="#6B7280" stroke-width="1.25"/>
+<text x="484" y="495" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">Init scripts (examples)</text>
+<text x="484" y="513" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">S01syslogd  S10mdev</text>
+<text x="484" y="530" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">S40network  S50sshd</text>
+<path d="M472 517 L428 517" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-6b7280)"/>
+<rect x="472" y="552" width="248" height="67" rx="8" fill="#F4F4F5" stroke="#6B7280" stroke-width="1.25"/>
+<text x="484" y="573" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">On the serial console</text>
+<text x="484" y="591" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">Welcome to Buildroot</text>
+<text x="484" y="608" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">buildroot login:</text>
+<path d="M472 583 L428 583" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-6b7280)"/>
+<rect x="24" y="642" width="16" height="12" rx="3" fill="#F1E8FB" stroke="#7B4FB8" stroke-width="1.25"/>
+<text x="46" y="652" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Closed Broadcom firmware</text>
+<rect x="227.21875" y="642" width="16" height="12" rx="3" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="249.219" y="652" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Runs on the Raspberry Pi</text>
+<rect x="419.46875" y="642" width="16" height="12" rx="3" fill="#F4F4F5" stroke="#6B7280" stroke-width="1.25"/>
+<text x="441.469" y="652" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Generated file (not in git)</text>
+</svg>
