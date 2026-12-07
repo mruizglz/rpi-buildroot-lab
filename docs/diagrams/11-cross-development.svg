@@ -5,7 +5,7 @@
 <text x="24" y="32" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#1F2937">Build on the PC, run and debug on the Raspberry Pi</text>
 <text x="24" y="52" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563">Lab 4: VS Code tasks drive each arrow; the binary is for ARM64, not for the PC</text>
 <rect x="24" y="66" width="400" height="402" rx="10" fill="#E8F0FB" fill-opacity="0.45" stroke="#2F6DB5" stroke-width="1.5"/>
-<text x="36" y="88" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="14" fill="#2F6DB5" font-weight="bold" xml:space="preserve">Host PC (Ubuntu VM)</text>
+<text x="36" y="88" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="14" fill="#2F6DB5" font-weight="bold" xml:space="preserve">Host PC (Ubuntu)</text>
 <rect x="456" y="66" width="280" height="402" rx="10" fill="#E6F4EA" fill-opacity="0.45" stroke="#2E7D4F" stroke-width="1.5"/>
 <text x="468" y="88" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="14" fill="#2E7D4F" font-weight="bold" xml:space="preserve">Raspberry Pi 4</text>
 <rect x="52" y="104" width="300" height="67" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>

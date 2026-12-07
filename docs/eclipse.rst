@@ -4,7 +4,8 @@ Using the integrated development environment Eclipse/CDT
 Eclipse IDE for C/C++ developers
 --------------------------------
 
-The Eclipse IDE CDT is installed in the virtual machine. You can execute
+The Eclipse IDE CDT is installed on the host PC (the lab PC with Ubuntu or
+the Ubuntu virtual machine). You can execute
 it running eclipse in a window terminal.
 
 Cross-Compiling applications using Eclipse
@@ -45,7 +46,7 @@ In a Terminal window execute the following commands:
    $ cd ./output/host
    $ source environment-setup
    # run eclipse in the same terminal. Use the path where Eclipse is installed
-   # in your VM, for example ~/eclipse/<release>/eclipse/eclipse
+   # on your host PC, for example ~/eclipse/<release>/eclipse/eclipse
    $ ~/eclipse/<release>/eclipse/eclipse &
    
 
@@ -121,7 +122,7 @@ The **environment-setup** file contains the code listed below.
    alias configure="./configure ${CONFIGURE_FLAGS}"
    alias cmake="cmake -DCMAKE_TOOLCHAIN_FILE=$SDK_PATH/share/buildroot/toolchainfile.cmake -DCMAKE_INSTALL_PREFIX=/usr"
    export "PATH=$SDK_PATH/bin:$SDK_PATH/sbin:$PATH"
-   export "KERNELDIR=/home/ubuntu/Documents/rpi/<repository>/output/build/linux-custom/"
+   export "KERNELDIR=$HOME/Documents/rpi/<repository>/output/build/linux-custom/"
 
 This script when is sourced in a terminal window sets all the environment
 variables needed to use the cross-compilation tools and adds the folder

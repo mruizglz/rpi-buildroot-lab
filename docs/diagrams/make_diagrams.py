@@ -53,7 +53,7 @@ def d00_overview():
     d = Diagram("00-overview-host-target",
                 "The PC builds the system; the Raspberry Pi runs it",
                 "Three links connect them: the microSD card, the serial cable and the network", 486)
-    d.container(24, 70, 236, 374, "Host PC (Ubuntu VM)", "host")
+    d.container(24, 70, 236, 374, "Host PC (Ubuntu)", "host")
     d.container(500, 70, 236, 374, "Raspberry Pi 4", "target")
     repo = d.box(40, 108, 204, "Student git repo", ["br2-external/, src/,", "buildroot/ (submodule)"], "git")
     br = d.box(40, 199, 204, "Buildroot (make)", ["builds sdcard.img"], "host")
@@ -483,7 +483,7 @@ def d11_cross():
     d = Diagram("11-cross-development",
                 "Build on the PC, run and debug on the Raspberry Pi",
                 "Lab 4: VS Code tasks drive each arrow; the binary is for ARM64, not for the PC", 572)
-    d.container(24, 66, 400, 402, "Host PC (Ubuntu VM)", "host")
+    d.container(24, 66, 400, 402, "Host PC (Ubuntu)", "host")
     d.container(456, 66, 280, 402, "Raspberry Pi 4", "target")
     code = d.box(52, 104, 300, "VS Code", ["tasks.json: Build, Deploy", "launch.json: Debug"], "host")
     cc = d.box(52, 200, 300, "Cross compiler", ["source host/environment-setup", "make → ARM64 binary"], "host")

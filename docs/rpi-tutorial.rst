@@ -33,6 +33,20 @@ Otherwise, you will find errors, which are probably unpredicted. In
 parallel, you need to review the slides available at the Moodle site or
 at [RD1]
 
+.. important::
+
+   **Your host PC.** In the laboratory you work on Ubuntu 24.04 LTS, in one
+   of two ways:
+
+   - **Ubuntu installed on the lab PC.** You start the PC in Ubuntu and work
+     directly on it.
+   - **An Ubuntu virtual machine.** The lab PC runs another operating
+     system, and Ubuntu runs inside it in VMware Workstation Player.
+
+   The commands are the same in both cases. In this document, *the host PC*
+   means the Ubuntu system you work on, physical or virtual. Where a step is
+   different in the virtual machine, the text says so.
+
 
 References
 ----------
@@ -57,16 +71,15 @@ Elements needed for the execution of these LABS
 
 In order to execute this lab properly, you need the following elements:
 
-1. The VMware player software version 17.6.1 or above. Available at
-   `Broadcom website <https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware+Workstation+Pro>`__ (free download and use but you need to register).
-   This software has already been installed on the laboratory desktop
-   computer.
+1. A host PC with Ubuntu 24.04 LTS and all the software packages
+   installed: the lab PC with Ubuntu, or the Ubuntu virtual machine
+   available on the Desktop of the lab PC. The virtual machine runs in
+   VMware Workstation Player 17.6.1 or above, already installed on the lab
+   PC. To prepare your own virtual machine, for example on your laptop,
+   follow :doc:`virtualmachine`.
 
-2. A VMWare virtual machine with Ubuntu 24.04 and all the software
-   packages installed is already available on the Desktop. This virtual
-   machine is available for your personal use. If you want to set up
-   your virtual machine by yourself, follow the instructions provided in
-   `Annex I <#_annex_i:_Ubuntu>`__.
+2. Your git repository for the course, cloned on the host PC in
+   ``~/Documents/rpi``.
 
 3. A Raspberry Pi, accessories and a USB cable are available at the
    laboratory.
@@ -75,12 +88,15 @@ In order to execute this lab properly, you need the following elements:
 
 .. _sec-start-vm:
 
-Starting the VMware
--------------------
+Starting Ubuntu
+---------------
 
-Start VMware Player and open the RPI Virtual Machine. Wait until the
-welcome screen is displayed (see :numref:`vmplayer` and :numref:`vmplayer-ubuntu`). Login as
-“\ *ubuntu”* user using the password “ubuntu”.
+- **Ubuntu on the lab PC:** start the PC, choose Ubuntu if a boot menu
+  appears, and log in with the user given by your instructor.
+- **Ubuntu virtual machine:** start VMware Player and open the RPI virtual
+  machine. Wait until the welcome screen is displayed (see
+  :numref:`vmplayer` and :numref:`vmplayer-ubuntu`) and log in as the
+  “\ *ubuntu*” user with the password “ubuntu”.
 
 .. figure:: rpi/media/image4.png
    :name: vmplayer
@@ -416,16 +432,16 @@ represented in :numref:`buildrootok`.
     In this step, Buildroot connects to the internet to download the source
     code of every package, and then compiles all of them. Depending on your
     internet connection, on the configuration and on the number of
-    processors of the virtual machine, this step can take up to **two
+    processors of the host PC, this step can take up to **two
     hours**. If there are errors in the configuration, you can get errors in
     this phase: check your configuration.
 
 .. note::
 
-    ``make`` already uses all the processors of the virtual machine. To see
-    how many it has, run ``nproc``. If it shows 1 or 2, shut the virtual
-    machine down and increase *Processors* in VMware (*VM Settings →
-    Hardware → Processors*): the build is much faster.
+    ``make`` already uses all the processors of the host PC. To see how many
+    it has, run ``nproc``. In the virtual machine, if it shows 1 or 2, shut
+    the virtual machine down and increase *Processors* in VMware (*VM
+    Settings → Hardware → Processors*): the build is much faster.
 
 .. note::
 
@@ -498,9 +514,11 @@ Write the `sdcard.img` file to your microSD card from the **output** folder.
 card does not need to be formatted first, and writing it again replaces
 everything that was on the card.
 
-1. Insert the card and find its device name. Compare the list before and after
-   inserting it: the card is the new disk whose size matches your card
-   (for example `sdb`, 29.7G).
+1. Insert the card and find its device name. In the virtual machine, the
+   card reader must be connected to the virtual machine, not to the lab PC:
+   use the *Removable Devices* menu of VMware and connect the reader.
+   Compare the list before and after inserting the card: the card is the
+   new disk whose size matches your card (for example `sdb`, 29.7G).
 
    .. code-block:: bash
 
@@ -520,9 +538,15 @@ everything that was on the card.
       $ sudo dd if=./images/sdcard.img of=/dev/sd<x> bs=4M status=progress conv=fsync
 
 .. warning::
-   `<x>` is the letter Linux gives to your microSD card, typically “b” or “c”.
-   Check it with `lsblk` every time. **Never** use “a”: `/dev/sda` is the disk
-   of the virtual machine, and `dd` would erase Ubuntu.
+   `<x>` is the letter Linux gives to your microSD card. Check it with
+   `lsblk` every time: the card is the disk that appears when you insert it
+   and whose size matches the card. **Never** write to the disk where Ubuntu
+   is installed (the one with partitions mounted on `/` or `/boot`):
+   `dd` would erase it. In the virtual machine this is `/dev/sda`; on the lab
+   PC it is usually `/dev/sda` or `/dev/nvme0n1`, so on the lab PC the card
+   can also be `/dev/sdb` or later. If the PC has a built-in card reader,
+   the card can appear as `/dev/mmcblk0`, with partitions `mmcblk0p1` and
+   `mmcblk0p2`: use that name instead of `/dev/sd<x>`.
 
 .. seealso::
 
@@ -681,8 +705,12 @@ default, Buildroot generates this one (:numref:`cmdline`):
     
     root=/dev/mmcblk0p2 rootwait console=tty1 console=ttyAMA0,115200
 
+In the virtual machine, first connect the USB-RS232 adapter to the virtual
+machine with the *Removable Devices* menu of VMware; otherwise it stays
+connected to the lab PC and Ubuntu does not see it.
+
 To open the serial console you need access to the serial port. Do this
-once in the virtual machine, then log out and log in again:
+once on the host PC, then log out and log in again:
 
 .. code-block:: bash
 
@@ -792,7 +820,7 @@ Use the ping command.
 
 .. note::
 
-    **[Help]:** If you run the ping command in the Raspberry   trying to connect with a computer in the laboratory, you      probably obtain a connection timeout. Consider that   computers running Windows could have the firewall activated. You can also try to run the ping on a windows computer or on Linux virtual machine. In this case, the RPI does not have a  firewall running, and the connection should be successful.   
+    **[Help]:** If you run the ping command in the Raspberry   trying to connect with a computer in the laboratory, you      probably obtain a connection timeout. Consider that   computers running Windows could have the firewall activated. You can also try to run the ping from your host PC. In this case, the RPI does not have a  firewall running, and the connection should be successful.   
 
 .. admonition:: Question
 
