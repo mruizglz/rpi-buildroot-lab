@@ -8,7 +8,7 @@
 <h1 align="center">Embedded Systems Design using Raspberry Pi</h1>
 
 <p align="center">
-  Laboratory documentation for building an embedded Linux system for the Raspberry Pi 4 with Buildroot<br>
+  Laboratory documentation for building an Embedded Linux system for the Raspberry Pi 4 with Buildroot<br>
   <b>Universidad Politécnica de Madrid</b> · <b>ETS de Ingeniería y Sistemas de Telecomunicación</b>
 </p>
 
