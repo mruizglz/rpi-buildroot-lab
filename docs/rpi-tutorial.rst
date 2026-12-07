@@ -73,6 +73,8 @@ In order to execute this lab properly, you need the following elements:
 
 4. Basic knowledge of Linux commands.
 
+.. _sec-start-vm:
+
 Starting the VMware
 -------------------
 
@@ -177,6 +179,8 @@ In some seconds, you will see a new window similar to :numref:`buildrootsetup`.
    :align: center
    
    Buildroot setup screen.
+
+.. _sec-configure-manual:
 
 Configuring Buildroot for RPI4
 ------------------------------
@@ -503,6 +507,343 @@ values (File->Quit).
 
 
 
+.. _sec-configure-git:
+
+Configuring Buildroot from your git repository
+----------------------------------------------
+
+This section is a second way to do what :ref:`sec-start-vm` and
+:ref:`sec-configure-manual` do by hand. Instead of downloading Buildroot and
+filling in the menus from scratch, you start from your own git repository,
+created from the course template. The template already contains Buildroot
+2025.02.20 and a starting configuration for the Raspberry Pi 4. Every change
+you make to the configuration is saved in the repository, so you can see what
+you changed, go back to any earlier version, and rebuild exactly the same
+image later.
+
+.. important::
+
+   Use one method or the other, not both in the same folder. If you follow
+   this section, skip the Buildroot download in :ref:`sec-start-vm` and the
+   ``build`` folder: everything happens inside your repository.
+
+:numref:`config-methods` compares the two methods.
+
+.. list-table:: Manual configuration and configuration from git
+   :name: config-methods
+   :header-rows: 1
+   :widths: 3 5 5
+
+   * -
+     - Manual (previous sections)
+     - From your git repository (this section)
+   * - Buildroot source
+     - ``buildroot-2025.02.20.tar.gz``, unpacked in ``Documents/rpi``
+     - ``buildroot/`` folder of your repository (a git submodule pinned to
+       2025.02.20)
+   * - Starting configuration
+     - Empty; you fill it in from the tables
+     - ``upm_rpi4_defconfig``: the official Raspberry Pi 4 configuration
+   * - Where your configuration is kept
+     - Only in ``build/.config``. If you delete the folder, it is lost
+     - ``br2-external/configs/upm_rpi4_defconfig``, in git
+   * - Build command
+     - ``make O=$PWD -C .../buildroot-2025.02.20/``
+     - ``scripts/build.sh``
+   * - Results
+     - ``build/images/``
+     - ``output/images/``
+
+Create your repository (once)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. Sign in to https://github.com. If you have no account, create one with
+   your UPM e-mail address.
+
+2. Open the course template, https://github.com/mruizglz/rpi-student-template,
+   and click **Use this template → Create a new repository**.
+
+3. Fill in the form:
+
+   - **Owner**: your user.
+   - **Repository name**: the code of your lab session, then ``-rpi-``,
+     then your name and surname, for example ``X010203A-rpi-name.surname``.
+     The lab session code is the same for everyone in your session; your
+     instructor gives it to you.
+   - **Private**.
+
+   Click **Create repository**.
+
+4. Give your instructor access: in your repository, go to
+   **Settings → Collaborators → Add people** and add the GitHub user given on
+   Moodle.
+
+Prepare git in the virtual machine (once)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Open a terminal and tell git who you are. These details appear in every
+commit you make:
+
+.. code-block:: bash
+
+    $ git config --global user.name "First-name Last-name"
+    $ git config --global user.email "first.last@alumnos.upm.es"
+
+Your repository is private, so git needs permission to access it. The
+simplest way is the GitHub command-line tool:
+
+.. code-block:: bash
+
+    $ sudo apt install gh
+    $ gh auth login
+
+Answer the questions with **GitHub.com**, **HTTPS**, **Yes** (authenticate
+git with your GitHub credentials) and **Login with a web browser**. Copy the
+one-time code shown in the terminal, press Enter, and paste the code in the
+browser window that opens.
+
+Clone your repository
+^^^^^^^^^^^^^^^^^^^^^
+
+Download your repository into ``Documents/rpi``. Replace ``<user>`` and
+``<repository>`` with your GitHub user and the name of your repository:
+
+.. code-block:: bash
+
+    $ mkdir -p ~/Documents/rpi
+    $ cd ~/Documents/rpi
+    $ git clone --recurse-submodules https://github.com/<user>/<repository>.git
+    $ cd <repository>
+
+``--recurse-submodules`` also downloads Buildroot into the ``buildroot/``
+folder. It takes a few minutes. Check that you have the course version:
+
+.. code-block:: bash
+
+    $ git submodule status
+     2f9129e7909bff6d78ae8cfda3d0e73503dfcac6 buildroot (2025.02.20)
+
+The ``README.md`` file of the repository explains each folder.
+:numref:`repo-folders` lists the ones you use in this lab.
+
+.. list-table:: Folders of your repository used in this lab
+   :name: repo-folders
+   :header-rows: 1
+   :widths: 4 6
+
+   * - Folder or file
+     - Contents
+   * - ``buildroot/``
+     - Buildroot 2025.02.20. **Never edit it.**
+   * - ``br2-external/configs/upm_rpi4_defconfig``
+     - Your Buildroot configuration: only the options that differ from the
+       Buildroot defaults
+   * - ``br2-external/board/upm-rpi4/``
+     - Files for your board: ``config.txt`` for the boot partition,
+       ``post-build.sh``, and ``rootfs-overlay/`` (files copied as they are
+       into the root filesystem)
+   * - ``scripts/build.sh``
+     - Runs Buildroot with the right options and saves your configuration
+   * - ``scripts/flash.sh``
+     - Writes the image to the microSD card, with safety checks
+   * - ``output/``
+     - Created by the build. It is **not** saved in git: it can always be
+       rebuilt from what is in git
+
+Configure Buildroot
+^^^^^^^^^^^^^^^^^^^
+
+From the folder of your repository, run:
+
+.. code-block:: bash
+
+    $ scripts/build.sh menuconfig
+
+The first time, the script loads ``upm_rpi4_defconfig`` and then opens the
+same configuration window as in :numref:`buildrootsetup`. Many options in the
+tables of :ref:`sec-configure-manual` are already set: processor, toolchain,
+kernel, firmware, filesystem type and host utilities.
+
+Go through the tables of :ref:`sec-configure-manual`, menu by menu, and change
+only the options whose value is different. With the starting configuration,
+these are the changes:
+
+- **Toolchain**: *Build cross gdb for the host* and *Add Python support*.
+- **System configuration**: *System hostname*, *System banner*, */dev
+  management* (mdev) and *Root password*.
+- **Target packages**: *gdb*, *gdbserver* and *full debugger*; *python3*;
+  *openssh*.
+- **Filesystem images**: *exact size* 400M.
+
+.. warning::
+
+   Some options in the starting configuration point to files of your
+   repository. Their values begin with ``$(BR2_EXTERNAL_UPM_RPI_PATH)``.
+   **Do not replace them** with the paths in the tables:
+
+   - *Custom scripts to run before creating filesystem images* runs two
+     scripts: the Raspberry Pi one from Buildroot, and
+     ``br2-external/board/upm-rpi4/post-build.sh`` from your repository.
+   - *Path to a file stored as boot/config.txt* is
+     ``br2-external/board/upm-rpi4/config.txt``. To change ``config.txt``,
+     edit that file and commit it.
+
+   If you point these options to files inside ``buildroot/``, your changes
+   to those files are not saved in your repository.
+
+Exit saving the changes. When ``menuconfig`` closes, ``scripts/build.sh``
+saves your configuration into ``br2-external/configs/upm_rpi4_defconfig`` and
+tells you that it changed:
+
+.. code-block:: text
+
+    >> The Buildroot configuration changed. Review and commit it:
+     br2-external/configs/upm_rpi4_defconfig | 13 +++++++++++--
+
+Save the configuration in git
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Review your changes. ``git diff`` shows one line for each option you changed:
+``+`` is a new value and ``-`` is the value you replaced (press ``q`` to
+exit):
+
+.. code-block:: bash
+
+    $ git diff
+
+.. code-block:: diff
+
+    -BR2_TARGET_GENERIC_HOSTNAME="upm-rpi"
+    +BR2_TARGET_GENERIC_ISSUE="Linux RPI 4"
+    +BR2_ROOTFS_DEVICE_CREATION_DYNAMIC_MDEV=y
+    +BR2_TARGET_GENERIC_ROOT_PASSWD="rpi"
+    +BR2_PACKAGE_GDB=y
+    +BR2_PACKAGE_GDB_SERVER=y
+    ...
+    -BR2_TARGET_ROOTFS_EXT2_SIZE="120M"
+    +BR2_TARGET_ROOTFS_EXT2_SIZE="400M"
+
+If a line shows a change you did not intend, run
+``scripts/build.sh menuconfig`` again and fix it. When the changes are right,
+save them in a commit and upload it to GitHub:
+
+.. code-block:: bash
+
+    $ git add br2-external
+    $ git commit -m "lab2: configuration from the tutorial tables"
+    $ git push
+
+.. warning::
+
+   The configuration file is saved in your repository, and so is the root
+   password. Use only the lab password ``rpi`` there, never a password you
+   use anywhere else. The Wi-Fi password is kept outside git (see
+   :ref:`sec-git-equivalences`).
+
+.. tip::
+
+   Make one change, review it, commit it. Small commits with clear messages
+   are easier to review, and you can undo one of them without losing the
+   others. :numref:`fig-config-loop` summarises this loop.
+
+Build the image
+^^^^^^^^^^^^^^^
+
+.. code-block:: bash
+
+    $ scripts/build.sh
+
+This runs the same build as :ref:`sec-compiling`, with the same warnings: the
+first build downloads all the sources and takes about an hour. Downloads are
+kept in the ``dl/`` folder of your repository (not saved in git), so later
+builds do not download them again.
+
+When the build finishes, the image is in ``output/images/sdcard.img``. Write
+it to the microSD card with:
+
+.. code-block:: bash
+
+    $ scripts/flash.sh            # lists the removable disks
+    $ scripts/flash.sh /dev/sd<x> # writes the image to the disk you chose
+
+The script refuses to write to a disk that is not removable, and asks you to
+type the name of the disk before writing.
+
+After booting the Raspberry Pi (:ref:`sec-booting`), check which version of
+your repository the image was built from:
+
+.. code-block:: bash
+
+    # cat /etc/upm-build-info
+    UPM_BUILD=lab1-1-g1a2b3c4
+    BUILDROOT=2025.02.20
+    DATE=2026-02-16T10:42Z
+
+``lab1-1-g1a2b3c4`` means: one commit after the tag ``lab1``, commit
+``1a2b3c4``. If it ends in ``-dirty``, the image was built with changes that
+were not committed. :numref:`fig-traceability` explains how to go back from
+an image to its commit.
+
+When the lab works, mark that commit with the lab tag and upload it:
+
+.. code-block:: bash
+
+    $ git tag lab2
+    $ git push origin lab2
+
+.. _sec-git-equivalences:
+
+Commands in the rest of this tutorial
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The rest of the tutorial uses the manual method. If you work from your
+repository, use the equivalents in :numref:`git-equivalences`.
+
+.. list-table:: Manual commands and their equivalents in your repository
+   :name: git-equivalences
+   :header-rows: 1
+   :widths: 5 5
+
+   * - Manual method
+     - From your git repository
+   * - ``make O=$PWD -C .../buildroot-2025.02.20/ menuconfig``
+     - ``scripts/build.sh menuconfig``, then ``git diff`` and ``git commit``
+   * - ``make O=$PWD -C .../buildroot-2025.02.20/``
+     - ``scripts/build.sh``
+   * - ``make ... clean``
+     - ``scripts/build.sh clean``
+   * - ``make ... distclean``
+     - ``rm -rf output``, then ``scripts/build.sh``. Your configuration is
+       safe in ``br2-external/``
+   * - ``make linux-menuconfig``
+     - ``scripts/build.sh linux-menuconfig``. Then copy the ``CONFIG_...``
+       lines you changed into ``br2-external/board/upm-rpi4/linux.fragment``
+       and commit it
+   * - The ``build/images`` folder
+     - The ``output/images`` folder
+   * - ``sudo dd if=./images/sdcard.img of=/dev/sd<x> ...``
+     - ``scripts/flash.sh /dev/sd<x>``
+   * - Edit files in ``<buildroot-folder>/board/raspberrypi4-64/``
+     - Edit the files in ``br2-external/board/upm-rpi4/``
+   * - Copy files into ``${TARGET_DIR}`` from ``post-build.sh``
+     - Put them in ``br2-external/board/upm-rpi4/rootfs-overlay/`` with
+       their path in the root filesystem, for example
+       ``rootfs-overlay/etc/network/interfaces``
+   * - Write the Wi-Fi password in ``wpa_supplicant.conf``
+     - Copy ``rootfs-overlay/etc/wpa_supplicant.conf.example`` to
+       ``wpa_supplicant.conf`` in the same folder. That file is not saved in
+       git, so the password is never uploaded to GitHub
+
+.. important::
+
+   Never edit files inside ``buildroot/`` or ``output/``. Changes in
+   ``buildroot/`` are not part of your repository, and ``output/`` is
+   deleted and rebuilt. Everything you change goes in ``br2-external/``,
+   ``src/`` or ``latex/``, and is saved with a commit.
+
+
+.. _sec-compiling:
+
 Compiling buildroot
 -------------------
 
@@ -614,6 +955,8 @@ everything that was on the card.
 .. seealso::
 
     `gparted` shows the two partitions written on the card (FAT32 boot and ext4 root filesystem).
+
+.. _sec-booting:
 
 Booting the Raspberry Pi.
 -------------------------
