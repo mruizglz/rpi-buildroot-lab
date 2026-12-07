@@ -24,7 +24,7 @@ architecture, and we are executing it on an ARM one (see :numref:`crosstoolschai
    Cross Toolchain. Figure copied from “Free Electrons” training materials (http://free-electrons.com/training/)
 
 The first question is where the cross-compiler and other cross-tools are
-located. The answer is this: in the folder `build/host/usr/bin`. If you
+located. The answer is this: in the folder `output/host/usr/bin` of your repository. If you
 inspect this folder's content, you can see the entire compiling,
 linking, and debugging tools (see :numref:`crosstools`). These programs are executed
 in your x86_64 computer, but they generate code for the ARM processor.
@@ -41,8 +41,8 @@ In a Terminal window execute the following commands:
 
 .. code-block:: bash
 
-   # change the directory to the folder where `build` directory is 
-   $ cd ./build/host
+   # change the directory to the folder of your repository 
+   $ cd ./output/host
    $ source environment-setup
    # run eclipse in the same terminal. Use the path where Eclipse is installed
    # in your VM, for example ~/eclipse/<release>/eclipse/eclipse
@@ -121,7 +121,7 @@ The **environment-setup** file contains the code listed below.
    alias configure="./configure ${CONFIGURE_FLAGS}"
    alias cmake="cmake -DCMAKE_TOOLCHAIN_FILE=$SDK_PATH/share/buildroot/toolchainfile.cmake -DCMAKE_INSTALL_PREFIX=/usr"
    export "PATH=$SDK_PATH/bin:$SDK_PATH/sbin:$PATH"
-   export "KERNELDIR=/home/ubuntu/Documents/rpi/build/build/linux-custom/"
+   export "KERNELDIR=/home/ubuntu/Documents/rpi/<repository>/output/build/linux-custom/"
 
 This script when is sourced in a terminal window sets all the environment
 variables needed to use the cross-compilation tools and adds the folder

@@ -15,6 +15,7 @@ Building Embedded Linux for Raspberry PI
    virtualmachine
    vscode
    concepts
+   annex-manual-config
    
   
    
