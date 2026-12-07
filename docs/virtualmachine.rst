@@ -1,6 +1,10 @@
 Preparing the VMware Ubuntu Virtual Machine.
 ============================================
 
+You only need this chapter if you work in an Ubuntu virtual machine that you
+prepare yourself, for example on your own laptop. In the laboratory, the lab
+PC with Ubuntu and the virtual machine on its Desktop are already prepared.
+
 Download VMware Workstation Player.
 -----------------------------------
 

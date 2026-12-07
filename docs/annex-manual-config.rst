@@ -61,7 +61,7 @@ commands:
 
     $ mkdir build
     $ cd build
-    $ make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ menuconfig
+    $ make O=$PWD -C ~/Documents/rpi/buildroot-2025.02.20/ menuconfig
 
 .. important::
     
@@ -403,16 +403,16 @@ In the **build** folder, execute:
 
 .. code-block:: bash
 
-    $ make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/
+    $ make O=$PWD -C ~/Documents/rpi/buildroot-2025.02.20/
 
 The results are in the folder “build/images”. If the build fails, these
 commands can help:
 
 .. list-table:: Actions when the manual build fails
 
-    * - make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ clean
+    * - make O=$PWD -C ~/Documents/rpi/buildroot-2025.02.20/ clean
       - Build again buildroot
-    * - make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ distclean
+    * - make O=$PWD -C ~/Documents/rpi/buildroot-2025.02.20/ distclean
       - configure and build again buildroot
 
 With this method, the rest of the tutorial applies with these changes: run

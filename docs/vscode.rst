@@ -8,7 +8,7 @@ system built with Buildroot.
 
 Installing VSCode in Ubuntu
 ----------------------------
-First, we need to install VSCode on the host machine, that in our case is an Ubuntu virtual machine.
+First, we need to install VSCode on the host machine: the lab PC with Ubuntu or the Ubuntu virtual machine.
 You can get the latest version of VSCode from the `official website <https://code.visualstudio.com/download>`_.
 Select the **.deb package** (see :numref:`vscodedownload`) for Debian-based distributions and once it is downloaded 
 open a terminal in the download folder and run the following command:
@@ -57,7 +57,7 @@ A window should pop up with the VSCode interface (see :numref:`vscode`).
 Setting up VSCode for Remote Development
 --------------------------------------
 Now we are going to set up VSCode for remote development on the Raspberry Pi. In this case we will be able to
-edit, compile and debug applications on the Raspberry Pi from the VSCode running on our host machine (Ubuntu Virtual Machine).
+edit, compile and debug applications on the Raspberry Pi from the VSCode running on our host machine (the Ubuntu host PC).
 In this use case, **we will not be cross-compiling applications**, but compiling then natively on the Raspberry Pi. This is possible
 because the Raspberry Pi OS that we installed on the Pi includes all the necessary development tools.
 
@@ -131,8 +131,8 @@ allows you to run commands directly on the Raspberry Pi or the Git integration.
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 With the configuration above, every time you connect to the Pi using VSCode, you will be prompted to enter the password
 for the **rpi-student** user. To avoid this, you can set up SSH key-based authentication. To do this, first we 
-need to generate an SSH key pair (public and private) **on the host machine (Ubuntu VM)**. Open a terminal in the 
-Ubuntu VM and run the following command:
+need to generate an SSH key pair (public and private) **on the host machine (the Ubuntu host PC)**. Open a terminal on the 
+Ubuntu host PC and run the following command:
 
 .. code-block:: bash
 
@@ -149,7 +149,7 @@ Now you should be able to connect to the Raspberry Pi using VSCode without being
 
 .. note::
 
-    If you have issues connecting to the Raspberry Pi, or keeps asking for a password, try adding the key to the SSH agent (on the Ubuntu VM):
+    If you have issues connecting to the Raspberry Pi, or keeps asking for a password, try adding the key to the SSH agent (on the Ubuntu host PC):
     
     .. code-block:: bash
 
@@ -369,7 +369,7 @@ In this section we will see how to set up VSCode for cross-compiling application
 
     This section assumes that you have already generated the custom embedded Linux image as well as the cross-compile toolchain.
 
-In this case we will be running VSCode on the host machine (Ubuntu VM) and we will use the buildroot-generated cross-compile 
+In this case we will be running VSCode on the host machine (the Ubuntu host PC) and we will use the buildroot-generated cross-compile 
 toolchain to compile applications for the Raspberry Pi. We will copy the compilated applications to the Raspberry Pi 
 and run them there.
 
@@ -401,7 +401,7 @@ Create inside the *.vscode* folder a file named *settings.json*. Add the followi
 
 Replace the values of the different fields with the appropriate values for your setup:
 
-- ``<path_to_buildroot_build_directory>``: The path to the Buildroot build directory where the toolchain and sysroot are located, e.g. */home/ubuntu/Documents/rpi/build*.
+- ``<path_to_buildroot_build_directory>``: The path to the Buildroot output directory where the toolchain and sysroot are located: the ``output`` folder of your repository, e.g. */home/<user>/Documents/rpi/<repository>/output*.
 - ``<rpi_ip_address>``: The IP address of your Raspberry Pi.
 - ``<executable_file_name>``: The name of the executable file that you want to compile and run on the Raspberry Pi, e.g. *main*.
 
@@ -565,7 +565,7 @@ Setting up an SSH Key
 This compilation, deployment and debugging process uses SSH to connect to the Raspberry Pi. You might be asked several times to enter the password for the **root** user on the Raspberry Pi. 
 It is now **highly recommended** to set up SSH key-based authentication to avoid this. The process is almost the same as explained in the previous section `(Optional) Setting up SSH Key-based Authentication`_ :
 
-1. Generate an SSH key pair on the host machine (Ubuntu VM) if you do not have one yet.
+1. Generate an SSH key pair on the host machine (the Ubuntu host PC) if you do not have one yet.
 2. Copy the content of the public key file (e.g. *id_rsa.pub*).
 3. Connect to the Raspberry Pi and add the public key to the */root/.ssh/authorized_keys* file (create it if it does not exist).
 
