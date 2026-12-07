@@ -98,9 +98,10 @@ welcome screen is displayed (see :numref:`vmplayer` and :numref:`vmplayer-ubuntu
    Ubuntu Virtual Machine login screen.
 
 Open the **Firefox** web browser and download from
-https://buildroot.org/, the version identified as **buildroot2025.02.9**
-(use the download link, see :numref:`webbuildroot`, and navigate searching for earlier
-releases if necessary, https://buildroot.org/downloads/ ). Save the file
+https://buildroot.org/, the version identified as **buildroot-2025.02.20**,
+the Long Term Support release used in this course (use the download link, see
+:numref:`webbuildroot`, and navigate searching for earlier releases if
+necessary, https://buildroot.org/downloads/ ). Save the file
 to the **Documents** folder in your account (:numref:`download`).
 
 .. figure:: rpi/media/buildrootweb.png
@@ -152,7 +153,7 @@ commands:
 
     $ mkdir build
     $ cd build
-    $ make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.9/ menuconfig
+    $ make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ menuconfig
 
 .. important::
     
@@ -324,13 +325,13 @@ Here you can define the basic configuration of the embedded Linux to generate an
      - 
      -
    * - Custom scripts to run path **before** creating filesystem images
-     - **your path**/buildroot-2025.02.9/board/raspberrypi4-64/post-build.sh 
+     - **your path**/buildroot-2025.02.20/board/raspberrypi4-64/post-build.sh 
      - your path -> "/home/...." os where you have decompressed buildroot
    * - Custom scripts to run inside the fakeroot environment 
      - 
      -
    * - Custom scripts to run **after** creating filesystem images
-     - **your path**/buildroot-2025.02.9/board/raspberrypi4-64/post-image.sh 
+     - **your path**/buildroot-2025.02.20/board/raspberrypi4-64/post-image.sh 
      -                                                        
 
 
@@ -511,14 +512,14 @@ In the Terminal Window execute the following command (:numref:`buildbuildroot`):
    :caption: Build Buildroot
    :name: buildbuildroot
 
-    $ make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.9/ 
+    $ make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ 
 
 If everything is correct, you will see a final window similar to the one
 represented in :numref:`buildrootok`.
 
 .. warning::
 
-    In this step, buildroot will connect, using the internet, to different repositories. After downloading the code, Buildroot will compile the applications and generate a lot of files and folders. Depending on your internet speed access and the   configuration chosen, this step could take up to **two hours**. If you have errors in the buildroot configuration,  you could obtain errors in this compilation phase. Check your configuration correctly. Use “make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.9/ clean” to clean up  your partial compilation.
+    In this step, buildroot will connect, using the internet, to different repositories. After downloading the code, Buildroot will compile the applications and generate a lot of files and folders. Depending on your internet speed access and the   configuration chosen, this step could take up to **two hours**. If you have errors in the buildroot configuration,  you could obtain errors in this compilation phase. Check your configuration correctly. Use “make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ clean” to clean up  your partial compilation.
 
 
 .. note::
@@ -531,9 +532,9 @@ represented in :numref:`buildrootok`.
    
    .. list-table:: actions
    
-       * - make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.9/ clean
+       * - make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ clean
          - Build again buildroot
-       * - make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.9/ distclean
+       * - make O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ distclean
          - configure and build again buildroot
    
    
@@ -969,16 +970,16 @@ Execute the following command to configure the Linux Kernel in Buildroot
 
 .. code-block:: bash
    
-   $ make  O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.9/ linux-menuconfig
+   $ make  O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ linux-menuconfig
    
 Using the different menus you can configure specific kernel features, add support for specific device drivers and multiple additional functionalities. The compilation of the Linux kernel package is done with this command:
 
 .. code-block:: bash
    
-   $ make  O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.9/ linux-rebuild
+   $ make  O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/ linux-rebuild
 
 In order to get the new sdcard.img file execute:
 
  .. code-block:: bash
    
-   $ make  O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.9/  
+   $ make  O=$PWD -C /home/ubuntu/Documents/rpi/buildroot-2025.02.20/  
