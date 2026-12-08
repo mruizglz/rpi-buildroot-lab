@@ -65,6 +65,21 @@ References
 
 5. The Buildroot user manual. https://buildroot.org/downloads/manual/manual.html
 
+6. Bootlin. *Buildroot system development training*: slides and practical labs,
+   freely available. https://bootlin.com/doc/training/buildroot/buildroot-slides.pdf
+
+7. Buildroot support for the Raspberry Pi (``board/raspberrypi/readme.txt``, version
+   2025.02.20).
+   https://gitlab.com/buildroot.org/buildroot/-/blob/2025.02.20/board/raspberrypi/readme.txt
+
+8. Raspberry Pi documentation. `The Linux kernel <https://www.raspberrypi.com/documentation/computers/linux_kernel.html>`_.
+
+.. note::
+
+   The links to the Buildroot user manual in this chapter go to the online
+   manual of the latest Buildroot release. The sections linked are the same
+   in Buildroot 2025.02.
+
 Building Linux using buildroot
 ------------------------------
 
@@ -242,6 +257,15 @@ The command creates the ``output`` folder with a ``.config`` file and a
 
    You only need this command again if you delete the ``output`` folder.
 
+.. seealso::
+
+   Buildroot user manual:
+
+   - `Building out-of-tree <https://buildroot.org/downloads/manual/manual.html#_building_out_of_tree>`__: the ``O=`` option and the ``output`` folder
+   - `Keeping customizations outside of Buildroot <https://buildroot.org/downloads/manual/manual.html#outside-br-custom>`__: the ``BR2_EXTERNAL`` tree
+   - `Recommended directory structure <https://buildroot.org/downloads/manual/manual.html#customize-dir-structure>`__
+   - `Quick guide to storing your project-specific customizations <https://buildroot.org/downloads/manual/manual.html#_quick_guide_to_storing_your_project_specific_customizations>`__
+
 Configure Buildroot
 ^^^^^^^^^^^^^^^^^^^
 
@@ -334,6 +358,16 @@ Exit saving the changes (File → Quit). The changes are now in
    to ``make menuconfig`` in every lab. Each time, save and commit the
    configuration as explained below.
 
+.. seealso::
+
+   Buildroot user manual:
+
+   - `Buildroot configuration <https://buildroot.org/downloads/manual/manual.html#configure>`__: ``make menuconfig`` and the other configuration tools
+   - `Cross-compilation toolchain <https://buildroot.org/downloads/manual/manual.html#_cross_compilation_toolchain>`__: internal and external toolchains
+   - `Internal toolchain backend <https://buildroot.org/downloads/manual/manual.html#internal-toolchain-backend>`__: the toolchain built by Buildroot, used in this course
+   - `/dev management <https://buildroot.org/downloads/manual/manual.html#_dev_management>`__: devtmpfs, mdev, eudev
+   - `init system <https://buildroot.org/downloads/manual/manual.html#init-system>`__: BusyBox init, used in this course
+
 Save the configuration in your repository
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -402,6 +436,12 @@ changes are right, save them in a commit and upload it to GitHub:
    Make one change, save it, review it, commit it. Small commits with clear
    messages are easier to review, and you can undo one of them without
    losing the others.
+
+.. seealso::
+
+   Buildroot user manual:
+
+   - `Storing the Buildroot configuration <https://buildroot.org/downloads/manual/manual.html#customize-store-buildroot-config>`__: ``make savedefconfig`` and ``BR2_DEFCONFIG``
 
 .. important::
 
@@ -481,6 +521,17 @@ represented in :numref:`buildrootok`.
 **Buildroot** has generated some folders with different files and
 subfolders containing the tools for generating your Embedded Linux
 System. The next paragraph explains the main outputs obtained.
+
+.. seealso::
+
+   Buildroot user manual:
+
+   - `'make' tips <https://buildroot.org/downloads/manual/manual.html#make-tips>`__: useful targets: ``make help``, ``make <package>-rebuild``, ``make clean``...
+   - `Location of downloaded packages <https://buildroot.org/downloads/manual/manual.html#download-location>`__: the ``dl`` folder and ``BR2_DL_DIR``
+   - `Speeding up the build <https://buildroot.org/downloads/manual/manual.html#faq-speeding-up-build>`__
+   - `Top-level parallel build <https://buildroot.org/downloads/manual/manual.html#top-level-parallel-build>`__
+   - `Understanding when a full rebuild is necessary <https://buildroot.org/downloads/manual/manual.html#full-rebuild>`__
+   - `Understanding how to rebuild packages <https://buildroot.org/downloads/manual/manual.html#rebuild-pkg>`__
 
 Buildroot Output.
 -----------------
@@ -794,6 +845,14 @@ the username *root* (password in case you have configured it), and the Linux she
     **[DHCP Server]:** The :term:`DHCP` server providing the :term:`IP` address  to the RPI should be active in your network. In the UPM ETSIST labs, there is no cabled network, only WIFI. If you are using the RPI at home, the DHCP server is running in your router. The method used to assing IP addresses is different from one manufactures to others. If you want to know the IP address assigned, you have two options: use a serial cable connected to the RPI (`ip addr` command) or check the router status web page and display the table of the DHCP clients connected. Looking for the :term:`MAC` in the list, you will obtain the IP address.         
 
 
+.. seealso::
+
+   - Raspberry Pi documentation: `config.txt <https://www.raspberrypi.com/documentation/computers/config_txt.html>`__,
+     the file the firmware reads at boot.
+   - Buildroot support for the Raspberry Pi:
+     `board/raspberrypi/readme.txt <https://gitlab.com/buildroot.org/buildroot/-/blob/2025.02.20/board/raspberrypi/readme.txt>`__,
+     how the image is built and written.
+
 Check the version of your image
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -860,6 +919,12 @@ Use the ping command.
 
     What is the MAC address of your RPI interface? Use the `dmesg` command to see the kernel boot parameters and identify the method used to get the MAC address from the hardware. 
 
+
+.. seealso::
+
+   Buildroot user manual:
+
+   - `Customizing the generated target filesystem <https://buildroot.org/downloads/manual/manual.html#rootfs-custom>`__: root filesystem overlays and post-build scripts
 
 Adding WIFI support 
 -------------------
@@ -1085,3 +1150,13 @@ All the commands below are run inside ``output``.
    A change made in ``make linux-menuconfig`` and not written in
    ``linux.fragment`` is lost the next time the fragment changes or
    ``output`` is deleted, and it is not in your repository.
+
+.. seealso::
+
+   Buildroot user manual:
+
+   - `Storing the configuration of other components <https://buildroot.org/downloads/manual/manual.html#customize-store-package-config>`__: kernel and BusyBox configuration
+   - `Infrastructure for packages using kconfig <https://buildroot.org/downloads/manual/manual.html#_infrastructure_for_packages_using_kconfig_for_configuration_files>`__: configuration fragments and the ``linux-diff-config`` target
+
+   Raspberry Pi documentation: `The Linux kernel <https://www.raspberrypi.com/documentation/computers/linux_kernel.html>`__,
+   the kernel of the Raspberry Pi and its configuration.
