@@ -9,7 +9,7 @@ Finally, the student must implement a software application that measures
 3D acceleration using a transducer. The following variants of
 application are proposed to the student:
 
-1. Develop a simple console program developed in the C language.
+1. Develop a simple console program developed in the C/C++ language.
 
 2. (Optional) Develop an equivalent application using Python.
 
@@ -49,7 +49,8 @@ players, video editing and playing, games, development tools, etc.
 
 Follow the steps below to install the Raspbian Operating System:
 
-1) Download the `Raspberry PI Imager <https://www.raspberrypi.com/software/>`_ tool for your specific OS.
+1) Download the `Raspberry PI Imager <https://www.raspberrypi.com/software/>`_ tool for your specific OS. 
+After doenaloding check the file permissions and apply execution permissions in Linux if needed.
 
 2) Execute the application, and a window will be displayed. 
 
@@ -271,7 +272,7 @@ Integration of a 3-axis accelerometer with Raspberry-Pi
 Specifications
 ^^^^^^^^^^^^^^
 
-The student must investigate functions and commands and implement a C
+The student must investigate functions and commands and implement a C/C++
 program to get the following requirements:
 
 1. Show the values of the 3-axis acceleration obtained from the MPU-6000
@@ -298,7 +299,7 @@ gain access to I2C interface in the Raspberry Pi.
 Compiling & linking C program in Linux
 -----------------------------------------------
 
-In Linux, C/c++ programs are compiled and linked using the "make"
+In Linux, C/c++ programs are compiled and linked with the help of the "make"
 command. This command searches a "Makefile". A "Makefile" is a text file
 with the necessary information to compile and link and must be in the
 same directory of *myprogram.c*. The result will be *myprogram.o* and
