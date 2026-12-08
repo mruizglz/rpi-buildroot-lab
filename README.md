@@ -52,6 +52,7 @@ Every configuration change is saved with `make savedefconfig` and committed, eac
 | 4 | Cross-compile, deploy and debug your application from the host PC with **VS Code** and `gdbserver`. |
 | 5 | Package your application so that Buildroot builds it into the image. |
 | 6 | Customise the Linux kernel with a configuration fragment. |
+| IoT | Final project: an IoT application with a UDP client on the Raspberry Pi, a server on the PC and, optionally, ThingsBoard. |
 
 The course ends with a report and a presentation, both in LaTeX, built from the student repository.
 
@@ -63,7 +64,8 @@ The course ends with a report and a presentation, both in LaTeX, built from the 
 | [2. Getting started with RPI](https://mruizglz.github.io/rpi-buildroot-lab/gettingstartedrpi.html) | Raspberry Pi OS installation, SSH and serial access, compiling C/C++ with make, I²C accelerometer (Lab 1) |
 | [3. Embedded Linux with RPI](https://mruizglz.github.io/rpi-buildroot-lab/rpi-tutorial.html) | Buildroot from your git repository, build, SD card, boot and serial console with PuTTY, Ethernet, Wi-Fi, kernel configuration fragment |
 | [4. VS Code](https://mruizglz.github.io/rpi-buildroot-lab/vscode.html) | Remote-SSH with Raspberry Pi OS; cross-compiling and remote debugging with the Buildroot toolchain and `gdbserver` |
-| [5. Concept diagrams](https://mruizglz.github.io/rpi-buildroot-lab/concepts.html) | One diagram per step of the course |
+| [5. IoT application](https://mruizglz.github.io/rpi-buildroot-lab/iot-application.html) | Final project: UDP client on the Raspberry Pi and server on the PC, sensor data and statistics, optional ThingsBoard integration with MQTT |
+| [6. Concept diagrams](https://mruizglz.github.io/rpi-buildroot-lab/concepts.html) | One diagram per step of the course |
 | [Appendix A: Virtual machine](https://mruizglz.github.io/rpi-buildroot-lab/virtualmachine.html) | Preparing an Ubuntu 24.04 virtual machine and the host packages |
 | [Appendix B: Manual Buildroot configuration](https://mruizglz.github.io/rpi-buildroot-lab/annex-manual-config.html) | Downloading Buildroot and configuring every option by hand |
 | [Appendix C: Eclipse/CDT](https://mruizglz.github.io/rpi-buildroot-lab/eclipse.html) | Alternative IDE: cross-compiling and remote debugging with Eclipse |

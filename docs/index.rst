@@ -12,6 +12,7 @@ Building Embedded Linux for Raspberry PI
    gettingstartedrpi
    rpi-tutorial
    vscode
+   iot-application
    concepts
 
 .. toctree::

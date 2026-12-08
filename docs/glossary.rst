@@ -71,6 +71,10 @@ Acronyms
       Integrated Development Environment. Program to edit, compile and
       debug code, such as Visual Studio Code or Eclipse.
 
+   IoT
+      Internet of Things. Devices with sensors, connected to a network, that
+      send their data to a server or to a platform such as ThingsBoard.
+
    IP
       Internet Protocol. Every device on a network has an IP address, such
       as ``192.168.1.100``, used to reach it with ``ping`` or :term:`SSH`.
@@ -86,6 +90,11 @@ Acronyms
    MMU
       Memory Management Unit. Part of the processor that gives each program
       its own memory space.
+
+   MQTT
+      Message Queuing Telemetry Transport. Light protocol for IoT devices: a
+      client publishes messages on a *topic* to a server called *broker*.
+      ``mosquitto_pub`` is an MQTT client.
 
    OS
       Operating System. Linux, Windows and macOS are operating systems.
@@ -143,6 +152,11 @@ Acronyms
    UART
       Universal Asynchronous Receiver-Transmitter. Serial port of the
       Raspberry Pi, used as the console to see the boot messages and log in.
+
+   UDP
+      User Datagram Protocol. Sends independent messages (*datagrams*) over
+      :term:`IP`, without a connection and without guaranteeing delivery. The
+      IoT application uses it between the Raspberry Pi and the host PC.
 
    USB
       Universal Serial Bus.
