@@ -88,9 +88,9 @@
 <text x="636" y="543" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">write this to the card</text>
 <path d="M500 529 L536 529" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
 <rect x="24" y="574" width="16" height="12" rx="3" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
-<text x="46" y="584" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Runs on the host PC (Ubuntu VM)</text>
-<rect x="263.828125" y="574" width="16" height="12" rx="3" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
-<text x="285.828" y="584" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Tracked in git</text>
-<rect x="388.68359375" y="574" width="16" height="12" rx="3" fill="#F4F4F5" stroke="#6B7280" stroke-width="1.25"/>
-<text x="410.684" y="584" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Generated file (not in git)</text>
+<text x="46" y="584" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Runs on the host PC (Ubuntu)</text>
+<rect x="242.3828125" y="574" width="16" height="12" rx="3" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="264.383" y="584" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Tracked in git</text>
+<rect x="367.23828125" y="574" width="16" height="12" rx="3" fill="#F4F4F5" stroke="#6B7280" stroke-width="1.25"/>
+<text x="389.238" y="584" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Generated file (not in git)</text>
 </svg>

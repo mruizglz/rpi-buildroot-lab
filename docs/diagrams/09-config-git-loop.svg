@@ -45,8 +45,8 @@
 <path d="M358 329 L400 329" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
 <path d="M213 278 L213 304" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
 <rect x="68" y="380" width="290" height="50" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
-<text x="213" y="401" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">scripts/build.sh</text>
-<text x="213" y="419" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">savedefconfig + make, always</text>
+<text x="213" y="401" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">make</text>
+<text x="213" y="419" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">builds the image from output/.config</text>
 <circle cx="44" cy="405" r="11" fill="#2F6DB5"/>
 <text x="44" y="409.5" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5</text>
 <rect x="400" y="371.5" width="336" height="67" rx="8" fill="#F4F4F5" stroke="#6B7280" stroke-width="1.25"/>
@@ -57,10 +57,10 @@
 <path d="M213 354 L213 380" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
 <rect x="24" y="462" width="712" height="67" rx="8" fill="#FDECEC" stroke="#C62828" stroke-width="1.25"/>
 <text x="36" y="483" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">Forgot step 2?</text>
-<text x="36" y="501" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" xml:space="preserve">The image would not match git. build.sh saves it for you, so git status shows the change</text>
-<text x="36" y="518" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" xml:space="preserve">and the image is marked -dirty until you commit.</text>
+<text x="36" y="501" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" xml:space="preserve">Your change is only in output/.config: git diff shows nothing, the image does not match git,</text>
+<text x="36" y="518" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" xml:space="preserve">and the change is lost when output/ is deleted. Run make savedefconfig after every menuconfig.</text>
 <rect x="24" y="546" width="712" height="67" rx="8" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.25"/>
-<text x="36" y="567" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">Same rule for the other menus</text>
-<text x="36" y="585" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">make busybox-menuconfig  →  make busybox-update-config</text>
-<text x="36" y="602" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">make linux-menuconfig    →  copy the options to linux.fragment (Lab 6)</text>
+<text x="36" y="567" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">Same idea for the kernel (Lab 6)</text>
+<text x="36" y="585" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">make linux-menuconfig  →  make linux-diff-config  →  copy the options to linux.fragment</text>
+<text x="36" y="602" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">linux.fragment is written by hand: no make target generates it</text>
 </svg>

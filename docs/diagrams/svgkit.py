@@ -29,7 +29,7 @@ ACCENT = "#C62828"
 
 # kind -> (fill, stroke, legend text)
 KINDS = {
-    "host": ("#E8F0FB", "#2F6DB5", "Runs on the host PC (Ubuntu VM)"),
+    "host": ("#E8F0FB", "#2F6DB5", "Runs on the host PC (Ubuntu)"),
     "target": ("#E6F4EA", "#2E7D4F", "Runs on the Raspberry Pi"),
     "git": ("#FDF0E1", "#C26A12", "Tracked in git"),
     "file": ("#F4F4F5", "#6B7280", "Generated file (not in git)"),

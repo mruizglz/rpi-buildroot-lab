@@ -986,45 +986,100 @@ Customizing the Linux kernel
 Kernel configuration
 ^^^^^^^^^^^^^^^^^^^^
 
-Inside ``output``, execute the following command to configure the Linux
-kernel:
+The kernel has its own configuration, separate from the Buildroot
+configuration. Buildroot builds it by merging two files:
 
-.. code-block:: bash
+- ``bcm2711_defconfig``, the configuration of the Raspberry Pi 4 in the
+  kernel source.
+- ``br2-external/board/upm-rpi4/linux.fragment``, a short file in your
+  repository with **only your changes**, one option per line.
 
-   $ make linux-menuconfig
+``make linux-menuconfig`` does **not** write ``linux.fragment``: it only
+changes the temporary kernel configuration,
+``output/build/linux-custom/.config``. That file is not in git, and Buildroot
+replaces it with the merge of ``bcm2711_defconfig`` and ``linux.fragment``
+every time the fragment changes or ``output`` is deleted. **You write**
+``linux.fragment`` **by hand**, with the help of ``make linux-diff-config``.
+:numref:`fig-kernel-fragment` summarises the workflow.
 
-Using the different menus you can configure specific kernel features, add
-support for specific device drivers and multiple additional functionalities.
+.. note::
 
-``make linux-menuconfig`` changes only ``output/build/linux-custom/.config``,
-which is not in git and is regenerated when the kernel is configured again.
-To keep a change, add the option to
-``br2-external/board/upm-rpi4/linux.fragment``, one ``CONFIG_`` line per
-option, for example:
+   Buildroot also has ``make linux-update-config``, but it does not work when
+   a configuration fragment is used: it stops with *Unable to perform
+   linux-update-config when fragment files are set*.
 
-.. code-block:: text
+All the commands below are run inside ``output``.
 
-   CONFIG_I2C_CHARDEV=y
+1. **Explore and change the kernel configuration:**
 
-Buildroot applies this file on top of the kernel configuration
-``bcm2711_defconfig`` every time it configures the kernel. To check the value
-an option has now, use ``grep`` inside ``output``:
+   .. code-block:: bash
 
-.. code-block:: bash
+      $ make linux-menuconfig
 
-   $ grep CONFIG_I2C_CHARDEV build/linux-custom/.config
+   Using the different menus you can configure specific kernel features, add
+   support for specific device drivers and multiple additional
+   functionalities. To see the name of an option, move to it and press
+   ``?``: the help shows, for example, ``Symbol: I2C_CHARDEV``. Press ``/``
+   to search for an option by name. Exit saving the changes.
 
-Compile the Linux kernel again with:
+2. **See what you changed.** ``make linux-diff-config`` compares the current
+   kernel configuration with the one obtained from ``bcm2711_defconfig`` and
+   ``linux.fragment``:
 
-.. code-block:: bash
+   .. code-block:: bash
 
-   $ make linux-rebuild
+      $ make linux-diff-config
+       I2C_CHARDEV m -> y
+       SOUND y -> n
+      -SND m
 
-To get the new sdcard.img file, execute:
+   Each line that starts with a space is an option you changed, with its old
+   and new value (``y`` built into the kernel, ``m`` built as a module,
+   ``n`` disabled). Lines that start with ``+`` or ``-`` are options that
+   appear or disappear as a consequence: here ``SND`` disappears because it
+   depends on ``SOUND``. Write in the fragment only the options you changed.
 
-.. code-block:: bash
+3. **Write the changes in** ``br2-external/board/upm-rpi4/linux.fragment``,
+   with a text editor, in the format of a kernel ``.config`` file: add
+   ``CONFIG_`` in front of each name. To disable an option, write
+   ``# CONFIG_<name> is not set``, not ``CONFIG_<name>=n``:
 
-   $ make
+   .. code-block:: text
 
-Commit the change to ``linux.fragment`` with a message that says which
-option you changed and why.
+      CONFIG_I2C_CHARDEV=y
+      # CONFIG_SOUND is not set
+
+4. **Check the fragment.** Run ``make linux-diff-config`` again. If it shows
+   nothing, ``linux.fragment`` contains all your changes. If it still shows
+   some lines, add them to the fragment.
+
+5. **Apply the fragment and build the image.** ``make linux-reconfigure``
+   merges ``bcm2711_defconfig`` and ``linux.fragment`` again and compiles the
+   kernel; ``make`` generates the new ``sdcard.img``:
+
+   .. code-block:: bash
+
+      $ make linux-reconfigure
+      $ make
+
+   To check the value an option has now, use ``grep``:
+
+   .. code-block:: bash
+
+      $ grep CONFIG_I2C_CHARDEV build/linux-custom/.config
+      CONFIG_I2C_CHARDEV=y
+
+6. **Save the fragment in git**, from the folder of your repository, with a
+   message that says which option you changed and why:
+
+   .. code-block:: bash
+
+      $ cd ..
+      $ git add br2-external/board/upm-rpi4/linux.fragment
+      $ git commit -m "lab6: enable the I2C character device in the kernel"
+
+.. warning::
+
+   A change made in ``make linux-menuconfig`` and not written in
+   ``linux.fragment`` is lost the next time the fragment changes or
+   ``output`` is deleted, and it is not in your repository.

@@ -33,10 +33,11 @@
 <text x="107" y="401" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">1. Explore</text>
 <text x="107" y="419" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">make</text>
 <text x="107" y="436" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">linux-menuconfig</text>
-<rect x="206" y="380" width="166" height="67" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<rect x="206" y="380" width="166" height="84" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
 <text x="289" y="401" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">2. Write it down</text>
-<text x="289" y="419" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">add the options to</text>
-<text x="289" y="436" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">linux.fragment</text>
+<text x="289" y="419" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">make linux-diff-config,</text>
+<text x="289" y="436" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">copy by hand to</text>
+<text x="289" y="453" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">linux.fragment</text>
 <rect x="388" y="380" width="166" height="67" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
 <text x="471" y="401" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">3. Apply</text>
 <text x="471" y="419" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">make</text>
@@ -45,12 +46,12 @@
 <text x="653" y="401" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">4. Commit</text>
 <text x="653" y="419" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">git add</text>
 <text x="653" y="436" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">linux.fragment</text>
-<path d="M190 413.5 L206 413.5" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
-<path d="M372 413.5 L388 413.5" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<path d="M190 413.5 L206 422" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<path d="M372 422 L388 413.5" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
 <path d="M554 413.5 L570 413.5" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
 <rect x="24" y="470" width="712" height="50" rx="8" fill="#FDECEC" stroke="#C62828" stroke-width="1.25"/>
 <text x="36" y="491" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">Changes made only in linux-menuconfig are lost</text>
-<text x="36" y="509" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" xml:space="preserve">They live in output/, which make clean deletes, and they are not in git.</text>
+<text x="36" y="509" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" xml:space="preserve">They live only in output/, not in git, and are replaced when linux.fragment changes or output/ is deleted.</text>
 <rect x="24" y="552" width="712" height="118" rx="8" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.25"/>
 <text x="36" y="573" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">Example: the fragment and the defconfig line that uses it</text>
 <text x="36" y="591" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve"># linux.fragment</text>
@@ -63,7 +64,7 @@
 <rect x="218.4375" y="700" width="16" height="12" rx="3" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
 <text x="240.438" y="710" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Tracked in git</text>
 <rect x="343.29296875" y="700" width="16" height="12" rx="3" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
-<text x="365.293" y="710" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Runs on the host PC (Ubuntu VM)</text>
-<rect x="583.12109375" y="700" width="16" height="12" rx="3" fill="#FDECEC" stroke="#C62828" stroke-width="1.25"/>
-<text x="605.121" y="710" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Common mistake</text>
+<text x="365.293" y="710" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Runs on the host PC (Ubuntu)</text>
+<rect x="561.67578125" y="700" width="16" height="12" rx="3" fill="#FDECEC" stroke="#C62828" stroke-width="1.25"/>
+<text x="583.676" y="710" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Common mistake</text>
 </svg>

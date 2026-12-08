@@ -63,7 +63,7 @@ def d00_overview():
     boot = d.box(516, 199, 204, "Boots from microSD", ["firmware, kernel, rootfs"], "target")
     cons = d.box(516, 289, 204, "Linux console", ["login as root"], "target")
     app = d.box(516, 379, 204, "Your application", ["runs under gdbserver"], "target")
-    sd = d.box(296, 199, 168, "microSD card", ["scripts/flash.sh"], "plain")
+    sd = d.box(296, 199, 168, "microSD card", ["written with dd"], "plain")
     ser = d.box(296, 289, 168, "USB-TTL cable", ["115200 baud"], "plain")
     net = d.box(296, 379, 168, "Ethernet / Wi-Fi", ["ssh, scp, gdbserver"], "plain")
     d.arrow([bottom(repo), top(br)])
@@ -302,11 +302,11 @@ def d06_sdcard():
     s1 = d.box(24, 452, 224, "1. Find the card", ["lsblk", "(size = your card)"], "host", mono=True)
     s2 = d.box(268, 452, 224, "2. Unmount it", ["sudo umount /dev/sdX1", "sudo umount /dev/sdX2"], "host",
                mono=True)
-    s3 = d.box(512, 452, 224, "3. Write the image", ["scripts/flash.sh", "/dev/sdX"], "host", mono=True)
+    s3 = d.box(512, 452, 224, "3. Write the image", ["sudo dd if=sdcard.img", "of=/dev/sdX"], "host", mono=True)
     d.arrow([right(s1), left(s2)])
     d.arrow([right(s2), left(s3)])
     d.box(24, 540, 712, "/dev/sda is the PC's own disk",
-          ["Writing sdcard.img there erases Ubuntu. flash.sh refuses to write to it."], "warn")
+          ["Writing sdcard.img there erases Ubuntu. On a lab PC it can also be /dev/nvme0n1: check with lsblk."], "warn")
     d.legend(632)
     return d
 
@@ -416,7 +416,7 @@ def d09_config_loop():
         ("make savedefconfig", ["keep only what you changed"], "host"),
         ("git diff", ["review the changed lines"], "host"),
         ("git commit", ["one change, one commit"], "git"),
-        ("scripts/build.sh", ["savedefconfig + make, always"], "host"),
+        ("make", ["builds the image from output/.config"], "host"),
     ]
     arts = [
         (".config", ["output/.config: every option,", "regenerated, not in git"], "file"),
@@ -437,12 +437,12 @@ def d09_config_loop():
         if i:
             d.arrow([bottom(sb[i - 1]), top(b)])
     d.box(24, 462, 712, "Forgot step 2?", [
-        "The image would not match git. build.sh saves it for you, so git status shows the change",
-        "and the image is marked -dirty until you commit.",
+        "Your change is only in output/.config: git diff shows nothing, the image does not match git,",
+        "and the change is lost when output/ is deleted. Run make savedefconfig after every menuconfig.",
     ], "warn", align="left")
-    d.box(24, 546, 712, "Same rule for the other menus", [
-        "make busybox-menuconfig  →  make busybox-update-config",
-        "make linux-menuconfig    →  copy the options to linux.fragment (Lab 6)",
+    d.box(24, 546, 712, "Same idea for the kernel (Lab 6)", [
+        "make linux-menuconfig  →  make linux-diff-config  →  copy the options to linux.fragment",
+        "linux.fragment is written by hand: no make target generates it",
     ], "plain", mono=True, align="left")
     return d
 
@@ -574,7 +574,7 @@ def d13_kernel():
     w, gap = 166, 16
     specs = [
         ("1. Explore", ["make", "linux-menuconfig"]),
-        ("2. Write it down", ["add the options to", "linux.fragment"]),
+        ("2. Write it down", ["make linux-diff-config,", "copy by hand to", "linux.fragment"]),
         ("3. Apply", ["make", "linux-reconfigure"]),
         ("4. Commit", ["git add", "linux.fragment"]),
     ]
@@ -583,7 +583,7 @@ def d13_kernel():
     for i in range(3):
         d.arrow([right(sb[i]), left(sb[i + 1])])
     d.box(24, 470, 712, "Changes made only in linux-menuconfig are lost",
-          ["They live in output/, which make clean deletes, and they are not in git."], "warn", align="left")
+          ["They live only in output/, not in git, and are replaced when linux.fragment changes or output/ is deleted."], "warn", align="left")
     d.box(24, 552, 712, "Example: the fragment and the defconfig line that uses it", [
         "# linux.fragment",
         "CONFIG_I2C_CHARDEV=y",
