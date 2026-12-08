@@ -52,18 +52,18 @@ packages that would be installed (see :numref:`synaptic`).
 
    Synaptic window
 
-Installing the serial terminal programs
----------------------------------------
+Installing the serial terminal program
+--------------------------------------
 
 You need to execute:
 
 .. code-block:: bash
 
-   $ sudo apt-get install picocom putty
+   $ sudo apt-get install putty
    $ sudo usermod -aG dialout $USER
 
-The second command gives your user access to the serial ports, so the
-terminal programs do not need `sudo`. Log out and log in again to apply it.
+The second command gives your user access to the serial ports, so PuTTY
+does not need `sudo`. Log out and log in again to apply it.
 
 Installing packages for supporting Buildroot.
 ---------------------------------------------

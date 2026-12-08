@@ -6,8 +6,8 @@
 <text x="24" y="52" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563">Lab 2: three wires give you the Linux console before the network works</text>
 <rect x="24" y="78" width="250" height="67" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
 <text x="149" y="99" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">Host PC</text>
-<text x="149" y="117" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">picocom -b 115200</text>
-<text x="149" y="134" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">/dev/ttyUSB0</text>
+<text x="149" y="117" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">PuTTY, serial</text>
+<text x="149" y="134" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">/dev/ttyUSB0, 115200</text>
 <rect x="330" y="78" width="330" height="80" rx="8" fill="#FFF8D6" stroke="#A08000" stroke-width="1.25"/>
 <text x="346" y="100" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">USB-TTL adapter (3.3 V)</text>
 <text x="400" y="140" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">GND</text>

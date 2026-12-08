@@ -57,7 +57,7 @@ def d00_overview():
     d.container(500, 70, 236, 374, "Raspberry Pi 4", "target")
     repo = d.box(40, 108, 204, "Student git repo", ["br2-external/, src/,", "buildroot/ (submodule)"], "git")
     br = d.box(40, 199, 204, "Buildroot (make)", ["builds sdcard.img"], "host")
-    term = d.box(40, 289, 204, "Serial terminal", ["picocom"], "host")
+    term = d.box(40, 289, 204, "Serial terminal", ["PuTTY"], "host")
     code = d.box(40, 379, 204, "VS Code", ["cross-compile and debug"], "host")
     hw = d.box(516, 108, 204, "Raspberry Pi 4 Model B", ["BCM2711, 4 x Cortex-A72"], "hw")
     boot = d.box(516, 199, 204, "Boots from microSD", ["firmware, kernel, rootfs"], "target")
@@ -318,7 +318,7 @@ def d07_serial():
                 "Cross the data lines: adapter TXD goes to the Pi's RXD",
                 "Lab 2: three wires give you the Linux console before the network works", 520)
     black, orange, yellow = "#111827", "#E07012", "#C99A00"
-    host = d.box(24, 78, 250, "Host PC", ["picocom -b 115200", "/dev/ttyUSB0"], "host", mono=True)
+    host = d.box(24, 78, 250, "Host PC", ["PuTTY, serial", "/dev/ttyUSB0, 115200"], "host", mono=True)
     d.rect(330, 78, 330, 80, fill=KINDS["hw"][0], stroke=KINDS["hw"][1], rx=8)
     d._use_kind("hw")
     d.text(346, 100, "USB-TTL adapter (3.3 V)", size=13.5, bold=True)

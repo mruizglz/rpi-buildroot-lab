@@ -287,7 +287,7 @@ connect to it).
 .. figure:: rpi/media/image29.png
    :width: 4.45in
    :height: 2.90434in
-   :name: putty
+   :name: eclipse-run-putty
    :align: center
 
    Run test program in Raspberry Pi

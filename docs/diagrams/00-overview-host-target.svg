@@ -17,7 +17,7 @@
 <text x="142" y="238" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">builds sdcard.img</text>
 <rect x="40" y="289" width="204" height="50" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
 <text x="142" y="310" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">Serial terminal</text>
-<text x="142" y="328" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">picocom</text>
+<text x="142" y="328" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">PuTTY</text>
 <rect x="40" y="379" width="204" height="50" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
 <text x="142" y="400" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">VS Code</text>
 <text x="142" y="418" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">cross-compile and debug</text>

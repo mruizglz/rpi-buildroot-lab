@@ -709,28 +709,58 @@ In the virtual machine, first connect the USB-RS232 adapter to the virtual
 machine with the *Removable Devices* menu of VMware; otherwise it stays
 connected to the lab PC and Ubuntu does not see it.
 
-To open the serial console you need access to the serial port. Do this
-once on the host PC, then log out and log in again:
+The serial console is opened with **PuTTY**, a terminal program for serial
+lines and :term:`SSH`. If it is not installed on the host PC, install it:
+
+.. code-block:: bash
+
+   $ sudo apt install putty
+
+To open the serial port without ``sudo``, your user must belong to the
+``dialout`` group. Do this once on the host PC, then log out and log in
+again:
 
 .. code-block:: bash
 
    $ sudo usermod -aG dialout $USER
 
-Then open a Terminal and run `picocom` (no `sudo` needed). To exit picocom,
-press Ctrl+A and then Ctrl+X.
+Find the name of the serial port. Connect the USB-RS232 adapter and run:
 
 .. code-block:: bash
 
-   $ picocom -b 115200 /dev/ttyUSB0
+   $ sudo dmesg | tail
+   ...
+   usb 1-1: FTDI USB Serial Device converter now attached to ttyUSB0
 
-**Apply the power to the Raspberry PI,** and you will see the booting
-messages. If you prefer a graphical program, `putty` works the same way
-(also without `sudo`): configure it as shown in :numref:`putty` and press
-“Open”.
+The adapter is usually ``/dev/ttyUSB0``. You can also list the serial
+ports with ``ls /dev/ttyUSB*``.
+
+Open PuTTY from the list of applications, or from a terminal with
+``putty &``, and configure it as shown in :numref:`putty`:
+
+.. list-table:: PuTTY configuration for the serial console
+   :name: putty-settings
+   :header-rows: 1
+   :widths: 4 6
+
+   * - Setting
+     - Value
+   * - *Session → Connection type*
+     - **Serial**
+   * - *Session → Serial line*
+     - ``/dev/ttyUSB0`` (the name you found with ``dmesg``)
+   * - *Session → Speed*
+     - **115200**
+   * - *Connection → Serial → Data bits / Stop bits / Parity*
+     - 8 / 1 / None
+   * - *Connection → Serial → Flow control*
+     - **None**. With the default value, XON/XOFF, some keys may not work
 
 .. tip::
-    **[Serial interface identification in Linux]:** In Linux the  serial devices are identified typically with the names       /dev/ttyS0, /dev/ttyS1, etc. In the figure, the example has   been checked with a serial port implemented with a USB-RS232 converter. This is the reason why the name is **/dev/ttyUSB0**.   In your computer, you need to find the identification of   your serial port. Use Linux **dmesg** command to do this.    
 
+   To avoid typing the configuration every time, write a name in *Saved
+   Sessions* (for example ``rpi-serial``) and press **Save**. Next time,
+   select it and press **Load**.
 
 .. figure:: rpi/media/image19.png
    :alt: Putty serial line
@@ -739,9 +769,11 @@ messages. If you prefer a graphical program, `putty` works the same way
    :name: putty
    :align: center
 
-   Putty program main window.
+   PuTTY configured for the serial console.
 
-After a few seconds, you will see a lot of messages displayed on the
+Press **Open**. A black window opens: it is the console of the Raspberry Pi.
+**Apply the power to the Raspberry PI.** After a few seconds, you will see a
+lot of messages displayed on the
 terminal. Linux kernel is booting, and the operating system is running
 its configuration and initial daemons. If the system boots correctly,
 you will see an output like the one represented in :numref:`linuxboot`. Introduce
