@@ -66,7 +66,9 @@ After doenaloding check the file permissions and apply execution permissions in 
 
 .. warning::
    **[VERY IMPORTANT]:** Confirm the destination device where the image is burned because this information is not recoverable.
+
 3) Wait until the program ends writing the SD Card **(this can take up to one hour depending on your SD card category and model)**.
+
 
 .. note::
    You can find more information about the Raspberry Pi Imager tool in the `official documentation <https://www.raspberrypi.com/documentation/computers/getting-started.html#install-using-imager>`_
@@ -265,57 +267,32 @@ commands:
     $ sudo apt upgrade
     
     
-
-Integration of a 3-axis accelerometer with Raspberry-Pi 
--------------------------------------------------------
-
-Specifications
-^^^^^^^^^^^^^^
-
-The student must investigate functions and commands and implement a C/C++
-program to get the following requirements:
-
-1. Show the values of the 3-axis acceleration obtained from the MPU-6000
-   :term:`I2C` sensor.
-
-2. The measurement readings are shown every 3 seconds.
-
-Suggested Improvements
-^^^^^^^^^^^^^^^^^^^^^^
-
--  Analyses the problem of offsets in the values returned. Define and
-   implement a method to get corrected values
-
--  Get stop the program if "CRTL-C" is typed.
-
-
-Optional: Python Script
-^^^^^^^^^^^^^^^^^^^^^^^
-
-For advanced students, the implementation of this exercise in Python is
-proposed. For this, you can use any of the multiple Python modules that
-gain access to I2C interface in the Raspberry Pi.
-
-Compiling & linking C program in Linux
+Compiling & linking a C program in Linux
 -----------------------------------------------
 
-In Linux, C/c++ programs are compiled and linked with the help of the "make"
-command. This command searches a "Makefile". A "Makefile" is a text file
-with the necessary information to compile and link and must be in the
-same directory of *myprogram.c*. The result will be *myprogram.o* and
-*myprogram* (executable).
+In Linux, C programs are tipically compiled and linked with the help of the "make"
+command. This command searches for a "Makefile". A "Makefile" is a text file
+with the necessary information to organize the compilation and linking process. For example, if we have a C program called *myprogram.c*, the corresponding "Makefile" must be in the
+same directory of *myprogram.c* and we want to compile it and link with the glibc, libthread and libm libraries, one possible Makefile is shown below. The result will be *myprogram.o* and
+*myprogram* (executable). The compiler used is gcc, the include files are located in a system folder (/usr/include) and the libraries are located in /usr/lib. 
+The compiler flags are set to show all warnings and create debugging sysmbols. 
+Executing "make" will create the object file and the executable. The command "make clean" will remove the object file and the executable.
+T
+
 
 .. code-block:: Makefile
    :caption: Detail Makefile
 
-   DEBUG= -O2 #Debugging Level
-
-   CC= gcc #Compiler command
-   INCLUDE= -I/usr/local/include #Include directory
-   CFLAGS= $(DEBUG) -Wall $(INCLUDE) -Winline #Compiler Flags
-   LDFLAGS= -L/usr/local/lib #Linker Flags
-
-   LIBS= -lpthread -lm #Libraries used if needed
+   DEBUG= -g -O0 #Debugging Level
+   #Compiler command
+   CC?= gcc 
+   INCLUDE= -I/usr/include #Include directory
+   #Compiler Flags
+   CFLAGS= $(DEBUG) -Wall $(INCLUDE)  
+   #Linker Flags
+   LDFLAGS= -L/usr/lib 
+   #Libraries used if needed
+   LIBS= -lpthread -lm 
 
    SRC = myprogram.c
 
@@ -324,13 +301,276 @@ same directory of *myprogram.c*. The result will be *myprogram.o* and
 
    $(BIN):	 $(OBJ)
    	@echo [link] $@
-   	$(CC) -o $@ $< $(LDFLAGS) $(LIBS)
+   	$(CC) $(LDFLAGS) -o $@ $<  $(LIBS)
    .c.o:
-   	@echo [Compile] $<
+   	@echo [Compile] $^
    	$(CC) -c $(CFLAGS) $< -o $@
 
    clean:
    	@rm -f $(OBJ) $(BIN)
+
+
+
+Compiling and linking a C++ program
+-----------------------------------
+
+To compile a C++ program, the ``Makefile`` uses the C++ compiler, ``g++``,
+through the variable ``CXX``, and its options through ``CXXFLAGS``. The
+``Makefile`` in :numref:`makefile-cpp` builds the program *app* from the files
+*main.cpp* and *func.cpp*. Running ``make`` creates the object files
+*main.o* and *func.o* and the executable *app*; ``make clean`` deletes them.
+
+.. code-block:: Makefile
+   :caption: Example Makefile for a C++ program
+   :name: makefile-cpp
+
+   # C++ compiler. "?=" keeps the value of CXX if it is given from outside,
+   # for example "make CXX=aarch64-linux-g++" to cross-compile
+   CXX ?= g++
+
+   # -O0: no optimisation, -g: debugging symbols for gdb, -Wall: all warnings
+   CXXFLAGS ?= -O0 -g
+   CXXFLAGS += -Wall
+
+   # Libraries to link: -lm is the math library
+   LIBS = -lpthread -lm
+
+   SRC = main.cpp func.cpp
+   OBJ = $(SRC:.cpp=.o)
+   BIN = app
+
+   $(BIN): $(OBJ)
+   	@echo [link] $@
+   	$(CXX) $(LDFLAGS) -o $@ $^ $(LIBS)
+
+   %.o: %.cpp
+   	@echo [compile] $<
+   	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+   clean:
+   	rm -f $(OBJ) $(BIN)
+
+   .PHONY: clean
+
+The differences with the C ``Makefile`` are:
+
+- ``CXX`` and ``CXXFLAGS`` replace ``CC`` and ``CFLAGS``.
+- ``$(SRC:.cpp=.o)`` gets the object names from the ``.cpp`` files.
+- The rule ``%.o: %.cpp`` compiles each ``.cpp`` file.
+- The program is linked with ``$(CXX)``. ``g++`` adds the C++ standard
+  library automatically; linking with ``gcc`` fails with errors such as
+  ``undefined reference to std::cout``.
+
+.. note::
+
+   To call C functions from C++ code, declare them in the header inside
+   ``extern "C" { ... }``. Otherwise the linker does not find them, because
+   C++ changes the names of the functions internally.
+
+.. warning::
+
+   The command lines of a rule (the indented lines) must start with a **tab**,
+   not with spaces. If you copy this Makefile from the web page, the tabs
+   become spaces and ``make`` fails with ``*** missing separator. Stop.``
+   Replace the spaces at the start of those lines with a tab.
+
+
+Integration of a 3-axis accelerometer with Raspberry Pi
+-------------------------------------------------------
+
+The MPU-6000 is a motion sensor with a 3-axis accelerometer and a 3-axis
+gyroscope. In this lab you only use the accelerometer, through the
+:term:`I2C` bus of the Raspberry Pi. The MPU-6050 is the same sensor with
+only the I2C interface; the registers and the program are the same for both.
+
+Specifications
+^^^^^^^^^^^^^^
+
+Investigate the functions and commands needed and implement a C/C++ program
+that meets the following requirements:
+
+1. Show the values of the 3-axis acceleration obtained from the MPU-6000
+   :term:`I2C` sensor, in units of *g* (1 g = 9.81 m/s²), with two
+   decimals.
+
+2. Show a new reading every 3 seconds.
+
+3. If the sensor cannot be opened or does not answer, show a clear error
+   message and end with an error code.
+
+Write the program in ``src/accel-mpu/`` of your repository. It already
+contains a skeleton (``accel-mpu.c``) and a ``Makefile``. Commit your work
+and finish with the tag ``lab1``.
+
+Connecting the sensor
+^^^^^^^^^^^^^^^^^^^^^
+
+.. list-table:: Connection of the MPU-6000 module to the 40-pin header
+   :name: mpu-wiring
+   :header-rows: 1
+   :widths: 2 3 5
+
+   * - Sensor pin
+     - Raspberry Pi pin
+     - Notes
+   * - VCC
+     - Pin 1 (3.3 V)
+     - Do not use 5 V
+   * - GND
+     - Pin 6 (GND)
+     -
+   * - SDA
+     - Pin 3 (GPIO2, SDA1)
+     - I2C data
+   * - SCL
+     - Pin 5 (GPIO3, SCL1)
+     - I2C clock
+   * - AD0
+     - Not connected, or GND
+     - Selects the address: 0x68 with AD0 low, 0x69 with AD0 high
+
+.. warning::
+
+   Connect and disconnect the sensor with the Raspberry Pi turned off.
+
+Checking the sensor from the terminal
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Before writing any code, check that Linux sees the sensor. Enable the I2C
+interface (see question 2) and install the ``i2c-tools`` package. Then:
+
+.. code-block:: bash
+
+    $ ls /dev/i2c*                 # the bus of the header is /dev/i2c-1
+    $ i2cdetect -y 1               # the sensor appears as 68 (or 69)
+    $ i2cget -y 1 0x68 0x75        # WHO_AM_I register: must answer 0x68
+
+If ``i2cdetect`` shows no device, check the wiring before going on.
+
+Registers you need
+^^^^^^^^^^^^^^^^^^
+
+The sensor is controlled by reading and writing 8-bit registers.
+:numref:`mpu-registers` lists the ones used in this lab. Look them up in the
+*MPU-6000/MPU-6050 Register Map and Descriptions* document of the
+manufacturer (TDK InvenSense) to understand each bit.
+
+.. list-table:: MPU-6000 registers used in this lab
+   :name: mpu-registers
+   :header-rows: 1
+   :widths: 2 3 6
+
+   * - Address
+     - Name
+     - Use
+   * - 0x75
+     - WHO_AM_I
+     - Identifies the sensor. Reads 0x68
+   * - 0x6B
+     - PWR_MGMT_1
+     - Check the default value and configure the sensor to not sleep
+   * - 0x1A
+     - ACCEL_CONFIG
+     - Selects the range: ±2 g, ±4 g, ±8 g or ±16 g
+   * - 0x3B to 0x40
+     - ACCEL_XOUT_H … ACCEL_ZOUT_L
+     - Acceleration in X, Y and Z: six bytes, two per axis
+
+Each axis is a 16-bit signed number (two's complement), sent as two bytes,
+**high byte first**. To convert it to *g*, divide by the sensitivity of the
+selected range: 16384 for ±2 g (the default), 8192 for ±4 g, 4096 for ±8 g
+and 2048 for ±16 g.
+
+.. tip::
+
+   With the sensor flat and still, the result should be close to
+   X = 0 g, Y = 0 g, Z = 1 g: the only acceleration is gravity.
+
+Accessing I2C from a C program: firts approach
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Linux gives access to the I2C bus through the device file ``/dev/i2c-'x'``
+(driver ``i2c-dev``). The usual sequence is:
+
+1. ``open()`` the device ``/dev/i2c-'x'``.
+2. ``ioctl()`` with ``I2C_SLAVE`` and the address of the sensor (0x68), so
+   that the following operations go to it (header ``<linux/i2c-dev.h>``).
+3. To write a register, ``write()`` two bytes: the register address and the
+   value.
+4. To read registers, ``write()`` one byte with the address of the first
+   register, then ``read()`` the number of bytes you need. The sensor
+   advances the register address automatically, so one read of six bytes
+   from 0x3B returns the three axes.
+5. ``close()`` the device when the program ends.
+
+Check the return value of every call and use ``perror()`` to show the reason
+of an error.
+
+
+Accessing I2C from a C program: the ``I2C_RDWR`` approach
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Reading a register with ``write()`` and ``read()`` makes **two separate I2C
+transactions**: the first one sends the address of the register and ends
+with a STOP condition; the second one starts again and reads the data.
+
+The ``I2C_RDWR`` request of ``ioctl()`` sends several messages as **one
+combined transaction**: between the write of the register address and the
+read of the data there is a *repeated START* instead of a STOP and a new
+START. :numref:`i2c-sequences` compares both sequences on the bus.
+
+.. code-block:: text
+   :caption: Reading the six acceleration bytes, as seen on the I2C bus
+   :name: i2c-sequences
+
+   write() + read(): two transactions
+     S | 0x68+W | 0x3B | P          S | 0x68+R | X_H X_L Y_H Y_L Z_H Z_L | P
+
+   ioctl(I2C_RDWR): one combined transaction
+     S | 0x68+W | 0x3B | Sr | 0x68+R | X_H X_L Y_H Y_L Z_H Z_L | P
+
+   S = START   Sr = repeated START   P = STOP   W/R = write/read bit
+
+The combined transaction is the sequence that the MPU-6000 datasheet
+describes for reading registers, and it has two advantages:
+
+- **It is atomic.** The bus is not released between the write and the read,
+  so no other program or bus master can use the sensor in between and
+  change the register being read.
+- **The address goes in each message.** ``I2C_RDWR`` does not need the
+  ``ioctl(fd, I2C_SLAVE, 0x68)`` call, and the same file descriptor can talk
+  to several devices on the bus.
+
+Many sensors, the MPU-6000 included, also accept the two separate
+transactions, because they remember the register address after the STOP.
+Others require the repeated START, and then only ``I2C_RDWR`` works.
+
+
+Suggested improvements
+^^^^^^^^^^^^^^^^^^^^^^
+
+- **Offsets.** Even when the sensor is still, the values are not exactly
+  0, 0 and 1 g. Analyse the problem of offsets in the values returned, and
+  define and implement a method to get corrected values. For example: at
+  start-up, with the sensor flat and still, average a number of readings,
+  compute the offset of each axis with respect to the expected values, and
+  subtract it from every later reading.
+
+- **Stop with Ctrl+C.** Make the program end cleanly when Ctrl+C is pressed:
+  close the device and show a final message. Ctrl+C sends the signal
+  ``SIGINT``; install a handler with ``sigaction()`` that sets a variable of
+  type ``volatile sig_atomic_t``, and check it in the main loop.
+
+- **Range.** Let the user choose the range (±2 g … ±16 g) with a
+  command-line argument, and apply the right sensitivity.
+
+
+Optional: Python Script
+^^^^^^^^^^^^^^^^^^^^^^^
+
+For advanced students, the implementation of this exercise in Python is
+proposed. For this, you can use any of the multiple Python modules that
+gain access to I2C interface in the Raspberry Pi.
 
 Questions to be reported to instructors
 -------------------------------------------------
