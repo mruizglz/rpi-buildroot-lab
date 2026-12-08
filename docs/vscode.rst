@@ -73,7 +73,7 @@ because the Raspberry Pi :term:`OS` that we installed on the Pi includes all the
 From then on, the file explorer shows the files of the Pi, the integrated terminal is a terminal on the
 Pi, and ``make``, ``gcc`` and ``gdb`` run on the Pi.
 
-.. figure:: diagrams/15-vscode-remote-ssh.svg
+.. figure:: diagrams/15-vscode-remote-ssh.drawio.svg
    :name: fig-vscode-remote
    :width: 100%
    :align: center
@@ -403,7 +403,7 @@ and run them there.
 *c_cpp_properties.json* (code completion with the Buildroot headers). When you press **F5**, VSCode runs
 the steps in order, from building the program to debugging it on the Raspberry Pi.
 
-.. figure:: diagrams/16-vscode-cross-debug.svg
+.. figure:: diagrams/16-vscode-cross-debug.drawio.svg
    :name: fig-vscode-cross
    :width: 100%
    :align: center

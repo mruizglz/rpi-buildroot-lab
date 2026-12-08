@@ -85,7 +85,7 @@ sphinx-build -b html docs _build/html      # HTML site in _build/html/index.html
 sphinx-build -M simplepdf docs _build      # PDF in _build/simplepdf/
 ```
 
-The diagrams are generated from code. To change one, edit `docs/diagrams/make_diagrams.py`, run `python3 make_diagrams.py` inside `docs/diagrams/` and commit both the script and the `.svg` files (see [docs/diagrams/README.md](docs/diagrams/README.md)).
+The diagrams are draw.io files (`docs/diagrams/*.drawio.svg`): open one with draw.io (desktop, [app.diagrams.net](https://app.diagrams.net) or the *Draw.io Integration* extension of VS Code), save it with the same name and commit it. Colours and style are described in [docs/diagrams/README.md](docs/diagrams/README.md).
 
 ## Contributing
 
