@@ -13,6 +13,11 @@ Acronyms
 .. glossary::
    :sorted:
 
+   ADC
+      Analog-to-Digital Converter. Converts a voltage, for example the
+      current of a photodiode, into a number. The TCS34725 has one 16-bit ADC
+      per colour channel.
+
    ARM
       Advanced RISC Machines. Family of processors designed by Arm. The
       Raspberry Pi 4 has four ARM Cortex-A72 cores, which use the 64-bit
@@ -98,6 +103,10 @@ Acronyms
 
    OS
       Operating System. Linux, Windows and macOS are operating systems.
+
+   RGB
+      Red, Green, Blue. A colour described by the amount of each of the three
+      primary colours, usually from 0 to 255.
 
    RAM
       Random Access Memory. The working memory of a computer. Its content is

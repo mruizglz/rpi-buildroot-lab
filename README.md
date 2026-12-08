@@ -33,7 +33,7 @@ Both are generated automatically from the `docs/` folder by GitHub Actions on ev
 | Lab | Work |
 | --- | --- |
 | 0 | Ubuntu, the terminal and git: create your repository from the template, first commit and tag. |
-| 1 | Raspberry Pi OS: read a 3-axis accelerometer (MPU-6000) over I²C with a C program, developed with VS Code Remote-SSH. |
+| 1 | Raspberry Pi OS: read a 3-axis accelerometer (MPU-6000) and a colour sensor (TCS34725) over I²C with C programs, developed with VS Code Remote-SSH. |
 | 2 | Configure and build a complete embedded Linux system with **Buildroot** (cross toolchain, kernel, root filesystem, SD card image) and boot it with the serial console. |
 | 3 | Make it yours: configuration changes in git, Ethernet and Wi-Fi, traceability of each image. |
 | 4 | Cross-compile, deploy and debug your application from the host PC with **VS Code** and `gdbserver`. |
@@ -67,7 +67,7 @@ Both are generated automatically from the `docs/` folder by GitHub Actions on ev
 | Item | Version used in the course |
 | --- | --- |
 | Board | Raspberry Pi 4 Model B (Broadcom BCM2711, 4 × Cortex-A72) |
-| Sensor | MPU-6000/MPU-6050 accelerometer module on I²C (address 0x68) |
+| Sensors | MPU-6000/MPU-6050 accelerometer (address 0x68) and TCS34725 colour sensor (address 0x29), on I²C |
 | Serial console | USB-TTL 3.3 V adapter (FTDI TTL-232R-3V3) and PuTTY |
 | Host PC | Ubuntu 24.04 LTS, on the lab PC or in a VMware virtual machine |
 | Build system | [Buildroot 2025.02.20](https://buildroot.org/) (LTS, supported until March 2028) |

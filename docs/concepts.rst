@@ -49,6 +49,13 @@ Lab 1: Raspberry Pi OS and the sensor
 
    From your C program to the accelerometer through the :term:`kernel` :term:`I2C` drivers.
 
+.. figure:: diagrams/17-i2c-breadboard-wiring.drawio.svg
+   :name: fig-i2c-breadboard-all
+   :width: 100%
+   :align: center
+
+   Both I2C sensors, the accelerometer and the colour sensor, on a breadboard connected to the 40-pin header.
+
 .. figure:: diagrams/15-vscode-remote-ssh.drawio.svg
    :name: fig-vscode-remote-all
    :width: 100%
