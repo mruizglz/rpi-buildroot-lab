@@ -47,6 +47,13 @@ Lab 1: Raspberry Pi OS and the sensor
 
    From your C program to the accelerometer through the :term:`kernel` :term:`I2C` drivers.
 
+.. figure:: diagrams/15-vscode-remote-ssh.svg
+   :name: fig-vscode-remote-all
+   :width: 100%
+   :align: center
+
+   VS Code Remote-SSH with Raspberry Pi OS: the window on the PC, everything else on the Pi.
+
 Lab 2: first Buildroot image
 ----------------------------
 
@@ -119,6 +126,13 @@ Lab 4: cross-development
    :align: center
 
    Build, deploy and debug cycle with VS Code, scp and gdbserver.
+
+.. figure:: diagrams/16-vscode-cross-debug.svg
+   :name: fig-vscode-cross-all
+   :width: 100%
+   :align: center
+
+   VS Code configuration files for cross-compiling and what happens when you press F5.
 
 Lab 5: package your application
 -------------------------------

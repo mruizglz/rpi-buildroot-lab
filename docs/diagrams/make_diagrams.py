@@ -602,7 +602,8 @@ def d14_trace():
                 "From any SD card back to the exact commit that built it",
                 "Lab 3 onwards: the image names its commit; the commit holds everything needed to rebuild", 600)
     pi = d.box(24, 74, 336, "On the Raspberry Pi",
-               ["# cat /etc/upm-build-info", "lab3-2-g1a2b3c4 buildroot=2025.02.20"], "target", mono=True)
+               ["# cat /etc/upm-build-info", "UPM_BUILD=lab3-2-g1a2b3c4", "BUILDROOT=2025.02.20"], "target",
+               mono=True)
     d.box(392, 66, 344, "Reading the version", [
         "lab3      last tag before this build",
         "2         commits made after that tag",
@@ -628,6 +629,82 @@ def d14_trace():
                 ["same Buildroot, same options, same sources (downloads are checked by hash)"], "host")
     d.arrow([(380, 480), (380, 500)])
     d.legend(582)
+    return d
+
+
+# --------------------------------------------------------------------------
+@diagram
+def d15_vscode_remote():
+    d = Diagram("15-vscode-remote-ssh",
+                "VS Code Remote-SSH: the window on the PC, everything else on the Pi",
+                "Lab 1 with Raspberry Pi OS: files, compiler and debugger are on the Raspberry Pi", 612)
+    d.container(24, 66, 272, 406, "Host PC (Ubuntu)", "host")
+    d.container(344, 66, 392, 406, "Raspberry Pi 4", "target")
+    code = d.box(40, 104, 232, "VS Code window", ["editor, file explorer,", "terminal and debug views"], "host")
+    ext = d.box(40, 206, 232, "Remote - SSH extension", ["opens an SSH connection:", "ssh <user>@<ip>"], "host")
+    d.box(40, 306, 232, "Nothing else on the PC", ["no compiler, no SDK:", "only VS Code"], "plain")
+    d.box(360, 104, 360, "Raspberry Pi OS (64-bit)", ["SSH enabled, on the same network as the PC"], "target")
+    srv = d.box(360, 206, 360, "VS Code Server",
+                ["in ~/.vscode-server, installed on the first", "connection; runs the C/C++ extension"], "target")
+    files = d.box(360, 306, 176, "Your files", ["~/hello-world/", "main.c, Makefile"], "target")
+    tools = d.box(544, 306, 176, "gcc, make, gdb", ["native tools of", "Raspberry Pi OS"], "target")
+    binf = d.box(360, 406, 360, "hello", ["ARM64 program: built, run and debugged on the Pi"], "file",
+                 title_mono=True)
+    d.arrow([bottom(code), top(ext)])
+    d.arrow([right(ext), left(srv)], both=True)
+    d.label(316, 230, "SSH, TCP 22")
+    d.arrow([(448, 273), (448, 306)])
+    d.arrow([(632, 273), (632, 306)])
+    d.arrow([(448, 373), (448, 406)])
+    d.arrow([(632, 373), (632, 406)])
+    d.box(24, 488, 712, "Your code is on the Pi, not in your repository", [
+        "Before you finish, copy the files to src/accel-mpu/ of your repository on the PC and commit them.",
+    ], "warn", align="left")
+    d.legend(570)
+    return d
+
+
+# --------------------------------------------------------------------------
+@diagram
+def d16_vscode_cross():
+    d = Diagram("16-vscode-cross-debug",
+                "VS Code with Buildroot: build on the PC, debug on the Pi",
+                "Lab 4: four files in .vscode/ describe the chain; F5 runs it from build to debug", 600)
+    d.text(24, 82, "Project files in .vscode/", size=13.5, bold=True)
+    d.box(24, 94, 300, "settings.json", ["buildroot_build_dir: .../output", "target_ip, executable_file"],
+          "git", title_mono=True)
+    d.box(24, 177, 300, "tasks.json", ["Build, Deploy, Start GDBServer,", "Kill GDBServer on Target"],
+          "git", title_mono=True)
+    launch = d.box(24, 260, 300, "launch.json", ["Debug on Target: preLaunchTask", "runs steps 1 to 3, then gdb"],
+                   "git", title_mono=True)
+    d.box(24, 343, 300, "c_cpp_properties.json", ["IntelliSense with the headers", "of the Buildroot sysroot"],
+          "git", title_mono=True)
+    d.text(376, 82, "What happens when you press F5", size=13.5, bold=True)
+    steps = [
+        ("1. Build (tasks.json)", ["source output/host/environment-setup", "make → ARM64 binary with -g"], "host"),
+        ("2. Deploy (tasks.json)", ["scp <binary> root@<ip>:/root/"], "host"),
+        ("3. Start GDBServer (tasks.json)", ["ssh root@<ip>", "gdbserver :2345 /root/<binary>"], "target"),
+        ("4. Debug (launch.json)", ["aarch64-linux-gdb connects to <ip>:2345;", "breakpoints and variables in VS Code"],
+         "host"),
+        ("5. Stop (tasks.json)", ["Kill GDBServer on Target"], "target"),
+    ]
+    y, prev = 94, None
+    for t, l, k in steps:
+        b = d.box(376, y, 360, t, l, k, mono=True)
+        if prev:
+            d.arrow([bottom(prev), top(b)])
+        prev, y = b, y + b[3] + 16
+    d.arrow([right(launch), (350, right(launch)[1]), (350, 127), (376, 127)])
+    d.label(356, 200, "F5", anchor="start", bold=True)
+    d.box(24, 480, 348, "Needed in the Buildroot image", [
+        "openssh (ssh and scp) and gdbserver",
+        "on the Pi; gdb for the host PC",
+    ], "plain", align="left")
+    d.box(388, 480, 348, "Compared with Remote-SSH", [
+        "code, compiler and gdb stay on the PC;",
+        "only the binary and gdbserver run on the Pi",
+    ], "plain", align="left")
+    d.legend(580)
     return d
 
 

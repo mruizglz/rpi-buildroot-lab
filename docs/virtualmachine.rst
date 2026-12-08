@@ -77,8 +77,8 @@ Install them with:
 
    $ sudo apt-get install build-essential git libncurses-dev file wget cpio unzip rsync bc
 
-Installing packages supporting Eclipse
---------------------------------------
+Installing Eclipse (optional, Appendix C)
+-----------------------------------------
 
 Follow the instructions of this `link <https://ubuntuhandbook.org/index.php/2021/05/install-eclipse-ide-ubuntu-21-04-20-04/>`_ to install Eclipse.
 Use the Eclipse C/C++ or the Eclipse for Embedded C/C++ developers. 

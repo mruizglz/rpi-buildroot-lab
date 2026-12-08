@@ -11,7 +11,6 @@ Building Embedded Linux for Raspberry PI
    ubuntu-basics
    gettingstartedrpi
    rpi-tutorial
-   eclipse
    vscode
    concepts
 
@@ -21,6 +20,7 @@ Building Embedded Linux for Raspberry PI
 
    virtualmachine
    annex-manual-config
+   eclipse
    glossary
 
 Indices and tables

@@ -4,10 +4,11 @@
 <rect width="760" height="600" fill="#FFFFFF"/>
 <text x="24" y="32" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#1F2937">From any SD card back to the exact commit that built it</text>
 <text x="24" y="52" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563">Lab 3 onwards: the image names its commit; the commit holds everything needed to rebuild</text>
-<rect x="24" y="74" width="336" height="67" rx="8" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
+<rect x="24" y="74" width="336" height="84" rx="8" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
 <text x="192" y="95" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">On the Raspberry Pi</text>
 <text x="192" y="113" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve"># cat /etc/upm-build-info</text>
-<text x="192" y="130" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">lab3-2-g1a2b3c4 buildroot=2025.02.20</text>
+<text x="192" y="130" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">UPM_BUILD=lab3-2-g1a2b3c4</text>
+<text x="192" y="147" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">BUILDROOT=2025.02.20</text>
 <rect x="392" y="66" width="344" height="101" rx="8" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.25"/>
 <text x="404" y="87" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">Reading the version</text>
 <text x="404" y="105" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" xml:space="preserve">lab3      last tag before this build</text>
@@ -18,7 +19,7 @@
 <text x="192" y="235" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">In the student repo</text>
 <text x="192" y="253" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">git checkout 1a2b3c4</text>
 <text x="192" y="270" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">git submodule update</text>
-<path d="M192 141 L192 214" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<path d="M192 158 L192 214" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
 <text x="200" y="194" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" xml:space="preserve" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">the id tells you which commit</text>
 <text x="200" y="194" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">the id tells you which commit</text>
 <rect x="24" y="312" width="712" height="168" rx="10" fill="#FDF0E1" fill-opacity="0.45" stroke="#C26A12" stroke-width="1.5"/>

@@ -35,7 +35,7 @@ Starting from a Raspberry Pi with Raspberry Pi OS, the labs take you through bui
 1. Use the Raspberry Pi with Raspberry Pi OS and read a 3-axis accelerometer over I²C with a C program.
 2. Configure and build a complete embedded Linux system with **Buildroot**: cross toolchain, Linux kernel, root filesystem and a bootable SD card image.
 3. Boot it on the Raspberry Pi 4, log in through the serial console and bring up Ethernet and Wi-Fi.
-4. Cross-compile, deploy and debug applications from the host PC with **VS Code** (or Eclipse) and `gdbserver`.
+4. Cross-compile, deploy and debug applications from the host PC with **VS Code** and `gdbserver`.
 5. Customise the Linux kernel configuration.
 
 ## Contents
@@ -45,12 +45,12 @@ Starting from a Raspberry Pi with Raspberry Pi OS, the labs take you through bui
 | [Lab 0: Ubuntu, the terminal and git](https://mruizglz.github.io/rpi-buildroot-lab/ubuntu-basics.html) | Basic use of Ubuntu and the terminal, nano and vi, sudo, git; first commit and the `lab0` tag |
 | [Getting started with RPI](https://mruizglz.github.io/rpi-buildroot-lab/gettingstartedrpi.html) | Raspberry Pi OS, SSH and serial access, I²C accelerometer in C |
 | [Embedded Linux with RPI](https://mruizglz.github.io/rpi-buildroot-lab/rpi-tutorial.html) | Buildroot configuration and build, SD card, boot, network, Wi-Fi, kernel |
-| [Eclipse/CDT](https://mruizglz.github.io/rpi-buildroot-lab/eclipse.html) | Cross-compiling and remote debugging with Eclipse |
 | [VS Code](https://mruizglz.github.io/rpi-buildroot-lab/vscode.html) | Remote development and cross-debugging with VS Code |
 | [Concept diagrams](https://mruizglz.github.io/rpi-buildroot-lab/concepts.html) | One diagram per step of the course |
 | [Appendix A: Virtual machine](https://mruizglz.github.io/rpi-buildroot-lab/virtualmachine.html) | Preparing the Ubuntu 24.04 VM and the host packages |
 | [Appendix B: Manual Buildroot configuration](https://mruizglz.github.io/rpi-buildroot-lab/annex-manual-config.html) | Downloading Buildroot and configuring every option by hand |
-| [Appendix C: Glossary](https://mruizglz.github.io/rpi-buildroot-lab/glossary.html) | Acronyms and technical words used throughout the course |
+| [Appendix C: Eclipse/CDT](https://mruizglz.github.io/rpi-buildroot-lab/eclipse.html) | Alternative IDE: cross-compiling and remote debugging with Eclipse |
+| [Appendix D: Glossary](https://mruizglz.github.io/rpi-buildroot-lab/glossary.html) | Acronyms and technical words used throughout the course |
 
 ## Hardware and software
 

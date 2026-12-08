@@ -1,10 +1,17 @@
+.. _ch-vscode:
+
 Using Visual Studio Code for Raspberry Pi Development
 ========================================================
 
-VSCode is one of the most popular code editors available today. This guide will help you set up VSCode
-for developing applications for Raspberry Pi. First, we will setup the :term:`IDE` for remote development on the 
-Raspberry Pi, and then we will configure it for cross-compiling applications for our custom embedded Linux
-system built with :term:`Buildroot`.
+Visual Studio Code (VSCode) is the development tool of this course. This guide will help you set up VSCode
+for developing applications for Raspberry Pi, in two ways:
+
+- **Remote development** (Lab 1), with Raspberry Pi OS on the Raspberry Pi: VSCode runs on the
+  :term:`host PC`, and the files, the compiler and the debugger are on the Raspberry Pi
+  (:numref:`fig-vscode-remote`).
+- **Cross-compiling and remote debugging** (Lab 4), with the embedded Linux system built with
+  :term:`Buildroot`: VSCode, the code and the cross compiler are on the host PC, and only the program
+  and ``gdbserver`` run on the Raspberry Pi (:numref:`fig-vscode-cross`).
 
 Installing VSCode in Ubuntu
 ----------------------------
@@ -60,6 +67,23 @@ Now we are going to set up VSCode for remote development on the Raspberry Pi. In
 edit, compile and debug applications on the Raspberry Pi from the VSCode running on our host machine (the Ubuntu :term:`host PC`).
 In this use case, **we will not be cross-compiling applications**, but compiling then natively on the Raspberry Pi. This is possible
 because the Raspberry Pi :term:`OS` that we installed on the Pi includes all the necessary development tools.
+
+:numref:`fig-vscode-remote` shows what runs where. The VSCode window runs on the host PC, but the
+*Remote - SSH* extension installs a small *VS Code Server* on the Raspberry Pi the first time it connects.
+From then on, the file explorer shows the files of the Pi, the integrated terminal is a terminal on the
+Pi, and ``make``, ``gcc`` and ``gdb`` run on the Pi.
+
+.. figure:: diagrams/15-vscode-remote-ssh.svg
+   :name: fig-vscode-remote
+   :width: 100%
+   :align: center
+
+   VSCode Remote-SSH with Raspberry Pi OS: what runs on the host PC and what runs on the Raspberry Pi.
+
+.. warning::
+
+   With this method your code is stored on the Raspberry Pi, not in your git repository. Before you
+   finish, copy it to ``src/accel-mpu/`` of your repository on the host PC and commit it.
 
 Installing the Remote - SSH Extension
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -370,8 +394,28 @@ In this section we will see how to set up VSCode for cross-compiling application
     This section assumes that you have already generated the custom embedded Linux image as well as the cross-compile :term:`toolchain`.
 
 In this case we will be running VSCode on the host machine (the Ubuntu host PC) and we will use the buildroot-generated cross-compile 
-toolchain to compile applications for the Raspberry Pi. We will copy the compilated applications to the Raspberry Pi 
+toolchain to compile applications for the Raspberry Pi. We will copy the compiled applications to the Raspberry Pi 
 and run them there.
+
+:numref:`fig-vscode-cross` summarises the configuration explained in this section. Four files in the
+*.vscode* folder of the project describe the whole chain: *settings.json* (paths and IP address),
+*tasks.json* (build, deploy and start ``gdbserver``), *launch.json* (the debug session) and
+*c_cpp_properties.json* (code completion with the Buildroot headers). When you press **F5**, VSCode runs
+the steps in order, from building the program to debugging it on the Raspberry Pi.
+
+.. figure:: diagrams/16-vscode-cross-debug.svg
+   :name: fig-vscode-cross
+   :width: 100%
+   :align: center
+
+   Cross-compiling and remote debugging with VSCode and the Buildroot toolchain: the configuration files
+   and what happens when you press F5.
+
+.. note::
+
+   The image must include ``openssh`` (for ``ssh`` and ``scp``) and ``gdbserver``, and the toolchain
+   must include ``gdb`` for the host. Both were selected when configuring Buildroot
+   (:ref:`sec-configure-git`). Compile the program with ``-g`` so that ``gdb`` can show the source code.
 
 .. important:: 
 
@@ -528,7 +572,7 @@ To do this, create a file named *c_cpp_properties.json* inside the *.vscode* fol
                 "cppStandard": "c++17",
                 "intelliSenseMode": "linux-gcc-arm",
                 "compilerArgs": [
-                    "--sysroot=${config:buildroot_build_dir}/host/arm-buildroot-linux-gnueabihf/sysroot"
+                    "--sysroot=${config:buildroot_build_dir}/host/aarch64-buildroot-linux-gnu/sysroot"
                 ],
                 "browse": {
                     "path": [

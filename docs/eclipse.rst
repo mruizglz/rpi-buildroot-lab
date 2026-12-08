@@ -1,5 +1,11 @@
-Using the integrated development environment Eclipse/CDT
-========================================================
+Appendix C. Eclipse/CDT
+=======================
+
+.. note::
+
+   The course uses Visual Studio Code (:ref:`ch-vscode`). This appendix keeps
+   the instructions for Eclipse/CDT, an alternative :term:`IDE` for the same
+   cross-compiling and remote debugging workflow.
 
 Eclipse IDE for C/C++ developers
 --------------------------------

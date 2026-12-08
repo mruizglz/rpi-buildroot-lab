@@ -1,6 +1,6 @@
 .. _ch-glossary:
 
-Appendix C. Glossary
+Appendix D. Glossary
 ====================
 
 This appendix explains the acronyms and the technical words used in this

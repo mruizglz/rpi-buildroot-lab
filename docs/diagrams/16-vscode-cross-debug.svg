@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" width="760" height="600" role="img" aria-label="VS Code with Buildroot: build on the PC, debug on the Pi">
+<title>VS Code with Buildroot: build on the PC, debug on the Pi</title>
+<defs><marker id="arrow-6b7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6B7280"/></marker></defs>
+<rect width="760" height="600" fill="#FFFFFF"/>
+<text x="24" y="32" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#1F2937">VS Code with Buildroot: build on the PC, debug on the Pi</text>
+<text x="24" y="52" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563">Lab 4: four files in .vscode/ describe the chain; F5 runs it from build to debug</text>
+<text x="24" y="82" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">Project files in .vscode/</text>
+<rect x="24" y="94" width="300" height="67" rx="8" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="174" y="115" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">settings.json</text>
+<text x="174" y="133" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">buildroot_build_dir: .../output</text>
+<text x="174" y="150" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">target_ip, executable_file</text>
+<rect x="24" y="177" width="300" height="67" rx="8" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="174" y="198" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">tasks.json</text>
+<text x="174" y="216" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">Build, Deploy, Start GDBServer,</text>
+<text x="174" y="233" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">Kill GDBServer on Target</text>
+<rect x="24" y="260" width="300" height="67" rx="8" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="174" y="281" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">launch.json</text>
+<text x="174" y="299" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">Debug on Target: preLaunchTask</text>
+<text x="174" y="316" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">runs steps 1 to 3, then gdb</text>
+<rect x="24" y="343" width="300" height="67" rx="8" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="174" y="364" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">c_cpp_properties.json</text>
+<text x="174" y="382" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">IntelliSense with the headers</text>
+<text x="174" y="399" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">of the Buildroot sysroot</text>
+<text x="376" y="82" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">What happens when you press F5</text>
+<rect x="376" y="94" width="360" height="67" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="556" y="115" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">1. Build (tasks.json)</text>
+<text x="556" y="133" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">source output/host/environment-setup</text>
+<text x="556" y="150" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">make → ARM64 binary with -g</text>
+<rect x="376" y="177" width="360" height="50" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="556" y="198" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">2. Deploy (tasks.json)</text>
+<text x="556" y="216" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">scp &lt;binary&gt; root@&lt;ip&gt;:/root/</text>
+<path d="M556 161 L556 177" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="376" y="243" width="360" height="67" rx="8" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="556" y="264" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">3. Start GDBServer (tasks.json)</text>
+<text x="556" y="282" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">ssh root@&lt;ip&gt;</text>
+<text x="556" y="299" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">gdbserver :2345 /root/&lt;binary&gt;</text>
+<path d="M556 227 L556 243" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="376" y="326" width="360" height="67" rx="8" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="556" y="347" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">4. Debug (launch.json)</text>
+<text x="556" y="365" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">aarch64-linux-gdb connects to &lt;ip&gt;:2345;</text>
+<text x="556" y="382" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">breakpoints and variables in VS Code</text>
+<path d="M556 310 L556 326" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<rect x="376" y="409" width="360" height="50" rx="8" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="556" y="430" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" text-anchor="middle" xml:space="preserve">5. Stop (tasks.json)</text>
+<text x="556" y="448" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#1F2937" text-anchor="middle" xml:space="preserve">Kill GDBServer on Target</text>
+<path d="M556 393 L556 409" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<path d="M324 293.5 L350 293.5 L350 127 L376 127" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-6b7280)"/>
+<text x="356" y="200" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" xml:space="preserve" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">F5</text>
+<text x="356" y="200" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" font-weight="bold" xml:space="preserve">F5</text>
+<rect x="24" y="480" width="348" height="67" rx="8" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.25"/>
+<text x="36" y="501" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">Needed in the Buildroot image</text>
+<text x="36" y="519" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" xml:space="preserve">openssh (ssh and scp) and gdbserver</text>
+<text x="36" y="536" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" xml:space="preserve">on the Pi; gdb for the host PC</text>
+<rect x="388" y="480" width="348" height="67" rx="8" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.25"/>
+<text x="400" y="501" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="13.5" fill="#1F2937" font-weight="bold" xml:space="preserve">Compared with Remote-SSH</text>
+<text x="400" y="519" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" xml:space="preserve">code, compiler and gdb stay on the PC;</text>
+<text x="400" y="536" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5563" xml:space="preserve">only the binary and gdbserver run on the Pi</text>
+<rect x="24" y="570" width="16" height="12" rx="3" fill="#FDF0E1" stroke="#C26A12" stroke-width="1.25"/>
+<text x="46" y="580" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Tracked in git</text>
+<rect x="148.85546875" y="570" width="16" height="12" rx="3" fill="#E8F0FB" stroke="#2F6DB5" stroke-width="1.25"/>
+<text x="170.855" y="580" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Runs on the host PC (Ubuntu)</text>
+<rect x="367.23828125" y="570" width="16" height="12" rx="3" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="389.238" y="580" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11.5" fill="#4B5563" xml:space="preserve">Runs on the Raspberry Pi</text>
+</svg>
