@@ -24,22 +24,9 @@
 | Format | Link |
 | --- | --- |
 | HTML (always the latest version) | https://mruizglz.github.io/rpi-buildroot-lab/ |
-| PDF | https://mruizglz.github.io/rpi-buildroot-lab/downloads/EmbeddedLinuxRPI.pdf (also attached to the [v2025 release](https://github.com/mruizglz/rpi-buildroot-lab/releases/tag/v2025)) |
+| PDF | https://github.com/mruizglz/rpi-buildroot-lab/releases/download/v2025/EmbeddedLinuxRPI.pdf |
 
-Both are generated automatically from the `docs/` folder by GitHub Actions on every push to `main`. Pull requests are built and checked, but not published.
-
-## Student repository
-
-Each student works in their own repository, created in Lab 0 from the template
-[**rpi-student-template**](https://github.com/mruizglz/rpi-student-template) with *Use this template*
-and named `<lab session>-rpi-<name>.<surname>`. It contains:
-
-- `buildroot/`: Buildroot 2025.02.20 as a git submodule, so every student builds with the same version.
-- `br2-external/`: the student's Buildroot customisation, starting from `upm_rpi4_defconfig`, with the board files (`config.txt`, `linux.fragment`, `post-build.sh`, root filesystem overlay) and the package of the lab application.
-- `src/accel-mpu/`: the accelerometer program of Lab 1.
-- `latex/`: the report and the presentation in LaTeX, ready for Overleaf.
-
-Every configuration change is saved with `make savedefconfig` and committed, each lab ends with a git tag (`lab0` … `lab6`), and every image records in `/etc/upm-build-info` the commit it was built from.
+Both are generated automatically from the `docs/` folder by GitHub Actions on every change to `main`.
 
 ## What you will do
 
@@ -52,8 +39,13 @@ Every configuration change is saved with `make savedefconfig` and committed, eac
 | 4 | Cross-compile, deploy and debug your application from the host PC with **VS Code** and `gdbserver`. |
 | 5 | Package your application so that Buildroot builds it into the image. |
 | 6 | Customise the Linux kernel with a configuration fragment. |
+| IoT | Final project: an IoT application with a UDP client on the Raspberry Pi, a server on the PC and, optionally, ThingsBoard. |
 
-The course ends with a report and a presentation, both in LaTeX, built from the student repository.
+1. Use the Raspberry Pi with Raspberry Pi OS and read a 3-axis accelerometer over I²C with a C program.
+2. Configure and build a complete embedded Linux system with **Buildroot**: cross toolchain, Linux kernel, root filesystem and a bootable SD card image.
+3. Boot it on the Raspberry Pi 4, log in through the serial console and bring up Ethernet and Wi-Fi.
+4. Cross-compile, deploy and debug applications from the host PC with **VS Code** and `gdbserver`.
+5. Customise the Linux kernel configuration.
 
 ## Contents
 
@@ -63,7 +55,8 @@ The course ends with a report and a presentation, both in LaTeX, built from the 
 | [2. Getting started with RPI](https://mruizglz.github.io/rpi-buildroot-lab/gettingstartedrpi.html) | Raspberry Pi OS installation, SSH and serial access, compiling C/C++ with make, I²C accelerometer (Lab 1) |
 | [3. Embedded Linux with RPI](https://mruizglz.github.io/rpi-buildroot-lab/rpi-tutorial.html) | Buildroot from your git repository, build, SD card, boot and serial console with PuTTY, Ethernet, Wi-Fi, kernel configuration fragment |
 | [4. VS Code](https://mruizglz.github.io/rpi-buildroot-lab/vscode.html) | Remote-SSH with Raspberry Pi OS; cross-compiling and remote debugging with the Buildroot toolchain and `gdbserver` |
-| [5. Concept diagrams](https://mruizglz.github.io/rpi-buildroot-lab/concepts.html) | One diagram per step of the course |
+| [5. IoT application](https://mruizglz.github.io/rpi-buildroot-lab/iot-application.html) | Final project: UDP client on the Raspberry Pi and server on the PC, sensor data and statistics, optional ThingsBoard integration with MQTT |
+| [6. Concept diagrams](https://mruizglz.github.io/rpi-buildroot-lab/concepts.html) | One diagram per step of the course |
 | [Appendix A: Virtual machine](https://mruizglz.github.io/rpi-buildroot-lab/virtualmachine.html) | Preparing an Ubuntu 24.04 virtual machine and the host packages |
 | [Appendix B: Manual Buildroot configuration](https://mruizglz.github.io/rpi-buildroot-lab/annex-manual-config.html) | Downloading Buildroot and configuring every option by hand |
 | [Appendix C: Eclipse/CDT](https://mruizglz.github.io/rpi-buildroot-lab/eclipse.html) | Alternative IDE: cross-compiling and remote debugging with Eclipse |
@@ -87,9 +80,8 @@ The course ends with a report and a presentation, both in LaTeX, built from the 
 ```
 docs/                  Sphinx sources of the documentation (reStructuredText)
 docs/rpi/media/        Screenshots and photos used in the chapters
-docs/diagrams/         Concept diagrams, editable with draw.io (*.drawio.svg)
+docs/diagrams/         Concept diagrams: SVG files and the Python script that generates them
 docs/_static/logos/    UPM and ETSIST logos
-src/                   Placeholder for example code
 .github/workflows/     Build of the HTML site and the PDF, publication to GitHub Pages
 ```
 
@@ -108,7 +100,7 @@ The diagrams are draw.io files (`docs/diagrams/*.drawio.svg`): open one with dra
 
 ## Contributing
 
-Changes go through pull requests: create a branch, commit, and open a PR against `main`. The workflow builds the HTML and the PDF for every PR, and publishes them when the PR is merged into `main`.
+Changes go through pull requests: create a branch, commit, and open a PR against `main`. The workflow builds the HTML and the PDF for every PR, and publishes them when the PR is merged.
 
 ## Author and licence
 

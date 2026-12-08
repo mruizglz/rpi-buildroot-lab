@@ -13,6 +13,8 @@ License <http://creativecommons.org/licenses/by-sa/4.0/>`__.
    :height: 0.32292in
 
 
+.. _ch-buildroot:
+
 Embedded Linux With RPI
 =======================
 
