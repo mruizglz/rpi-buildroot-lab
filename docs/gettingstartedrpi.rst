@@ -472,7 +472,7 @@ manufacturer (TDK InvenSense) to understand each bit.
    * - 0x6B
      - PWR_MGMT_1
      - Check the default value and configure the sensor to not sleep
-   * - 0x1A
+   * - 0x1C
      - ACCEL_CONFIG
      - Selects the range: ±2 g, ±4 g, ±8 g or ±16 g
    * - 0x3B to 0x40
@@ -489,7 +489,7 @@ and 2048 for ±16 g.
    With the sensor flat and still, the result should be close to
    X = 0 g, Y = 0 g, Z = 1 g: the only acceleration is gravity.
 
-Accessing I2C from a C program: firts approach
+Accessing I2C from a C program: first approach
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Linux gives access to the I2C bus through the device file ``/dev/i2c-'x'``
