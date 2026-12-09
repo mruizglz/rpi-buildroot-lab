@@ -62,7 +62,7 @@ A window should pop up with the VSCode interface (see :numref:`vscode`).
    VSCode interface
 
 Setting up VSCode for Remote Development
---------------------------------------
+----------------------------------------
 Now we are going to set up VSCode for remote development on the Raspberry Pi. In this case we will be able to
 edit, compile and debug applications on the Raspberry Pi from the VSCode running on our host machine (the Ubuntu :term:`host PC`).
 In this use case, **we will not be cross-compiling applications**, but compiling then natively on the Raspberry Pi. This is possible
@@ -86,7 +86,7 @@ Pi, and ``make``, ``gcc`` and ``gdb`` run on the Pi.
    finish, copy it to ``src/accel-mpu/`` of your repository on the host PC and commit it.
 
 Installing the Remote - SSH Extension
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 To enable remote development using VSCode, we need to install the `Remote - SSH` extension. To do this, open VSCode and on 
 the left bar, click on the *Extensions* icon. Type "*remote ssh*" in the search bar and install the extension named *Remote - SSH* 
 by Microsoft (see :numref:`vscoderemotessh`).
@@ -103,7 +103,7 @@ This extension allows us to open remote folders and files on any remote machine 
 just as if they were on our local machine.
 
 Adding the Raspberry Pi as a Remote Host
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Now we need to add our Raspberry Pi as a remote host in VSCode. To do this, select click on the bottom left corner icon
 (see :numref:`vscoderemote`) and on the upper menu select *Connect to Host...*.
 
@@ -155,15 +155,16 @@ allows you to run commands directly on the Raspberry Pi or the Git integration.
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 With the configuration above, every time you connect to the Pi using VSCode, you will be prompted to enter the password
 for the **rpi-student** user. To avoid this, you can set up SSH key-based authentication. To do this, first we 
-need to generate an SSH key pair (public and private) **on the host machine (the Ubuntu host PC)**. Open a terminal on the 
-Ubuntu host PC and run the following command:
+need an SSH key pair (public and private) **on the host machine (the Ubuntu host PC)**. You created one in Lab 0 to
+connect to GitHub (*~/.ssh/id_ed25519*): use the same key. If you do not have it, open a terminal on the
+Ubuntu host PC and run:
 
 .. code-block:: bash
 
-    ssh-keygen -t rsa -b 4096
+    ssh-keygen -t ed25519 -C "first.last@alumnos.upm.es"
 
-Press Enter to accept the default values. After this a key pair will be generated in the *~/.ssh/* folder.
-Take a look at the generated files, and **copy the content of the public key** file (*id_rsa.pub*).
+Press Enter to accept the default file, and choose a passphrase. The key pair is in the *~/.ssh/* folder.
+**Copy the content of the public key** file (*id_ed25519.pub*).
 
 Now, we need to add the public key to the Raspberry Pi to allow key-based authentication. **Connect to the Raspberry Pi**
 using VSCode or a terminal and open (or create) the *~/.ssh/authorized_keys* file. Then paste the content of the public
@@ -178,7 +179,7 @@ Now you should be able to connect to the Raspberry Pi using VSCode without being
     .. code-block:: bash
 
         eval "$(ssh-agent -s)"
-        ssh-add ~/.ssh/id_rsa
+        ssh-add ~/.ssh/id_ed25519
 
 
 Compiling C/C++ Applications on the Raspberry Pi
@@ -385,7 +386,7 @@ Notice the debug toolbar that allows you to control the debugging session (conti
 and the different debug panels (variables, watch, call stack, breakpoints, etc.) available.
 
 Setting up VSCode for Cross-Compiling Applications
-----------------------------------------------
+--------------------------------------------------
 We have seen how to set up VSCode for remote development, compiling and debugging applications natively on the Raspberry Pi.
 In this section we will see how to set up VSCode for cross-compiling applications for our custom embedded Linux system built with Buildroot.
 
@@ -610,7 +611,7 @@ This compilation, deployment and debugging process uses SSH to connect to the Ra
 It is now **highly recommended** to set up SSH key-based authentication to avoid this. The process is almost the same as explained in the previous section `(Optional) Setting up SSH Key-based Authentication`_ :
 
 1. Generate an SSH key pair on the host machine (the Ubuntu host PC) if you do not have one yet.
-2. Copy the content of the public key file (e.g. *id_rsa.pub*).
+2. Copy the content of the public key file (e.g. *id_ed25519.pub*).
 3. Connect to the Raspberry Pi and add the public key to the */root/.ssh/authorized_keys* file (create it if it does not exist).
 
 You should now be able to connect to the Raspberry Pi without being constantly prompted for a password.

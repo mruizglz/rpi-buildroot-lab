@@ -8,7 +8,7 @@ PC with Ubuntu and the virtual machine on its Desktop are already prepared.
 Download VMware Workstation Player.
 -----------------------------------
 
-The software can be downloaded from this `link <https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware+Workstation+Pro>`_. Follow the instructions to set up the application on your computer.
+The software can be downloaded from this `link <https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware+Workstation+Pro>`__. Follow the instructions to set up the application on your computer.
 
 Installing Ubuntu 24.04 LTS as a virtual machine.
 -------------------------------------------------
@@ -80,5 +80,5 @@ Install them with:
 Installing Eclipse (optional, Appendix C)
 -----------------------------------------
 
-Follow the instructions of this `link <https://ubuntuhandbook.org/index.php/2021/05/install-eclipse-ide-ubuntu-21-04-20-04/>`_ to install Eclipse.
+Follow the instructions of this `link <https://ubuntuhandbook.org/index.php/2021/05/install-eclipse-ide-ubuntu-21-04-20-04/>`__ to install Eclipse.
 Use the Eclipse C/C++ or the Eclipse for Embedded C/C++ developers. 

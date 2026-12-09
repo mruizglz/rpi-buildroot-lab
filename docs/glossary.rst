@@ -271,3 +271,18 @@ Terms
       A :term:`repository` inside another one, fixed at one :term:`commit`.
       In your repository, ``buildroot/`` is a submodule pinned to Buildroot
       2025.02.20.
+
+   SSH key
+      A pair of files that identifies you without a password: the private key
+      stays on your computer, the public key (``.pub``) is given to the other
+      side (GitHub, the Raspberry Pi). Made with ``ssh-keygen``.
+
+   reStructuredText
+      A plain-text format with simple marks for titles, lists, code and
+      tables. Files end in ``.rst``. This documentation, your lab log, your
+      report and your slides are written in it.
+
+   Sphinx
+      The tool that builds HTML and PDF documents from
+      :term:`reStructuredText` files. Used for this documentation and for the
+      lab log, the report and the slides of your repository.

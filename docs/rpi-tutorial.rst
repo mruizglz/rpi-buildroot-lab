@@ -448,7 +448,7 @@ changes are right, save them in a commit and upload it to GitHub:
    Never edit files inside ``buildroot/`` or ``output/``. Changes in
    ``buildroot/`` are not part of your repository, and ``output/`` is
    deleted and rebuilt. Everything you change goes in ``br2-external/``,
-   ``src/`` or ``latex/``, and is saved with a commit.
+   ``src/``, ``docs/`` or ``slides/``, and is saved with a commit.
 
 
 .. _sec-compiling:

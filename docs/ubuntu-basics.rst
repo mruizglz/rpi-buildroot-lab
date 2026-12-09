@@ -286,7 +286,7 @@ while you type it, that is normal.
 .. code-block:: bash
 
     $ sudo apt update
-    $ sudo apt install git tree gh
+    $ sudo apt install git tree python3-venv
 
 ``apt update`` downloads the list of available packages, and ``apt install``
 installs the packages you name. You will also use ``sudo`` to write the
@@ -361,7 +361,7 @@ Practise with the terminal
    .. code-block:: bash
 
        $ sudo apt update
-       $ sudo apt install git tree gh
+       $ sudo apt install git tree python3-venv
 
 2. Create a practice folder with this structure, using ``mkdir`` and
    ``cd``, and create ``notes.txt`` with ``nano``:
@@ -431,28 +431,62 @@ Create your repository on GitHub
 Connect the host PC to GitHub
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Your repository is private, so git needs permission to access it. Use the
-GitHub command-line tool installed above:
+Your repository is private, so git needs permission to access it. GitHub does
+not accept your password for git: you use an :term:`SSH key` instead. A key
+has two files: the **private** key stays on your PC, and the **public** key
+(``.pub``) is given to GitHub.
 
-.. code-block:: bash
+1. Create the key. Press Enter to accept the file ``~/.ssh/id_ed25519``, then
+   choose a passphrase (it protects the key if someone copies it):
 
-    $ gh auth login
+   .. code-block:: bash
 
-Answer the questions with **GitHub.com**, **HTTPS**, **Yes** (authenticate
-git with your GitHub credentials) and **Login with a web browser**. Copy the
-one-time code shown in the terminal, press Enter, and paste the code in the
-browser window that opens.
+       $ ssh-keygen -t ed25519 -C "first.last@alumnos.upm.es"
+
+2. Load the key in the SSH agent, so that you do not type the passphrase
+   every time:
+
+   .. code-block:: bash
+
+       $ eval "$(ssh-agent -s)"
+       $ ssh-add ~/.ssh/id_ed25519
+
+3. Show the public key and copy the whole line:
+
+   .. code-block:: bash
+
+       $ cat ~/.ssh/id_ed25519.pub
+
+4. On GitHub, go to **Settings → SSH and GPG keys → New SSH key**. Paste the
+   key, give it a title (for example *Lab PC* or *Ubuntu VM*) and click
+   **Add SSH key**.
+
+5. Test the connection. The first time, answer ``yes`` to the question about
+   the authenticity of ``github.com``:
+
+   .. code-block:: console
+
+       $ ssh -T git@github.com
+       Hi <user>! You've successfully authenticated, but GitHub does not provide shell access.
+
+.. warning::
+
+   ``~/.ssh/id_ed25519`` is your **private** key: never copy it, share it or
+   commit it. Only the ``.pub`` file goes to GitHub. Each computer has its
+   own key: if you work on the lab PC and on a virtual machine, create a key
+   on each one and add both to GitHub.
 
 Clone your repository
 ^^^^^^^^^^^^^^^^^^^^^
 
+Use the **SSH** address of your repository (on GitHub: **Code → SSH**).
 Replace ``<user>`` and ``<repository>`` with your GitHub user and the name
 of your repository:
 
 .. code-block:: bash
 
     $ cd ~/Documents/rpi
-    $ git clone --recurse-submodules https://github.com/<user>/<repository>.git
+    $ git clone --recurse-submodules git@github.com:<user>/<repository>.git
     $ cd <repository>
     $ tree -L 1
 
@@ -461,15 +495,71 @@ folder; it takes a few minutes. ``tree -L 1`` shows the folders of your
 repository; the ``README.md`` file explains each one. You will use this
 repository during the whole course.
 
-Your first commit
-^^^^^^^^^^^^^^^^^
+Prepare your lab log
+^^^^^^^^^^^^^^^^^^^^
 
-1. Open the lab log with ``nano`` and fill in the three lines of Lab 0: what
-   you did, what failed and how you fixed it.
+Your lab log, your report and your slides are written in
+:term:`reStructuredText` (``.rst`` files) and built with :term:`Sphinx`, the
+same tool used for this documentation:
+
+- ``docs/lablog.rst``: your **lab log**. Write in it at the end of **every**
+  session: what you did, what failed and how you fixed it.
+- ``docs/report/``: the chapters of your **report**, for the end of the course.
+- ``slides/``: your **presentation**, shown in the browser.
+- ``docs/project.py``: your details (name, group, title and repository).
+
+1. Install Sphinx in a Python virtual environment, inside your repository.
+   The virtual environment (``.venv/``) is not saved in git:
 
    .. code-block:: bash
 
-       $ nano LABLOG.md
+       $ python3 -m venv .venv
+       $ source .venv/bin/activate
+       $ pip install -r requirements.txt
+
+   Run ``source .venv/bin/activate`` again in every new terminal before you
+   use Sphinx; the prompt starts with ``(.venv)`` when it is active.
+
+2. Open ``docs/project.py`` with ``nano`` and fill in the section
+   *YOUR DETAILS*: your name, e-mail, lab session and the address of your
+   repository.
+
+3. Build the HTML version and open it in the browser:
+
+   .. code-block:: bash
+
+       $ sphinx-build -b html docs docs/_build/html
+       $ xdg-open docs/_build/html/index.html
+
+   The blue *Instructions* boxes explain what to write in each part; text in
+   red is still to be written. The PDFs of the report and the slides are
+   built by GitHub Actions for every tag (see the ``README.md`` of your
+   repository).
+
+Your first commit
+^^^^^^^^^^^^^^^^^
+
+1. Open the lab log with ``nano`` and fill in the entry of Lab 0: what you
+   did, what failed and how you fixed it.
+
+   .. code-block:: bash
+
+       $ nano docs/lablog.rst
+
+   Each session is a block like this one, under the title of its lab:
+
+   .. code-block:: rst
+
+       2027-02-17
+       ~~~~~~~~~~
+
+       :Done: Created my repository from the template and configured git.
+       :Failed: git push asked for a password.
+       :Fix: Created an SSH key and cloned again with the SSH address.
+
+   Build the HTML again (``sphinx-build -b html docs docs/_build/html``) and
+   check your text in the browser. If Sphinx shows a warning, it gives the
+   file and the line with the problem.
 
 2. Look at what git sees:
 
@@ -478,26 +568,29 @@ Your first commit
        $ git status
        $ git diff
 
-   ``git status`` lists ``LABLOG.md`` as *modified*, and ``git diff`` shows
-   your lines with ``+``.
+   ``git status`` lists ``docs/lablog.rst`` and ``docs/project.py`` as
+   *modified*, and ``git diff`` shows your lines with ``+``. The HTML you
+   built (``docs/_build/``) does not appear: the ``.gitignore`` file keeps it
+   out of git.
 
 3. Save the change and upload it:
 
    .. code-block:: bash
 
-       $ git add LABLOG.md
+       $ git add docs/lablog.rst docs/project.py
        $ git status
        $ git commit -m "lab0: first entry of the lab log"
        $ git push
 
    Run ``git status`` after each command and notice how the state of
-   ``LABLOG.md`` changes.
+   ``docs/lablog.rst`` changes.
 
 4. Open your repository on GitHub, refresh the page and check that the
    commit and your text are there.
 
 5. Make a second change, this time without ``-m``: add a line to
-   ``LABLOG.md``, then run ``git add LABLOG.md`` and ``git commit``. git
+   ``docs/lablog.rst``, then run ``git add docs/lablog.rst`` and
+   ``git commit``. git
    opens ``nano`` to write the message: write it, save with **Ctrl+O** and
    exit with **Ctrl+X**. Then run ``git push``.
 
