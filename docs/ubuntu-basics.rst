@@ -495,6 +495,8 @@ folder; it takes a few minutes. ``tree -L 1`` shows the folders of your
 repository; the ``README.md`` file explains each one. You will use this
 repository during the whole course.
 
+.. _sec-prepare-lablog:
+
 Prepare your lab log
 ^^^^^^^^^^^^^^^^^^^^
 
@@ -535,6 +537,10 @@ same tool used for this documentation:
    red is still to be written. The PDFs of the report and the slides are
    built by GitHub Actions for every tag (see the ``README.md`` of your
    repository).
+
+   :ref:`ch-sphinx-report` explains how to write the lab log, the report and
+   the slides, with the reStructuredText you need and how to make figures
+   with draw.io.
 
 Your first commit
 ^^^^^^^^^^^^^^^^^

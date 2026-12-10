@@ -58,7 +58,8 @@ Both are generated automatically from the `docs/` folder by GitHub Actions on ev
 | [Appendix A: Virtual machine](https://mruizglz.github.io/rpi-buildroot-lab/virtualmachine.html) | Preparing an Ubuntu 24.04 virtual machine and the host packages |
 | [Appendix B: Manual Buildroot configuration](https://mruizglz.github.io/rpi-buildroot-lab/annex-manual-config.html) | Downloading Buildroot and configuring every option by hand |
 | [Appendix C: Eclipse/CDT](https://mruizglz.github.io/rpi-buildroot-lab/eclipse.html) | Alternative IDE: cross-compiling and remote debugging with Eclipse |
-| [Appendix D: Glossary](https://mruizglz.github.io/rpi-buildroot-lab/glossary.html) | Acronyms and technical words used throughout the course |
+| [Appendix D: Lab log, report and slides](https://mruizglz.github.io/rpi-buildroot-lab/annex-sphinx.html) | Writing the lab log, the report and the slides with Sphinx and reStructuredText; figures with draw.io |
+| [Appendix E: Glossary](https://mruizglz.github.io/rpi-buildroot-lab/glossary.html) | Acronyms and technical words used throughout the course |
 
 ## Hardware and software
 

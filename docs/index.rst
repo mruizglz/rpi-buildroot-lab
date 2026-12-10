@@ -22,6 +22,7 @@ Building Embedded Linux for Raspberry PI
    virtualmachine
    annex-manual-config
    eclipse
+   annex-sphinx
    glossary
 
 Indices and tables
