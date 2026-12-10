@@ -33,13 +33,11 @@ Both are generated automatically from the `docs/` folder by GitHub Actions on ev
 | Lab | Work |
 | --- | --- |
 | 0 | Ubuntu, the terminal and git: create your repository from the template, first commit and tag. |
-| 1 | Raspberry Pi OS: read a 3-axis accelerometer (MPU-6000) and a colour sensor (TCS34725) over I²C with C programs, developed with VS Code Remote-SSH. |
+| 1 | Raspberry Pi OS: read a 3-axis accelerometer (MPU-6000) over I²C with a C program, developed with VS Code Remote-SSH; git branches. |
 | 2 | Configure and build a complete embedded Linux system with **Buildroot** (cross toolchain, kernel, root filesystem, SD card image) and boot it with the serial console. |
-| 3 | Make it yours: configuration changes in git, Ethernet and Wi-Fi, traceability of each image. |
+| 3 | Make it yours: configuration changes in git, Ethernet and Wi-Fi, a kernel configuration fragment, traceability of each image. |
 | 4 | Cross-compile, deploy and debug your application from the host PC with **VS Code** and `gdbserver`. |
-| 5 | Package your application so that Buildroot builds it into the image. |
-| 6 | Customise the Linux kernel with a configuration fragment. |
-| IoT | Final project: an IoT application with a UDP client on the Raspberry Pi, a server on the PC and, optionally, ThingsBoard. |
+| IoT | Final project: add a colour sensor (TCS34725), then an IoT application with a UDP client on the Raspberry Pi, a server on the PC and, optionally, ThingsBoard. |
 
 1. Use the Raspberry Pi with Raspberry Pi OS and read a 3-axis accelerometer over I²C with a C program.
 2. Configure and build a complete embedded Linux system with **Buildroot**: cross toolchain, Linux kernel, root filesystem and a bootable SD card image.
@@ -51,11 +49,12 @@ Both are generated automatically from the `docs/` folder by GitHub Actions on ev
 
 | Chapter | Topic |
 | --- | --- |
+| [Course plan](https://mruizglz.github.io/rpi-buildroot-lab/course-plan.html) | The 13 sessions: dates, week of the year, labs and assessment |
 | [1. Ubuntu, the terminal and git (Lab 0)](https://mruizglz.github.io/rpi-buildroot-lab/ubuntu-basics.html) | Login, terminal, files, nano and vi, permissions and sudo, git; first commit and the `lab0` tag |
 | [2. Getting started with RPI](https://mruizglz.github.io/rpi-buildroot-lab/gettingstartedrpi.html) | Raspberry Pi OS installation, SSH and serial access, compiling C/C++ with make, I²C accelerometer (Lab 1) |
 | [3. Embedded Linux with RPI](https://mruizglz.github.io/rpi-buildroot-lab/rpi-tutorial.html) | Buildroot from your git repository, build, SD card, boot and serial console with PuTTY, Ethernet, Wi-Fi, kernel configuration fragment |
 | [4. VS Code](https://mruizglz.github.io/rpi-buildroot-lab/vscode.html) | Remote-SSH with Raspberry Pi OS; cross-compiling and remote debugging with the Buildroot toolchain and `gdbserver` |
-| [5. IoT application](https://mruizglz.github.io/rpi-buildroot-lab/iot-application.html) | Final project: UDP client on the Raspberry Pi and server on the PC, sensor data and statistics, optional ThingsBoard integration with MQTT |
+| [5. IoT application](https://mruizglz.github.io/rpi-buildroot-lab/iot-application.html) | Final project: TCS34725 colour sensor, UDP client on the Raspberry Pi and server on the PC, sensor data and statistics, optional ThingsBoard integration with MQTT |
 | [6. Concept diagrams](https://mruizglz.github.io/rpi-buildroot-lab/concepts.html) | One diagram per step of the course |
 | [Appendix A: Virtual machine](https://mruizglz.github.io/rpi-buildroot-lab/virtualmachine.html) | Preparing an Ubuntu 24.04 virtual machine and the host packages |
 | [Appendix B: Manual Buildroot configuration](https://mruizglz.github.io/rpi-buildroot-lab/annex-manual-config.html) | Downloading Buildroot and configuring every option by hand |

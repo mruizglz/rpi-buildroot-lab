@@ -1050,6 +1050,8 @@ d. Create the Wi-Fi configuration file. From the folder of your repository,
 Customizing the Linux kernel
 ----------------------------
 
+This section is the last part of Lab 3.
+
 Kernel configuration
 ^^^^^^^^^^^^^^^^^^^^
 
@@ -1143,7 +1145,7 @@ All the commands below are run inside ``output``.
 
       $ cd ..
       $ git add br2-external/board/upm-rpi4/linux.fragment
-      $ git commit -m "lab6: enable the I2C character device in the kernel"
+      $ git commit -m "lab3: enable the I2C character device in the kernel"
 
 .. warning::
 
@@ -1157,6 +1159,14 @@ All the commands below are run inside ``output``.
 
    - `Storing the configuration of other components <https://buildroot.org/downloads/manual/manual.html#customize-store-package-config>`__: kernel and BusyBox configuration
    - `Infrastructure for packages using kconfig <https://buildroot.org/downloads/manual/manual.html#_infrastructure_for_packages_using_kconfig_for_configuration_files>`__: configuration fragments and the ``linux-diff-config`` target
+
+Lab 3 is complete when the system boots with your network configuration and
+your kernel fragment, and everything is in git. Mark it with the tag ``lab3``:
+
+.. code-block:: bash
+
+   $ git tag lab3
+   $ git push origin lab3
 
    Raspberry Pi documentation: `The Linux kernel <https://www.raspberrypi.com/documentation/computers/linux_kernel.html>`__,
    the kernel of the Raspberry Pi and its configuration.

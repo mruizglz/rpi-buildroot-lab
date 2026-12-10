@@ -49,13 +49,6 @@ Lab 1: Raspberry Pi OS and the sensor
 
    From your C program to the accelerometer through the :term:`kernel` :term:`I2C` drivers.
 
-.. figure:: diagrams/17-i2c-breadboard-wiring.drawio.svg
-   :name: fig-i2c-breadboard-all
-   :width: 100%
-   :align: center
-
-   Both I2C sensors, the accelerometer and the colour sensor, on a breadboard connected to the 40-pin header.
-
 .. figure:: diagrams/15-vscode-remote-ssh.drawio.svg
    :name: fig-vscode-remote-all
    :width: 100%
@@ -126,6 +119,13 @@ Lab 3: make it yours
 
    Tracing an :term:`SD` card image back to the commit that built it.
 
+.. figure:: diagrams/13-kernel-config-fragment.drawio.svg
+   :name: fig-kernel-fragment
+   :width: 100%
+   :align: center
+
+   Keeping kernel configuration changes in a fragment under git.
+
 Lab 4: cross-development
 ------------------------
 
@@ -143,22 +143,12 @@ Lab 4: cross-development
 
    VS Code configuration files for cross-compiling and what happens when you press F5.
 
-Lab 5: package your application
--------------------------------
+IoT project
+-----------
 
-.. figure:: diagrams/12-package-your-app.drawio.svg
-   :name: fig-package
+.. figure:: diagrams/17-i2c-breadboard-wiring.drawio.svg
+   :name: fig-i2c-breadboard-all
    :width: 100%
    :align: center
 
-   How a Buildroot :term:`package` recipe installs your program in the image.
-
-Lab 6: kernel configuration
----------------------------
-
-.. figure:: diagrams/13-kernel-config-fragment.drawio.svg
-   :name: fig-kernel-fragment
-   :width: 100%
-   :align: center
-
-   Keeping kernel configuration changes in a fragment under git.
+   Both I2C sensors, the accelerometer and the colour sensor, on a breadboard connected to the 40-pin header.
