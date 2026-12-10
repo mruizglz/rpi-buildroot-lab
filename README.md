@@ -49,7 +49,6 @@ Both are generated automatically from the `docs/` folder by GitHub Actions on ev
 
 | Chapter | Topic |
 | --- | --- |
-| [Course plan](https://mruizglz.github.io/rpi-buildroot-lab/course-plan.html) | The 13 sessions: dates, week of the year, labs and assessment |
 | [1. Ubuntu, the terminal and git (Lab 0)](https://mruizglz.github.io/rpi-buildroot-lab/ubuntu-basics.html) | Login, terminal, files, nano and vi, permissions and sudo, git; first commit and the `lab0` tag |
 | [2. Getting started with RPI](https://mruizglz.github.io/rpi-buildroot-lab/gettingstartedrpi.html) | Raspberry Pi OS installation, SSH and serial access, compiling C/C++ with make, I²C accelerometer (Lab 1) |
 | [3. Embedded Linux with RPI](https://mruizglz.github.io/rpi-buildroot-lab/rpi-tutorial.html) | Buildroot from your git repository, build, SD card, boot and serial console with PuTTY, Ethernet, Wi-Fi, kernel configuration fragment |

@@ -4,12 +4,6 @@ Building Embedded Linux for Raspberry PI
 ========================================
 
 .. toctree::
-   :maxdepth: 1
-   :caption: Course:
-
-   course-plan
-
-.. toctree::
    :maxdepth: 3
    :caption: Contents:
    :numbered:
