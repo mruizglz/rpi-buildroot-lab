@@ -300,3 +300,53 @@ one as the starting point of your own figure, copy it to
 ``cp docs/figures/course/00-overview-host-target.svg docs/figures/own/my-overview.drawio.svg``,
 and edit the copy: the VS Code extension only opens files whose name ends in
 ``.drawio.svg``.
+
+.. _sec-code-doc-checks:
+
+Code documentation and code checks
+----------------------------------
+
+.. _fig-code-doc-checks:
+
+.. figure:: diagrams/21-code-doc-checks.drawio.svg
+   :width: 100%
+   :alt: Doxygen builds the code documentation and cppcheck checks the code, on the PC and in GitHub Actions
+
+   Doxygen turns the comments of ``src/`` into HTML documentation, and cppcheck
+   checks the code; both run on your PC and in GitHub Actions.
+
+Your repository also documents and checks the code of ``src/``
+(:numref:`fig-code-doc-checks`; how to comment the code is in
+:ref:`sec-document-check-code`):
+
+- **Doxygen** runs when you build the HTML of the report. Its settings are in
+  the ``Doxyfile`` of the repository, which you do not need to change. The
+  documentation is in ``docs/_build/html/code/`` and the index of the report
+  links to it; the functions without a comment are listed in
+  ``docs/_build/doxygen/warnings.txt``. If Doxygen is not installed, Sphinx
+  shows a warning and builds the report without it.
+- **cppcheck** is run by hand on the PC, with the command below, and by
+  GitHub Actions on every push.
+
+.. code-block:: bash
+
+   $ cppcheck --enable=warning,style,performance,portability --inline-suppr src
+
+**Downloading the results from GitHub.** Open the page of your repository,
+then **Actions** and the last run:
+
+- the **Summary** of the run shows the cppcheck findings;
+- **Artifacts**, at the bottom of the Summary, has a zip file with the PDFs of
+  the report and the slides, the code documentation (``code-doc-<version>.zip``),
+  the cppcheck report as text (``cppcheck-<version>.txt``) and as HTML
+  (``cppcheck-html-<version>.zip``), and Doxygen's warnings;
+- for a tag (``lab0`` … ``lab4``, ``submission``), the same files are in the
+  **Release** of the tag.
+
+The findings of cppcheck do not stop the workflow: download the report, fix the
+code and push again. To silence a finding that you have checked and is not a
+mistake, write ``// cppcheck-suppress <id>`` on the line before it.
+
+References: `Documenting the code (Doxygen manual) <https://www.doxygen.nl/manual/docblocks.html>`_,
+`Doxygen special commands <https://www.doxygen.nl/manual/commands.html>`_ and the
+`cppcheck manual <https://cppcheck.sourceforge.io/manual.html>`_.

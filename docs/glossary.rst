@@ -286,3 +286,12 @@ Terms
       The tool that builds HTML and PDF documents from
       :term:`reStructuredText` files. Used for this documentation and for the
       lab log, the report and the slides of your repository.
+
+   Doxygen
+      A tool that builds the documentation of a program from special comments
+      in its code (``/** ... */``). Your repository uses it for ``src/``.
+
+   static analysis
+      Checking a program by reading its code, without running it, to find
+      mistakes such as reading out of an array. cppcheck is a static analyser
+      for C and C++.

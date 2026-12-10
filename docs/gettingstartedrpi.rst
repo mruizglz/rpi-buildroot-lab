@@ -576,6 +576,81 @@ For advanced students, the implementation of this exercise in Python is
 proposed. For this, you can use any of the multiple Python modules that
 gain access to I2C interface in the Raspberry Pi.
 
+.. _sec-document-check-code:
+
+Documenting and checking your code
+----------------------------------
+
+From now on, comment your C code so that **Doxygen** can build its
+documentation, and check it with **cppcheck**, a static analyser. Your
+repository is prepared for both, and GitHub Actions runs them on every push.
+
+**Comments for Doxygen.** A comment that starts with ``/**`` is read by
+Doxygen. Use three kinds:
+
+- the **file**: every file starts with a ``@file`` comment (Doxygen ignores the
+  files without it);
+- each **function** that other files use: what it does (``@brief``), its
+  parameters (``@param``) and what it returns (``@return``), usually in the
+  ``.h`` file;
+- the important **constants** and ``struct`` fields: a short ``/**< ... */``
+  comment after them.
+
+.. code-block:: c
+
+   /**
+    * @file mpu6000.h
+    * @brief Access to the MPU-6000 accelerometer over I2C.
+    * @author First-name Last-name
+    */
+
+   #define MPU_ADDR 0x68   /**< I2C address of the sensor (AD0 low). */
+
+   /**
+    * @brief Reads the three axes of the accelerometer.
+    *
+    * @param fd       File descriptor of /dev/i2c-1.
+    * @param[out] g   Acceleration of X, Y and Z, in g.
+    * @return 0 on success, -1 if the I2C transaction fails.
+    */
+   int mpu_read_accel(int fd, double g[3]);
+
+The program of your repository, ``src/accel-mpu/accel-mpu.c``, is already
+commented this way. Install Doxygen on the host PC and build the HTML of your
+report: Sphinx runs Doxygen and the report gets a link *Documentation of the
+code (Doxygen)*.
+
+.. code-block:: bash
+
+   $ sudo apt install doxygen cppcheck
+   $ sphinx-build -b html docs docs/_build/html
+
+Doxygen lists the functions without a comment in
+``docs/_build/doxygen/warnings.txt``.
+
+**Static analysis with cppcheck.** cppcheck reads your code without running it
+and finds mistakes that the compiler does not report, such as reading out of
+an array or forgetting to free memory:
+
+.. code-block:: bash
+
+   $ cppcheck --enable=warning,style,performance,portability --inline-suppr src
+
+For example, for a program that writes ``a[4] = 1;`` in an array declared as
+``int a[4];``, cppcheck reports:
+
+.. code-block:: text
+
+   src/test.c:4:3: error: Array 'a[4]' accessed at index 4, which is out of bounds. [arrayIndexOutOfBounds]
+    a[4] = 1;
+     ^
+
+Each finding gives the file, the line and the column, the severity, the
+message and the identifier of the check (``[arrayIndexOutOfBounds]``). Fix the ``error`` and
+``warning`` findings; read the ``style`` ones and fix them when they make the
+code clearer. :ref:`sec-code-doc-checks` explains where to download the
+results that GitHub Actions produces.
+
 Questions to be reported to instructors
 -------------------------------------------------
 
