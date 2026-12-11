@@ -1,0 +1,1257 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. Embedded Linux With RPI &mdash; Design of Embedded Systems with RaspberryPI 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="4. Using Visual Studio Code for Raspberry Pi Development" href="vscode.html" />
+    <link rel="prev" title="2. Getting started with RPI" href="gettingstartedrpi.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Design of Embedded Systems with RaspberryPI
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ubuntu-basics.html">1. Ubuntu, the terminal and git (Lab 0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gettingstartedrpi.html">2. Getting started with RPI</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. Embedded Linux With RPI</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#document-overview">3.1. Document Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#references">3.2. References</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#building-linux-using-buildroot">3.3. Building Linux using buildroot</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#elements-needed-for-the-execution-of-these-labs">3.3.1. Elements needed for the execution of these LABS</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#starting-ubuntu">3.4. Starting Ubuntu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuring-buildroot-for-rpi4">3.5. Configuring Buildroot for RPI4</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#check-your-repository">3.5.1. Check your repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#load-the-starting-configuration-only-once">3.5.2. Load the starting configuration (only once)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configure-buildroot">3.5.3. Configure Buildroot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#save-the-configuration-in-your-repository">3.5.4. Save the configuration in your repository</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#compiling-buildroot">3.6. Compiling buildroot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#buildroot-output">3.7. Buildroot Output.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#booting-the-raspberry-pi">3.8. Booting the Raspberry Pi.</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#check-the-version-of-your-image">3.8.1. Check the version of your image</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#connecting-the-rpi-to-the-cabled-ethernet-network">3.9. Connecting the RPI to the cabled ethernet network</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#inspecting-the-configuration-of-the-network-interface">3.9.1. Inspecting the configuration of the network interface</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#adding-wifi-support">3.10. Adding WIFI support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#adding-mdev-support-to-embedded-linux">3.10.1. Adding mdev support to Embedded Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-the-broadcom-firmware-support-for-wireless-hardware">3.10.2. Adding the Broadcom firmware support for Wireless hardware</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#customizing-the-linux-kernel">3.11. Customizing the Linux kernel</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#kernel-configuration">3.11.1. Kernel configuration</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="vscode.html">4. Using Visual Studio Code for Raspberry Pi Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iot-application.html">5. IoT application with Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concepts.html">6. Concept diagrams</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Appendices:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="virtualmachine.html">Appendix A. Preparing the Ubuntu virtual machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex-manual-config.html">Appendix B. Configuring Buildroot manually</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Appendix C. Eclipse/CDT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex-sphinx.html">Appendix D. Lab log, report and slides with Sphinx</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Appendix E. Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Design of Embedded Systems with RaspberryPI</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">3. </span>Embedded Linux With RPI</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/rpi-tutorial.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <img alt="_images/image1.jpeg" src="_images/image1.jpeg" />
+<p><a class="reference internal" href="_images/image2.png"><img alt="image1" src="_images/image2.png" style="width: 0.91667in; height: 0.32292in;" /></a>Embedded Linux Systems: Using Buildroot for building Embedded
+Linux Systems on Raspberry Pi 4 Model B by Mariano Ruiz is licensed
+under a <a class="reference external" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International
+License</a>.</p>
+<section id="embedded-linux-with-rpi">
+<span id="ch-buildroot"></span><h1><span class="section-number">3. </span>Embedded Linux With RPI<a class="headerlink" href="#embedded-linux-with-rpi" title="Link to this heading"></a></h1>
+<section id="document-overview">
+<h2><span class="section-number">3.1. </span>Document Overview<a class="headerlink" href="#document-overview" title="Link to this heading"></a></h2>
+<p>This document describes the steps to develop an embedded Linux-based
+system using the Raspberry PI board. The document has been specifically
+written to use a Raspberry Pi 4 Model B, based on the Broadcom BCM2711
+processor (four <a class="reference internal" href="glossary.html#term-ARM"><span class="xref std std-term">ARM</span></a> Cortex-A72 cores). All the software elements used have a <a class="reference internal" href="glossary.html#term-GPL"><span class="xref std std-term">GPL</span></a> license.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The time necessary to  complete all the tutorial steps is approximately 8 hours.</p>
+</div>
+<p>Read all the instructions carefully before executing the practical part;
+Otherwise, you will find errors, which are probably unpredicted. In
+parallel, you need to review the slides available at the Moodle site or
+at [RD1]</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Your host PC.</strong> In the laboratory you work on Ubuntu 24.04 <a class="reference internal" href="glossary.html#term-LTS"><span class="xref std std-term">LTS</span></a>, in one
+of two ways:</p>
+<ul class="simple">
+<li><p><strong>Ubuntu installed on the lab PC.</strong> You start the PC in Ubuntu and work
+directly on it.</p></li>
+<li><p><strong>An Ubuntu virtual machine.</strong> The lab PC runs another operating
+system, and Ubuntu runs inside it in VMware Workstation Player.</p></li>
+</ul>
+<p>The commands are the same in both cases. In this document, <em>the host PC</em>
+means the Ubuntu system you work on, physical or virtual. Where a step is
+different in the virtual machine, the text says so.</p>
+</div>
+</section>
+<section id="references">
+<h2><span class="section-number">3.2. </span>References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Embedded Linux system development. <a class="reference external" href="https://moodle.upm.es/titulaciones/oficiales/course/view.php?id=1969">Slides</a></p></li>
+<li><p><a class="reference external" href="https://bootlin.com/training/embedded-linux/">https://bootlin.com/training/embedded-linux/</a></p></li>
+<li><p>Mastering Embedded Linux Programming - Second Edition. Packt.
+<a class="reference external" href="https://www.packtpub.com/product/mastering-embedded-linux-programming-second-edition/9781787283282">https://www.packtpub.com/product/mastering-embedded-linux-programming-second-edition/9781787283282</a></p></li>
+<li><p>Raspberry Pi documentation. <a class="reference external" href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Raspberry Pi hardware</a>
+and <a class="reference external" href="https://www.raspberrypi.com/documentation/computers/config_txt.html">config.txt</a>.</p></li>
+<li><p>The Buildroot user manual. <a class="reference external" href="https://buildroot.org/downloads/manual/manual.html">https://buildroot.org/downloads/manual/manual.html</a></p></li>
+<li><p>Bootlin. <em>Buildroot system development training</em>: slides and practical labs,
+freely available. <a class="reference external" href="https://bootlin.com/doc/training/buildroot/buildroot-slides.pdf">https://bootlin.com/doc/training/buildroot/buildroot-slides.pdf</a></p></li>
+<li><p>Buildroot support for the Raspberry Pi (<code class="docutils literal notranslate"><span class="pre">board/raspberrypi/readme.txt</span></code>, version
+2025.02.20).
+<a class="reference external" href="https://gitlab.com/buildroot.org/buildroot/-/blob/2025.02.20/board/raspberrypi/readme.txt">https://gitlab.com/buildroot.org/buildroot/-/blob/2025.02.20/board/raspberrypi/readme.txt</a></p></li>
+<li><p>Raspberry Pi documentation. <a class="reference external" href="https://www.raspberrypi.com/documentation/computers/linux_kernel.html">The Linux kernel</a>.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The links to the Buildroot user manual in this chapter go to the online
+manual of the latest Buildroot release. The sections linked are the same
+in Buildroot 2025.02.</p>
+</div>
+</section>
+<section id="building-linux-using-buildroot">
+<h2><span class="section-number">3.3. </span>Building Linux using buildroot<a class="headerlink" href="#building-linux-using-buildroot" title="Link to this heading"></a></h2>
+<section id="elements-needed-for-the-execution-of-these-labs">
+<h3><span class="section-number">3.3.1. </span>Elements needed for the execution of these LABS<a class="headerlink" href="#elements-needed-for-the-execution-of-these-labs" title="Link to this heading"></a></h3>
+<p>In order to execute this lab properly, you need the following elements:</p>
+<ol class="arabic simple">
+<li><p>A <a class="reference internal" href="glossary.html#term-host-PC"><span class="xref std std-term">host PC</span></a> with Ubuntu 24.04 LTS and all the software packages
+installed: the lab PC with Ubuntu, or the Ubuntu virtual machine
+available on the Desktop of the lab PC. The virtual machine runs in
+VMware Workstation Player 17.6.1 or above, already installed on the lab
+PC. To prepare your own virtual machine, for example on your laptop,
+follow <a class="reference internal" href="virtualmachine.html"><span class="doc">Appendix A. Preparing the Ubuntu virtual machine</span></a>.</p></li>
+<li><p>Your git <a class="reference internal" href="glossary.html#term-repository"><span class="xref std std-term">repository</span></a> for the course, cloned on the host PC in
+<code class="docutils literal notranslate"><span class="pre">~/Documents/rpi</span></code>.</p></li>
+<li><p>A Raspberry Pi, accessories and a <a class="reference internal" href="glossary.html#term-USB"><span class="xref std std-term">USB</span></a> cable are available at the
+laboratory.</p></li>
+<li><p>Basic knowledge of Linux commands.</p></li>
+</ol>
+</section>
+</section>
+<section id="starting-ubuntu">
+<span id="sec-start-vm"></span><h2><span class="section-number">3.4. </span>Starting Ubuntu<a class="headerlink" href="#starting-ubuntu" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Ubuntu on the lab PC:</strong> start the PC, choose Ubuntu if a boot menu
+appears, and log in with the user given by your instructor.</p></li>
+<li><p><strong>Ubuntu virtual machine:</strong> start VMware Player and open the RPI virtual
+machine. Wait until the welcome screen is displayed (see
+<a class="reference internal" href="#vmplayer"><span class="std std-numref">Fig. 3.1</span></a> and <a class="reference internal" href="#vmplayer-ubuntu"><span class="std std-numref">Fig. 3.2</span></a>) and log in as the
+“<em>ubuntu</em>” user with the password “ubuntu”.</p></li>
+</ul>
+<figure class="align-center" id="vmplayer">
+<a class="reference internal image-reference" href="_images/image4.png"><img alt="_images/image4.png" src="_images/image4.png" style="width: 10cm; height: 8cm;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.1 </span><span class="caption-text">Main screen of VMware player with some <a class="reference internal" href="glossary.html#term-VM"><span class="xref std std-term">VM</span></a> available to be executed</span><a class="headerlink" href="#vmplayer" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="vmplayer-ubuntu">
+<a class="reference internal image-reference" href="_images/image5.png"><img alt="_images/image5.png" src="_images/image5.png" style="width: 15cm; height: 10cm;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.2 </span><span class="caption-text">Ubuntu Virtual Machine login screen.</span><a class="headerlink" href="#vmplayer-ubuntu" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Open a terminal: right-click in a folder window and select “Open in
+Terminal”, or run the Terminal application from the Dash, as shown in
+<a class="reference internal" href="#terminal"><span class="std std-numref">Fig. 3.3</span></a> (if “Open in Terminal” is not available, search how to
+install it in Ubuntu).</p>
+<figure class="align-center" id="terminal">
+<a class="reference internal image-reference" href="_images/openaterminal.png"><img alt="_images/openaterminal.png" src="_images/openaterminal.png" style="width: 4.20139in; height: 2.0in;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.3 </span><span class="caption-text">Terminal application</span><a class="headerlink" href="#terminal" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>For this course, you will need to become familiar with the Linux Terminal use. On the Moodle site of this course, you can find a cheat sheet with the basic Linux commands.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>In a Linux terminal, the “TAB” key helps you to  autocomplete the commands, folders, and file names.</p>
+</div>
+</section>
+<section id="configuring-buildroot-for-rpi4">
+<span id="sec-configure-git"></span><h2><span class="section-number">3.5. </span>Configuring Buildroot for RPI4<a class="headerlink" href="#configuring-buildroot-for-rpi4" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="glossary.html#term-Buildroot"><span class="xref std std-term">Buildroot</span></a> is a tool that generates an embedded Linux system on your PC; that
+system is then installed on the <a class="reference internal" href="glossary.html#term-target"><span class="xref std std-term">target</span></a>, the Raspberry Pi. You do not download
+Buildroot: it is already in the git repository you cloned at the start of the
+course, together with a starting configuration for the Raspberry Pi 4. Every
+change you make to the configuration is saved in the repository, so you can
+see what you changed, go back to any earlier version, and rebuild exactly the
+same image later.</p>
+<p>Configuring Buildroot always follows the same three steps:</p>
+<ol class="arabic simple">
+<li><p>Change the configuration with <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">menuconfig</span></code>.</p></li>
+<li><p>Save it in your repository with <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">savedefconfig</span></code>.</p></li>
+<li><p>Review it with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> and save it with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code>.</p></li>
+</ol>
+<p><a class="reference internal" href="#repo-folders"><span class="std std-numref">Table 3.1</span></a> lists the folders of your repository used in this lab.
+The <code class="docutils literal notranslate"><span class="pre">README.md</span></code> file of the repository describes all of them.</p>
+<table class="docutils align-default" id="repo-folders">
+<caption><span class="caption-number">Table 3.1 </span><span class="caption-text">Folders of your repository used in this lab</span><a class="headerlink" href="#repo-folders" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Folder or file</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">buildroot/</span></code></p></td>
+<td><p>Buildroot 2025.02.20, the Long Term Support release used in this
+course. It is a git <a class="reference internal" href="glossary.html#term-submodule"><span class="xref std std-term">submodule</span></a>: a fixed version of another repository
+inside yours. <strong>Never edit it.</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">br2-external/</span></code></p></td>
+<td><p>Your Buildroot customisation. Buildroot calls a folder like this a
+<em>BR2_EXTERNAL tree</em></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">br2-external/configs/upm_rpi4_defconfig</span></code></p></td>
+<td><p>Your Buildroot configuration: only the options that differ from the
+Buildroot defaults</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">br2-external/board/upm-rpi4/</span></code></p></td>
+<td><p>Files for your board: <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> for the boot partition,
+<code class="docutils literal notranslate"><span class="pre">post-build.sh</span></code>, and <code class="docutils literal notranslate"><span class="pre">rootfs-overlay/</span></code> (files copied as they are
+into the <a class="reference internal" href="glossary.html#term-root-filesystem"><span class="xref std std-term">root filesystem</span></a>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output/</span></code></p></td>
+<td><p>Created by Buildroot. It is <strong>not</strong> saved in git: it can always be
+rebuilt from what is in git</p></td>
+</tr>
+</tbody>
+</table>
+<section id="check-your-repository">
+<h3><span class="section-number">3.5.1. </span>Check your repository<a class="headerlink" href="#check-your-repository" title="Link to this heading"></a></h3>
+<p>In the terminal, go to the folder of your repository. Replace
+<code class="docutils literal notranslate"><span class="pre">&lt;repository&gt;</span></code> with its name:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/Documents/rpi/&lt;repository&gt;
+$<span class="w"> </span>git<span class="w"> </span>submodule<span class="w"> </span>status
+<span class="w"> </span>2f9129e7909bff6d78ae8cfda3d0e73503dfcac6<span class="w"> </span>buildroot<span class="w"> </span><span class="o">(</span><span class="m">2025</span>.02.20<span class="o">)</span>
+</pre></div>
+</div>
+<p>The line must show <code class="docutils literal notranslate"><span class="pre">buildroot</span> <span class="pre">(2025.02.20)</span></code>. If it starts with <code class="docutils literal notranslate"><span class="pre">-</span></code>,
+Buildroot has not been downloaded yet. Download it with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init
+</pre></div>
+</div>
+</section>
+<section id="load-the-starting-configuration-only-once">
+<h3><span class="section-number">3.5.2. </span>Load the starting configuration (only once)<a class="headerlink" href="#load-the-starting-configuration-only-once" title="Link to this heading"></a></h3>
+<p>From the folder of your repository, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>make<span class="w"> </span>-C<span class="w"> </span>buildroot<span class="w"> </span><span class="nv">O</span><span class="o">=</span><span class="nv">$PWD</span>/output<span class="w"> </span><span class="nv">BR2_EXTERNAL</span><span class="o">=</span><span class="nv">$PWD</span>/br2-external<span class="w"> </span>upm_rpi4_defconfig
+</pre></div>
+</div>
+<p><a class="reference internal" href="#defconfig-command"><span class="std std-numref">Table 3.2</span></a> explains each part of the command.</p>
+<table class="docutils align-default" id="defconfig-command">
+<caption><span class="caption-number">Table 3.2 </span><span class="caption-text">Parts of the command that loads the configuration</span><a class="headerlink" href="#defconfig-command" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-C</span> <span class="pre">buildroot</span></code></p></td>
+<td><p>Run Buildroot, which is in the <code class="docutils literal notranslate"><span class="pre">buildroot</span></code> folder</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">O=$PWD/output</span></code></p></td>
+<td><p>Put everything Buildroot generates in the <code class="docutils literal notranslate"><span class="pre">output</span></code> folder.
+<code class="docutils literal notranslate"><span class="pre">$PWD</span></code> is the current folder (your repository). Without it, the
+folder would be created inside <code class="docutils literal notranslate"><span class="pre">buildroot/</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BR2_EXTERNAL=$PWD/br2-external</span></code></p></td>
+<td><p>Your configurations, board files and packages are in <code class="docutils literal notranslate"><span class="pre">br2-external</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">upm_rpi4_defconfig</span></code></p></td>
+<td><p>Load the configuration <code class="docutils literal notranslate"><span class="pre">br2-external/configs/upm_rpi4_defconfig</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The command creates the <code class="docutils literal notranslate"><span class="pre">output</span></code> folder with a <code class="docutils literal notranslate"><span class="pre">.config</span></code> file and a
+<code class="docutils literal notranslate"><span class="pre">Makefile</span></code> that remembers these options. From now on, you work inside
+<code class="docutils literal notranslate"><span class="pre">output</span></code> and run <code class="docutils literal notranslate"><span class="pre">make</span></code> without options.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You only need this command again if you delete the <code class="docutils literal notranslate"><span class="pre">output</span></code> folder.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Buildroot user manual:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#_building_out_of_tree">Building out-of-tree</a>: the <code class="docutils literal notranslate"><span class="pre">O=</span></code> option and the <code class="docutils literal notranslate"><span class="pre">output</span></code> folder</p></li>
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#outside-br-custom">Keeping customizations outside of Buildroot</a>: the <code class="docutils literal notranslate"><span class="pre">BR2_EXTERNAL</span></code> tree</p></li>
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#customize-dir-structure">Recommended directory structure</a></p></li>
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#_quick_guide_to_storing_your_project_specific_customizations">Quick guide to storing your project-specific customizations</a></p></li>
+</ul>
+</div>
+</section>
+<section id="configure-buildroot">
+<h3><span class="section-number">3.5.3. </span>Configure Buildroot<a class="headerlink" href="#configure-buildroot" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>output
+$<span class="w"> </span>make<span class="w"> </span>menuconfig
+</pre></div>
+</div>
+<p>In some seconds, you will see a window similar to <a class="reference internal" href="#buildrootsetup"><span class="std std-numref">Fig. 3.4</span></a>.
+Move through the menus with the arrow keys, select an option with the space
+bar, and open a menu or a text field with Enter.</p>
+<figure class="align-center" id="buildrootsetup">
+<a class="reference internal image-reference" href="_images/image10.png"><img alt="_images/image10.png" src="_images/image10.png" style="width: 6.69375in; height: 3.20208in;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.4 </span><span class="caption-text">Buildroot setup screen.</span><a class="headerlink" href="#buildrootsetup" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The starting configuration already sets the processor (Cortex-A72, 64 bits),
+the <a class="reference internal" href="glossary.html#term-toolchain"><span class="xref std std-term">toolchain</span></a>, the Raspberry Pi <a class="reference internal" href="glossary.html#term-kernel"><span class="xref std std-term">kernel</span></a>, the <a class="reference internal" href="glossary.html#term-firmware"><span class="xref std std-term">firmware</span></a>, the filesystem type and
+the host utilities. Change the options in <a class="reference internal" href="#options-to-change"><span class="std std-numref">Table 3.3</span></a> and
+leave the rest with their values.</p>
+<table class="docutils align-default" id="options-to-change">
+<caption><span class="caption-number">Table 3.3 </span><span class="caption-text">Options to change in the starting configuration</span><a class="headerlink" href="#options-to-change" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 27.3%" />
+<col style="width: 36.4%" />
+<col style="width: 36.4%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Menu</p></th>
+<th class="head"><p>Option</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Toolchain</p></td>
+<td><p>Build cross gdb for the host</p></td>
+<td><p>Yes. Then, below it, <em>Add Python support</em>: yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>System configuration</p></td>
+<td><p>System hostname</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">buildroot</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>System configuration</p></td>
+<td><p>System banner</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Linux</span> <span class="pre">RPI</span> <span class="pre">4</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>System configuration</p></td>
+<td><p>/dev management</p></td>
+<td><p>Dynamic using devtmpfs + mdev</p></td>
+</tr>
+<tr class="row-even"><td><p>System configuration</p></td>
+<td><p>Root password</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rpi</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Target packages → Debugging, profiling and benchmark</p></td>
+<td><p>gdb</p></td>
+<td><p>Yes, with <em>gdbserver</em> and <em>full debugger</em></p></td>
+</tr>
+<tr class="row-even"><td><p>Target packages → Interpreter languages and scripting</p></td>
+<td><p>python3</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Target packages → Networking applications</p></td>
+<td><p>openssh</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Filesystem images → ext2/3/4 root filesystem</p></td>
+<td><p>exact size</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">400M</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>To find an option, press <code class="docutils literal notranslate"><span class="pre">/</span></code> in <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">menuconfig</span></code> and type part of
+its name, for example <code class="docutils literal notranslate"><span class="pre">GDB</span></code>. The result shows the menu where it is.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Some options in the starting configuration point to files of your
+repository. Their values begin with <code class="docutils literal notranslate"><span class="pre">$(BR2_EXTERNAL_UPM_RPI_PATH)</span></code>,
+which is the path of your <code class="docutils literal notranslate"><span class="pre">br2-external</span></code> folder. <strong>Do not change
+them</strong>:</p>
+<ul class="simple">
+<li><p><em>Custom scripts to run before creating filesystem images</em> runs two
+scripts: the Raspberry Pi one from Buildroot, and
+<code class="docutils literal notranslate"><span class="pre">br2-external/board/upm-rpi4/post-build.sh</span></code> from your repository.</p></li>
+<li><p><em>Path to a file stored as boot/config.txt</em> is
+<code class="docutils literal notranslate"><span class="pre">br2-external/board/upm-rpi4/config.txt</span></code>. To change <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>,
+edit that file and <a class="reference internal" href="glossary.html#term-commit"><span class="xref std std-term">commit</span></a> it.</p></li>
+</ul>
+<p>If you point these options to files inside <code class="docutils literal notranslate"><span class="pre">buildroot/</span></code>, your changes
+to those files are not saved in your repository.</p>
+</div>
+<p>Exit saving the changes (File → Quit). The changes are now in
+<code class="docutils literal notranslate"><span class="pre">output/.config</span></code>, which is <strong>not</strong> in git.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The Buildroot configuration is an iterative process: you will come back
+to <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">menuconfig</span></code> in every lab. Each time, save and commit the
+configuration as explained below.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Buildroot user manual:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#configure">Buildroot configuration</a>: <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">menuconfig</span></code> and the other configuration tools</p></li>
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#_cross_compilation_toolchain">Cross-compilation toolchain</a>: internal and external toolchains</p></li>
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#internal-toolchain-backend">Internal toolchain backend</a>: the toolchain built by Buildroot, used in this course</p></li>
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#_dev_management">/dev management</a>: devtmpfs, mdev, eudev</p></li>
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#init-system">init system</a>: BusyBox init, used in this course</p></li>
+</ul>
+</div>
+</section>
+<section id="save-the-configuration-in-your-repository">
+<h3><span class="section-number">3.5.4. </span>Save the configuration in your repository<a class="headerlink" href="#save-the-configuration-in-your-repository" title="Link to this heading"></a></h3>
+<p>Still inside <code class="docutils literal notranslate"><span class="pre">output</span></code>, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>make<span class="w"> </span>savedefconfig
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">output/.config</span></code> lists every Buildroot option, several thousand lines.
+<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">savedefconfig</span></code> writes only the options that differ from the Buildroot
+defaults into the file the configuration was loaded from,
+<code class="docutils literal notranslate"><span class="pre">br2-external/configs/upm_rpi4_defconfig</span></code>. That short file is the one you
+keep in git.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">savedefconfig</span></code> every time you leave <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">menuconfig</span></code>. If
+you forget, your change exists only in <code class="docutils literal notranslate"><span class="pre">output/.config</span></code>: it is not in
+your repository, and it is lost when <code class="docutils literal notranslate"><span class="pre">output</span></code> is deleted.
+<a class="reference internal" href="concepts.html#fig-config-loop"><span class="std std-numref">Fig. 6.11</span></a> summarises the loop.</p>
+</div>
+<p>Now go back to the folder of your repository and review your changes.
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> shows one line for each option you changed: <code class="docutils literal notranslate"><span class="pre">+</span></code> is a new value
+and <code class="docutils literal notranslate"><span class="pre">-</span></code> is the value you replaced (press <code class="docutils literal notranslate"><span class="pre">q</span></code> to exit):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
+$<span class="w"> </span>git<span class="w"> </span>diff
+</pre></div>
+</div>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">-BR2_TARGET_GENERIC_HOSTNAME="upm-rpi"</span>
+<span class="gi">+BR2_TARGET_GENERIC_ISSUE="Linux RPI 4"</span>
+<span class="gi">+BR2_ROOTFS_DEVICE_CREATION_DYNAMIC_MDEV=y</span>
+<span class="gi">+BR2_TARGET_GENERIC_ROOT_PASSWD="rpi"</span>
+<span class="gi">+BR2_PACKAGE_GDB=y</span>
+<span class="gi">+BR2_PACKAGE_GDB_SERVER=y</span>
+...
+<span class="gd">-BR2_TARGET_ROOTFS_EXT2_SIZE="120M"</span>
+<span class="gi">+BR2_TARGET_ROOTFS_EXT2_SIZE="400M"</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">BR2_TARGET_GENERIC_HOSTNAME</span></code> disappears because <code class="docutils literal notranslate"><span class="pre">buildroot</span></code> is the
+default value, and the <a class="reference internal" href="glossary.html#term-defconfig"><span class="xref std std-term">defconfig</span></a> only keeps values that differ from the
+defaults.</p>
+<p>If a line shows a change you did not intend, go back to <code class="docutils literal notranslate"><span class="pre">output</span></code>, run
+<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">menuconfig</span></code> and <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">savedefconfig</span></code> again, and fix it. When the
+changes are right, save them in a commit and upload it to GitHub:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>br2-external
+$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"lab2: Buildroot configuration for the Raspberry Pi 4"</span>
+$<span class="w"> </span>git<span class="w"> </span>push
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The configuration file is saved in your repository, and so is the root
+password. Use only the lab password <code class="docutils literal notranslate"><span class="pre">rpi</span></code> there, never a password you
+use anywhere else.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Make one change, save it, review it, commit it. Small commits with clear
+messages are easier to review, and you can undo one of them without
+losing the others.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Buildroot user manual:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#customize-store-buildroot-config">Storing the Buildroot configuration</a>: <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">savedefconfig</span></code> and <code class="docutils literal notranslate"><span class="pre">BR2_DEFCONFIG</span></code></p></li>
+</ul>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Never edit files inside <code class="docutils literal notranslate"><span class="pre">buildroot/</span></code> or <code class="docutils literal notranslate"><span class="pre">output/</span></code>. Changes in
+<code class="docutils literal notranslate"><span class="pre">buildroot/</span></code> are not part of your repository, and <code class="docutils literal notranslate"><span class="pre">output/</span></code> is
+deleted and rebuilt. Everything you change goes in <code class="docutils literal notranslate"><span class="pre">br2-external/</span></code>,
+<code class="docutils literal notranslate"><span class="pre">src/</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/</span></code> or <code class="docutils literal notranslate"><span class="pre">slides/</span></code>, and is saved with a commit.</p>
+</div>
+</section>
+</section>
+<section id="compiling-buildroot">
+<span id="sec-compiling"></span><h2><span class="section-number">3.6. </span>Compiling buildroot<a class="headerlink" href="#compiling-buildroot" title="Link to this heading"></a></h2>
+<p>In the terminal, inside the <code class="docutils literal notranslate"><span class="pre">output</span></code> folder of your repository, execute
+the following command (<a class="reference internal" href="#buildbuildroot"><span class="std std-numref">Listing 3.1</span></a>):</p>
+<div class="literal-block-wrapper docutils container" id="buildbuildroot">
+<div class="code-block-caption"><span class="caption-number">Listing 3.1 </span><span class="caption-text">Build Buildroot</span><a class="headerlink" href="#buildbuildroot" title="Link to this code"></a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/Documents/rpi/&lt;repository&gt;/output
+<span class="w"> </span>$<span class="w"> </span>make
+</pre></div>
+</div>
+</div>
+<p>If everything is correct, you will see a final window similar to the one
+represented in <a class="reference internal" href="#buildrootok"><span class="std std-numref">Fig. 3.5</span></a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>In this step, Buildroot connects to the internet to download the source
+code of every package, and then compiles all of them. Depending on your
+internet connection, on the configuration and on the number of
+processors of the host PC, this step can take up to <strong>two
+hours</strong>. If there are errors in the configuration, you can get errors in
+this phase: check your configuration.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">make</span></code> already uses all the processors of the host PC. To see how many
+it has, run <code class="docutils literal notranslate"><span class="pre">nproc</span></code>. In the virtual machine, if it shows 1 or 2, shut
+the virtual machine down and increase <em>Processors</em> in VMware (<em>VM
+Settings → Hardware → Processors</em>): the build is much faster.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">buildroot/dl</span></code> folder keeps every package downloaded from the
+internet, so later builds do not download them again. git ignores this
+folder.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If the build fails, these actions can help. Your configuration is safe in
+<code class="docutils literal notranslate"><span class="pre">br2-external/configs/upm_rpi4_defconfig</span></code> if you saved and committed it.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 3.4 </span><span class="caption-text">Actions when the build fails</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">clean</span></code> (inside <code class="docutils literal notranslate"><span class="pre">output</span></code>)</p></td>
+<td><p>Deletes everything that was built; then run <code class="docutils literal notranslate"><span class="pre">make</span></code> to build again</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">-rf</span> <span class="pre">output</span></code> (from the folder of your repository)</p></td>
+<td><p>Deletes the <code class="docutils literal notranslate"><span class="pre">output</span></code> folder completely. Then load the starting
+configuration again (<a class="reference internal" href="#sec-configure-git"><span class="std std-ref">Configuring Buildroot for RPI4</span></a>) and run <code class="docutils literal notranslate"><span class="pre">make</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Do not use <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">distclean</span></code>: it also deletes all the downloads in
+<code class="docutils literal notranslate"><span class="pre">buildroot/dl</span></code>.</p>
+</div>
+<figure class="align-center" id="buildrootok">
+<a class="reference internal image-reference" href="_images/buildrootok.png"><img alt="_images/buildrootok.png" src="_images/buildrootok.png" style="width: 6.68125in; height: 4.46389in;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.5 </span><span class="caption-text">Successful compilation and installation of Buildroot</span><a class="headerlink" href="#buildrootok" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><strong>Buildroot</strong> has generated some folders with different files and
+subfolders containing the tools for generating your Embedded Linux
+System. The next paragraph explains the main outputs obtained.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Buildroot user manual:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#make-tips">‘make’ tips</a>: useful targets: <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">help</span></code>, <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">&lt;package&gt;-rebuild</span></code>, <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">clean</span></code>…</p></li>
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#download-location">Location of downloaded packages</a>: the <code class="docutils literal notranslate"><span class="pre">dl</span></code> folder and <code class="docutils literal notranslate"><span class="pre">BR2_DL_DIR</span></code></p></li>
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#faq-speeding-up-build">Speeding up the build</a></p></li>
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#top-level-parallel-build">Top-level parallel build</a></p></li>
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#full-rebuild">Understanding when a full rebuild is necessary</a></p></li>
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#rebuild-pkg">Understanding how to rebuild packages</a></p></li>
+</ul>
+</div>
+</section>
+<section id="buildroot-output">
+<h2><span class="section-number">3.7. </span>Buildroot Output.<a class="headerlink" href="#buildroot-output" title="Link to this heading"></a></h2>
+<p>The main output files of the execution of the previous steps can be
+located in the folder <code class="docutils literal notranslate"><span class="pre">output/images</span></code>. <a class="reference internal" href="#operations"><span class="std std-numref">Fig. 3.6</span></a> summarizes the use of
+<strong>Buildroot</strong>. Buildroot generates a bootloader, a kernel image, and a
+file system.</p>
+<figure class="align-center" id="operations">
+<a class="reference internal image-reference" href="_images/buildroot.png"><img alt="Buildroot tool basic operation" src="_images/buildroot.png" style="width: 5.98081in; height: 2.5in;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.6 </span><span class="caption-text">Schematic representation of the Buildroot tool. Buildroot generates the root file system, the kernel image, the bootloader, and
+the toolchain. Figure copied from “Bootlin” training materials
+(<a class="reference external" href="https://bootlin.com/training/">https://bootlin.com/training/</a>)</span><a class="headerlink" href="#operations" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>In our specific case, the folder content is shown in <a class="reference internal" href="#outbuidlroot"><span class="std std-numref">Fig. 3.7</span></a></p>
+<figure class="align-center" id="outbuidlroot">
+<a class="reference internal image-reference" href="_images/buildimages.png"><img alt="_images/buildimages.png" src="_images/buildimages.png" style="width: 5.98081in; height: 4.0in;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.7 </span><span class="caption-text">The images folder contains the binary files for our embedded system.</span><a class="headerlink" href="#outbuidlroot" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Write the <cite>sdcard.img</cite> file to your microSD card from the <strong>output</strong> folder.
+<cite>sdcard.img</cite> already contains the partition table and both partitions, so the
+card does not need to be formatted first, and writing it again replaces
+everything that was on the card.</p>
+<ol class="arabic">
+<li><p>Insert the card and find its device name. In the virtual machine, the
+card reader must be connected to the virtual machine, not to the lab PC:
+use the <em>Removable Devices</em> menu of VMware and connect the reader.
+Compare the list before and after inserting the card: the card is the
+new disk whose size matches your card (for example <cite>sdb</cite>, 29.7G).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>lsblk
+</pre></div>
+</div>
+</li>
+<li><p>Unmount every partition of the card that Ubuntu mounted automatically
+(<cite>sdb1</cite>, <cite>sdb2</cite>, …):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sudo<span class="w"> </span>umount<span class="w"> </span>/dev/sd&lt;x&gt;?*
+</pre></div>
+</div>
+</li>
+<li><p>Write the image and wait until the command returns:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sudo<span class="w"> </span>dd<span class="w"> </span><span class="k">if</span><span class="o">=</span>./images/sdcard.img<span class="w"> </span><span class="nv">of</span><span class="o">=</span>/dev/sd&lt;x&gt;<span class="w"> </span><span class="nv">bs</span><span class="o">=</span>4M<span class="w"> </span><span class="nv">status</span><span class="o">=</span>progress<span class="w"> </span><span class="nv">conv</span><span class="o">=</span>fsync
+</pre></div>
+</div>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><cite>&lt;x&gt;</cite> is the letter Linux gives to your microSD card. Check it with
+<cite>lsblk</cite> every time: the card is the disk that appears when you insert it
+and whose size matches the card. <strong>Never</strong> write to the disk where Ubuntu
+is installed (the one with partitions mounted on <cite>/</cite> or <cite>/boot</cite>):
+<cite>dd</cite> would erase it. In the virtual machine this is <cite>/dev/sda</cite>; on the lab
+PC it is usually <cite>/dev/sda</cite> or <cite>/dev/nvme0n1</cite>, so on the lab PC the card
+can also be <cite>/dev/sdb</cite> or later. If the PC has a built-in card reader,
+the card can appear as <cite>/dev/mmcblk0</cite>, with partitions <cite>mmcblk0p1</cite> and
+<cite>mmcblk0p2</cite>: use that name instead of <cite>/dev/sd&lt;x&gt;</cite>.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><cite>gparted</cite> shows the two partitions written on the card (<a class="reference internal" href="glossary.html#term-FAT32"><span class="xref std std-term">FAT32</span></a> boot and ext4 root filesystem).</p>
+</div>
+</section>
+<section id="booting-the-raspberry-pi">
+<span id="sec-booting"></span><h2><span class="section-number">3.8. </span>Booting the Raspberry Pi.<a class="headerlink" href="#booting-the-raspberry-pi" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="#rpi4b"><span class="std std-numref">Fig. 3.8</span></a> displays a Raspberry Pi. The description of this card, its
+functionalities, interfaces, and connectors are explained in the ref
+[RD2]. The fundamental connection requires:</p>
+<ol class="loweralpha simple">
+<li><p>To connect a USB to <a class="reference internal" href="glossary.html#term-RS232"><span class="xref std std-term">RS232</span></a> adapter (provided) to the raspberry-pi
+expansion header (see  <a class="reference internal" href="#conn"><span class="std std-numref">Fig. 3.9</span></a>, and <a class="reference internal" href="#fdti"><span class="std std-numref">Fig. 3.10</span></a>). This adapter provides the
+serial line interface as a console in the Linux host operating
+system.</p></li>
+<li><p>To connect the power supply to the USB-C connector (5 V, 3 A). The
+Raspberry Pi 4 has no micro-USB power input.</p></li>
+<li><p>To connect the Ethernet cable to the RJ45 port if it is available
+(at home, not the case of UPM’s Lab).</p></li>
+</ol>
+<figure class="align-center" id="rpi4b">
+<a class="reference internal image-reference" href="_images/rpi4b.png"><img alt="_images/rpi4b.png" src="_images/rpi4b.png" style="width: 7.0cm; height: 5.0cm;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.8 </span><span class="caption-text">RaspBerry-Pi 4 Model B hardware with main elements identified</span><a class="headerlink" href="#rpi4b" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="conn">
+<a class="reference internal image-reference" href="_images/rpiconnector.png"><img alt="_images/rpiconnector.png" src="_images/rpiconnector.png" style="width: 5.0cm; height: 10.0cm;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.9 </span><span class="caption-text">Raspberry-PI 4 header terminal identification.</span><a class="headerlink" href="#conn" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="fdti">
+<a class="reference internal image-reference" href="_images/fdticable.png"><img alt="_images/fdticable.png" src="_images/fdticable.png" style="width: 5cm; height: 10.0cm;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.10 </span><span class="caption-text">Identification of the terminals in the USB-RS232 adapter</span><a class="headerlink" href="#fdti" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The data lines are crossed: the adapter transmits (TXD, orange) to the
+receive pin of the Raspberry Pi (RXD), and receives (RXD, yellow) from its
+transmit pin (TXD). Never connect pins 2 or 4 of the header (5 V) to the
+adapter.</p>
+<table class="docutils align-center" id="id2">
+<caption><span class="caption-number">Table 3.5 </span><span class="caption-text">FTDI Terminals</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>RPI connector</p></th>
+<th class="head"><p>FTDI Terminal</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RXD UART (GPIO15) Pin 10</p></td>
+<td><p>Terminal 4, TXD (Orange)</p></td>
+</tr>
+<tr class="row-odd"><td><p>TXD UART (GPIO14) Pin 8</p></td>
+<td><p>Terminal 5, RXD (Yellow)</p></td>
+</tr>
+<tr class="row-even"><td><p>Ground (GND) Pin 6</p></td>
+<td><p>Terminal 1, GND (Black)</p></td>
+</tr>
+</tbody>
+</table>
+<p>The booting process of the Raspberry Pi <a class="reference external" href="https://www.raspberrypi.com/documentation/computers/processors.html#bcm2711">BCM2711</a> processor is depicted
+in <a class="reference internal" href="#rpiboot"><span class="std std-numref">Fig. 3.11</span></a>. Take into account that this System On Chip (<a class="reference internal" href="glossary.html#term-SoC"><span class="xref std std-term">SoC</span></a>), the
+BCM2711, contains two different processors: a <a class="reference internal" href="glossary.html#term-GPU"><span class="xref std std-term">GPU</span></a> and an ARM
+<a class="reference internal" href="glossary.html#term-CPU"><span class="xref std std-term">CPU</span></a>. The GPU starts first and runs closed Broadcom firmware, whose source
+code is not available:</p>
+<ol class="arabic simple">
+<li><p>A boot <a class="reference internal" href="glossary.html#term-ROM"><span class="xref std std-term">ROM</span></a> inside the BCM2711 loads the bootloader stored in the <a class="reference internal" href="glossary.html#term-SPI"><span class="xref std std-term">SPI</span></a>
+EEPROM of the board. (The Raspberry Pi 3 used <em>bootcode.bin</em> on the <a class="reference internal" href="glossary.html#term-SD"><span class="xref std std-term">SD</span></a>
+card instead; the Raspberry Pi 4 does not use that file.)</p></li>
+<li><p>The EEPROM bootloader finds the FAT boot partition of the microSD card
+and loads the GPU firmware, <em>start4.elf</em> together with <em>fixup4.dat</em>.</p></li>
+<li><p><em>start4.elf</em> reads <cite>config.txt</cite>, loads the kernel (<cite>Image</cite>), the device
+tree (<cite>bcm2711-rpi-4-b.dtb</cite>) and <cite>cmdline.txt</cite>, and then starts the ARM
+cores, which run the Linux kernel (or another binary such as the U-Boot
+bootloader).</p></li>
+</ol>
+<figure class="align-center" id="rpiboot">
+<a class="reference internal image-reference" href="_images/bcm2711boting.png"><img alt="RPI booting process" src="_images/bcm2711boting.png" style="width: 4.90093in; height: 4.28723in;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.11 </span><span class="caption-text">Booting process for BCM2711 processor in the raspberry-pi.</span><a class="headerlink" href="#rpiboot" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The config.txt file contains essential information to boot the Linux <a class="reference internal" href="glossary.html#term-OS"><span class="xref std std-term">OS</span></a>
+and perform the configuration of different hardware elements (look at
+the official <a class="reference external" href="https://www.raspberrypi.com/documentation/computers/config_txt.html">config.txt documentation</a>
+and check the meaning of the different configuration parameters). Verify the content of the config.txt file
+generated by buildroot and complete it as depicted below ( <a class="reference internal" href="#aa"><span class="std std-numref">Listing 3.2</span></a> ).</p>
+<div class="literal-block-wrapper docutils container" id="aa">
+<div class="code-block-caption"><span class="caption-number">Listing 3.2 </span><span class="caption-text">config.txt file</span><a class="headerlink" href="#aa" title="Link to this code"></a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Please note that this is only a sample, we recommend you to change it to fit</span>
+<span class="c1"># your needs.# You should override this file using BR2_PACKAGE_RPI_FIRMWARE_CONFIG_FILE.</span>
+<span class="c1"># See http://buildroot.org/manual.html#rootfs-custom</span>
+<span class="c1"># and http://elinux.org/RPiconfig for a description of config.txt syntax</span>
+
+<span class="nv">start_file</span><span class="o">=</span>start4.elf
+<span class="nv">fixup_file</span><span class="o">=</span>fixup4.dat
+
+<span class="nv">kernel</span><span class="o">=</span>Image
+
+<span class="c1"># To use an external initramfs file</span>
+<span class="c1">#initramfs rootfs.cpio.gz</span>
+<span class="c1"># Disable overscan assuming the display supports displaying the full resolution</span>
+<span class="c1"># If the text shown on the screen disappears off the edge, comment this out</span>
+
+<span class="nv">disable_overscan</span><span class="o">=</span><span class="m">1</span>
+
+<span class="c1"># How much memory in MB to assign to the GPU on Pi models having</span>
+<span class="c1"># 256, 512 or 1024 MB total memory</span>
+<span class="nv">gpu_mem_256</span><span class="o">=</span><span class="m">100</span>
+<span class="nv">gpu_mem_512</span><span class="o">=</span><span class="m">100</span>
+<span class="nv">gpu_mem_1024</span><span class="o">=</span><span class="m">100</span>
+
+<span class="c1"># Enable UART0 for serial console on ttyAMA0</span>
+<span class="nv">dtoverlay</span><span class="o">=</span>miniuart-bt
+
+<span class="c1"># enable 64bits support</span>
+<span class="nv">arm_64bit</span><span class="o">=</span><span class="m">1</span>
+
+<span class="c1"># enable autoprobing of Bluetooth driver without need of hciattach/btattach</span>
+<span class="nv">dtparam</span><span class="o">=</span><span class="nv">krnbt</span><span class="o">=</span>on
+</pre></div>
+</div>
+</div>
+<p>In this example, once the ARM is released from reset, it executes the
+Image application. This binary application is the Linux Kernel in Image
+format. The parameters passed to the application specified in the
+<cite>kernel=&lt;….&gt;</cite> are detailed in the <cite>cmdline.txt</cite> file. For instance, by
+default, Buildroot generates this one (<a class="reference internal" href="#cmdline"><span class="std std-numref">Listing 3.3</span></a>):</p>
+<div class="literal-block-wrapper docutils container" id="cmdline">
+<div class="code-block-caption"><span class="caption-number">Listing 3.3 </span><span class="caption-text">cmdline.txt file</span><a class="headerlink" href="#cmdline" title="Link to this code"></a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">root</span><span class="o">=</span>/dev/mmcblk0p2<span class="w"> </span>rootwait<span class="w"> </span><span class="nv">console</span><span class="o">=</span>tty1<span class="w"> </span><span class="nv">console</span><span class="o">=</span>ttyAMA0,115200
+</pre></div>
+</div>
+</div>
+<p>In the virtual machine, first connect the USB-RS232 adapter to the virtual
+machine with the <em>Removable Devices</em> menu of VMware; otherwise it stays
+connected to the lab PC and Ubuntu does not see it.</p>
+<p>The serial console is opened with <strong>PuTTY</strong>, a terminal program for serial
+lines and <a class="reference internal" href="glossary.html#term-SSH"><span class="xref std std-term">SSH</span></a>. If it is not installed on the host PC, install it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>putty
+</pre></div>
+</div>
+<p>To open the serial port without <code class="docutils literal notranslate"><span class="pre">sudo</span></code>, your user must belong to the
+<code class="docutils literal notranslate"><span class="pre">dialout</span></code> group. Do this once on the host PC, then log out and log in
+again:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>dialout<span class="w"> </span><span class="nv">$USER</span>
+</pre></div>
+</div>
+<p>Find the name of the serial port. Connect the USB-RS232 adapter and run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sudo<span class="w"> </span>dmesg<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail
+...
+usb<span class="w"> </span><span class="m">1</span>-1:<span class="w"> </span>FTDI<span class="w"> </span>USB<span class="w"> </span>Serial<span class="w"> </span>Device<span class="w"> </span>converter<span class="w"> </span>now<span class="w"> </span>attached<span class="w"> </span>to<span class="w"> </span>ttyUSB0
+</pre></div>
+</div>
+<p>The adapter is usually <code class="docutils literal notranslate"><span class="pre">/dev/ttyUSB0</span></code>. You can also list the serial
+ports with <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">/dev/ttyUSB*</span></code>.</p>
+<p>Open PuTTY from the list of applications, or from a terminal with
+<code class="docutils literal notranslate"><span class="pre">putty</span> <span class="pre">&amp;</span></code>, and configure it as shown in <a class="reference internal" href="#putty"><span class="std std-numref">Fig. 3.12</span></a>:</p>
+<table class="docutils align-default" id="putty-settings">
+<caption><span class="caption-number">Table 3.6 </span><span class="caption-text">PuTTY configuration for the serial console</span><a class="headerlink" href="#putty-settings" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><em>Session → Connection type</em></p></td>
+<td><p><strong>Serial</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Session → Serial line</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/dev/ttyUSB0</span></code> (the name you found with <code class="docutils literal notranslate"><span class="pre">dmesg</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><em>Session → Speed</em></p></td>
+<td><p><strong>115200</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Connection → Serial → Data bits / Stop bits / Parity</em></p></td>
+<td><p>8 / 1 / None</p></td>
+</tr>
+<tr class="row-even"><td><p><em>Connection → Serial → Flow control</em></p></td>
+<td><p><strong>None</strong>. With the default value, XON/XOFF, some keys may not work</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>To avoid typing the configuration every time, write a name in <em>Saved
+Sessions</em> (for example <code class="docutils literal notranslate"><span class="pre">rpi-serial</span></code>) and press <strong>Save</strong>. Next time,
+select it and press <strong>Load</strong>.</p>
+</div>
+<figure class="align-center" id="putty">
+<a class="reference internal image-reference" href="_images/image19.png"><img alt="Putty serial line" src="_images/image19.png" style="width: 4.90093in; height: 4.28723in;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.12 </span><span class="caption-text">PuTTY configured for the serial console.</span><a class="headerlink" href="#putty" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Press <strong>Open</strong>. A black window opens: it is the console of the Raspberry Pi.
+<strong>Apply the power to the Raspberry PI.</strong> After a few seconds, you will see a
+lot of messages displayed on the
+terminal. Linux kernel is booting, and the operating system is running
+its configuration and initial daemons. If the system boots correctly,
+you will see an output like the one represented in <a class="reference internal" href="#linuxboot"><span class="std std-numref">Fig. 3.13</span></a>. Introduce
+the username <em>root</em> (password in case you have configured it), and the Linux shell will be available for you.</p>
+<figure class="align-center" id="linuxboot">
+<a class="reference internal image-reference" href="_images/image20.png"><img alt="_images/image20.png" src="_images/image20.png" style="width: 6.69514in; height: 2.58472in;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.13 </span><span class="caption-text">Linux Running in the RaspBerry Pi</span><a class="headerlink" href="#linuxboot" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>[DHCP Server]:</strong> The <a class="reference internal" href="glossary.html#term-DHCP"><span class="xref std std-term">DHCP</span></a> server providing the <a class="reference internal" href="glossary.html#term-IP"><span class="xref std std-term">IP</span></a> address  to the RPI should be active in your network. In the UPM ETSIST labs, there is no cabled network, only WIFI. If you are using the RPI at home, the DHCP server is running in your router. The method used to assing IP addresses is different from one manufactures to others. If you want to know the IP address assigned, you have two options: use a serial cable connected to the RPI (<cite>ip addr</cite> command) or check the router status web page and display the table of the DHCP clients connected. Looking for the <a class="reference internal" href="glossary.html#term-MAC"><span class="xref std std-term">MAC</span></a> in the list, you will obtain the IP address.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p>Raspberry Pi documentation: <a class="reference external" href="https://www.raspberrypi.com/documentation/computers/config_txt.html">config.txt</a>,
+the file the firmware reads at boot.</p></li>
+<li><p>Buildroot support for the Raspberry Pi:
+<a class="reference external" href="https://gitlab.com/buildroot.org/buildroot/-/blob/2025.02.20/board/raspberrypi/readme.txt">board/raspberrypi/readme.txt</a>,
+how the image is built and written.</p></li>
+</ul>
+</div>
+<section id="check-the-version-of-your-image">
+<h3><span class="section-number">3.8.1. </span>Check the version of your image<a class="headerlink" href="#check-the-version-of-your-image" title="Link to this heading"></a></h3>
+<p>Once logged in, check which version of your repository the image was built
+from:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># cat /etc/upm-build-info</span>
+<span class="nv">UPM_BUILD</span><span class="o">=</span>lab1-1-g1a2b3c4
+<span class="nv">BUILDROOT</span><span class="o">=</span><span class="m">2025</span>.02.20
+<span class="nv">DATE</span><span class="o">=</span><span class="m">2026</span>-02-16T10:42Z
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">post-build.sh</span></code> script of your repository writes this file during the
+build. <code class="docutils literal notranslate"><span class="pre">lab1-1-g1a2b3c4</span></code> means: one commit after the <a class="reference internal" href="glossary.html#term-tag"><span class="xref std std-term">tag</span></a> <code class="docutils literal notranslate"><span class="pre">lab1</span></code>, commit
+<code class="docutils literal notranslate"><span class="pre">1a2b3c4</span></code>. If it ends in <code class="docutils literal notranslate"><span class="pre">-dirty</span></code>, the image was built with changes that
+were not committed. <a class="reference internal" href="concepts.html#fig-traceability"><span class="std std-numref">Fig. 6.13</span></a> explains how to go back from
+an image to its commit.</p>
+<p>When the lab works, mark that commit with the lab tag and upload it, from the
+folder of your repository on the PC:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>tag<span class="w"> </span>lab2
+$<span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>lab2
+</pre></div>
+</div>
+</section>
+</section>
+<section id="connecting-the-rpi-to-the-cabled-ethernet-network">
+<h2><span class="section-number">3.9. </span>Connecting the RPI to the cabled ethernet network<a class="headerlink" href="#connecting-the-rpi-to-the-cabled-ethernet-network" title="Link to this heading"></a></h2>
+<section id="inspecting-the-configuration-of-the-network-interface">
+<h3><span class="section-number">3.9.1. </span>Inspecting the configuration of the network interface<a class="headerlink" href="#inspecting-the-configuration-of-the-network-interface" title="Link to this heading"></a></h3>
+<p>Inspect the content of <cite>/etc/network/interfaces</cite> and <cite>/etc/init.d/S40network</cite>.
+The <cite>interfaces</cite> file comes from your repository: it is
+<code class="docutils literal notranslate"><span class="pre">br2-external/board/upm-rpi4/rootfs-overlay/etc/network/interfaces</span></code>. Every
+file in <code class="docutils literal notranslate"><span class="pre">rootfs-overlay/</span></code> is copied, with the same path, into the root
+filesystem of the image. You will see this content:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Network interfaces. This file is copied to /etc/network/interfaces.</span>
+auto<span class="w"> </span>lo
+iface<span class="w"> </span>lo<span class="w"> </span>inet<span class="w"> </span>loopback
+
+auto<span class="w"> </span>eth0
+iface<span class="w"> </span>eth0<span class="w"> </span>inet<span class="w"> </span>dhcp
+
+<span class="c1"># Lab 3: Wi-Fi. Uncomment after enabling wpa_supplicant and the firmware,</span>
+<span class="c1"># and creating etc/wpa_supplicant.conf from the .example file.</span>
+<span class="c1">#auto wlan0</span>
+...
+</pre></div>
+</div>
+<p>This configuration activates the use of eth0 with DHCP support. Test the
+connectivity, trying to connect to another computer in the laboratory.
+Use the ping command.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>[Help]:</strong> If you run the ping command in the Raspberry   trying to connect with a computer in the laboratory, you      probably obtain a connection timeout. Consider that   computers running Windows could have the firewall activated. You can also try to run the ping from your host PC. In this case, the RPI does not have a  firewall running, and the connection should be successful.</p>
+</div>
+<div class="admonition-question admonition">
+<p class="admonition-title">Question</p>
+<p>What is the MAC address of your RPI interface? Use the <cite>dmesg</cite> command to see the kernel boot parameters and identify the method used to get the MAC address from the hardware.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Buildroot user manual:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#rootfs-custom">Customizing the generated target filesystem</a>: root filesystem overlays and post-build scripts</p></li>
+</ul>
+</div>
+</section>
+</section>
+<section id="adding-wifi-support">
+<h2><span class="section-number">3.10. </span>Adding WIFI support<a class="headerlink" href="#adding-wifi-support" title="Link to this heading"></a></h2>
+<section id="adding-mdev-support-to-embedded-linux">
+<h3><span class="section-number">3.10.1. </span>Adding mdev support to Embedded Linux<a class="headerlink" href="#adding-mdev-support-to-embedded-linux" title="Link to this heading"></a></h3>
+<p>The Wi-Fi chip needs its firmware loaded when the driver starts, and
+<cite>mdev</cite> does that. Because the System Configuration selects
+<strong>/dev management: Dynamic using devtmpfs + mdev</strong>, Buildroot already
+installs the two files that <cite>mdev</cite> needs. You do not need to copy them.
+Check that they are in the target filesystem, from the folder of your
+repository:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>ls<span class="w"> </span>output/target/etc/init.d/S10mdev<span class="w"> </span>output/target/etc/mdev.conf
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>[mdev] mdev provides a method to add or remove hotplug devices in Linux.</p>
+</div>
+</section>
+<section id="adding-the-broadcom-firmware-support-for-wireless-hardware">
+<h3><span class="section-number">3.10.2. </span>Adding the Broadcom firmware support for Wireless hardware<a class="headerlink" href="#adding-the-broadcom-firmware-support-for-wireless-hardware" title="Link to this heading"></a></h3>
+<p>The hardware element included in the RPI-4 for the Wireless
+communication is implemented with the BCM43438 chip. It is needed to
+include the software packages with the firmware’s chip and the wireless
+utilities.</p>
+<ol class="arabic">
+<li><p>Inside <code class="docutils literal notranslate"><span class="pre">output</span></code>, execute <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">menuconfig</span></code>. Navigate to “Target Packages-&gt;Hardware
+Handling-&gt;Firmware-&gt; brcmfmac-sdio-firmware-rpi” and select the
+“brcmfmac-sdio-firmware-rpi-wifi”.</p></li>
+<li><p>Before compiling Buildroot we need to add more software supporting
+the configuration of the WIFI.</p>
+<ol class="loweralpha">
+<li><p>Navigate to “Target Packages-&gt;Networking Applications” and select</p>
+<ul class="simple">
+<li><p>“ifupdown scripts”</p></li>
+<li><p>“iw”</p></li>
+<li><p>“wireless-regdb”</p></li>
+<li><p>“wpa_supplicant”</p>
+<ol class="arabic simple">
+<li><p>“Enable EAP”</p></li>
+<li><p>“Enable WPS”</p></li>
+<li><p>“Install wpa_cli binary”</p></li>
+<li><p>“Install wpa_client shared library”</p></li>
+<li><p>“Install wpa_passphrase binary”</p></li>
+</ol>
+</li>
+</ul>
+<p>Do not select “crda” or “wireless tools”: since Linux 4.15 the kernel
+reads the regulatory database (<cite>wireless-regdb</cite>) itself, and <cite>iw</cite>
+replaces the old <cite>iwconfig</cite> command.</p>
+</li>
+<li><p>Exit saving the changes, run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">savedefconfig</span></code>, review the
+changes with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> and commit them.</p></li>
+</ol>
+</li>
+</ol>
+<ol class="loweralpha simple" start="3">
+<li><p>Enable the <code class="docutils literal notranslate"><span class="pre">wlan0</span></code> interface. Edit
+<code class="docutils literal notranslate"><span class="pre">br2-external/board/upm-rpi4/rootfs-overlay/etc/network/interfaces</span></code>
+and remove the <code class="docutils literal notranslate"><span class="pre">#</span></code> at the start of the <code class="docutils literal notranslate"><span class="pre">wlan0</span></code> lines (highlighted):</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Network interfaces. This file is copied to /etc/network/interfaces.</span>
+auto<span class="w"> </span>lo
+iface<span class="w"> </span>lo<span class="w"> </span>inet<span class="w"> </span>loopback
+
+auto<span class="w"> </span>eth0
+iface<span class="w"> </span>eth0<span class="w"> </span>inet<span class="w"> </span>dhcp
+
+<span class="c1"># Lab 3: Wi-Fi. Uncomment after enabling wpa_supplicant and the firmware,</span>
+<span class="c1"># and creating etc/wpa_supplicant.conf from the .example file.</span>
+<span class="hll">auto<span class="w"> </span>wlan0
+</span><span class="hll">iface<span class="w"> </span>wlan0<span class="w"> </span>inet<span class="w"> </span>dhcp
+</span><span class="hll"><span class="w">     </span>pre-up<span class="w"> </span>wpa_supplicant<span class="w"> </span>-B<span class="w"> </span>-iwlan0<span class="w"> </span>-c/etc/wpa_supplicant.conf
+</span><span class="hll"><span class="w">     </span>post-down<span class="w"> </span>killall<span class="w"> </span>-q<span class="w"> </span>wpa_supplicant
+</span></pre></div>
+</div>
+<ol class="loweralpha" start="4">
+<li><p>Create the Wi-Fi configuration file. From the folder of your repository,
+copy <code class="docutils literal notranslate"><span class="pre">wpa_supplicant.conf.example</span></code> to <code class="docutils literal notranslate"><span class="pre">wpa_supplicant.conf</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>br2-external/board/upm-rpi4/rootfs-overlay/etc
+$<span class="w"> </span>cp<span class="w"> </span>wpa_supplicant.conf.example<span class="w"> </span>wpa_supplicant.conf
+</pre></div>
+</div>
+<p>Edit <code class="docutils literal notranslate"><span class="pre">wpa_supplicant.conf</span></code> with the network values (ask the professors
+for the <a class="reference internal" href="glossary.html#term-SSID"><span class="xref std std-term">SSID</span></a> and the password). You can define as many Wi-Fi networks as
+you want, one <code class="docutils literal notranslate"><span class="pre">network</span></code> block each:</p>
+</li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">ctrl_interface</span><span class="o">=</span>/var/run/wpa_supplicant
+<span class="nv">ap_scan</span><span class="o">=</span><span class="m">1</span>
+
+<span class="nv">network</span><span class="o">={</span>
+<span class="w">    </span><span class="nv">ssid</span><span class="o">=</span><span class="s2">"SSID"</span>
+<span class="w">    </span><span class="nv">key_mgmt</span><span class="o">=</span>WPA-PSK
+<span class="w">    </span><span class="nv">psk</span><span class="o">=</span><span class="s2">"PASSWORD"</span>
+<span class="w">    </span><span class="nv">priority</span><span class="o">=</span><span class="m">9</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">wpa_supplicant.conf</span></code> contains the Wi-Fi password, so it is in the
+<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> file of your repository and git never saves it. Check it:
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> must not list it. Commit only the change to
+<code class="docutils literal notranslate"><span class="pre">interfaces</span></code>.</p>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>Inside <code class="docutils literal notranslate"><span class="pre">output</span></code>, run <code class="docutils literal notranslate"><span class="pre">make</span></code> and write the new image to the microSD card. Boot the
+Raspberry and check that you can connect to the wireless network.</p></li>
+</ol>
+</section>
+</section>
+<section id="customizing-the-linux-kernel">
+<h2><span class="section-number">3.11. </span>Customizing the Linux kernel<a class="headerlink" href="#customizing-the-linux-kernel" title="Link to this heading"></a></h2>
+<p>This section is the last part of Lab 3.</p>
+<section id="kernel-configuration">
+<h3><span class="section-number">3.11.1. </span>Kernel configuration<a class="headerlink" href="#kernel-configuration" title="Link to this heading"></a></h3>
+<p>The kernel has its own configuration, separate from the Buildroot
+configuration. Buildroot builds it by merging two files:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bcm2711_defconfig</span></code>, the configuration of the Raspberry Pi 4 in the
+kernel source.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">br2-external/board/upm-rpi4/linux.fragment</span></code>, a short file in your
+repository with <strong>only your changes</strong>, one option per line.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">linux-menuconfig</span></code> does <strong>not</strong> write <code class="docutils literal notranslate"><span class="pre">linux.fragment</span></code>: it only
+changes the temporary kernel configuration,
+<code class="docutils literal notranslate"><span class="pre">output/build/linux-custom/.config</span></code>. That file is not in git, and Buildroot
+replaces it with the merge of <code class="docutils literal notranslate"><span class="pre">bcm2711_defconfig</span></code> and <code class="docutils literal notranslate"><span class="pre">linux.fragment</span></code>
+every time the fragment changes or <code class="docutils literal notranslate"><span class="pre">output</span></code> is deleted. <strong>You write</strong>
+<code class="docutils literal notranslate"><span class="pre">linux.fragment</span></code> <strong>by hand</strong>, with the help of <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">linux-diff-config</span></code>.
+<a class="reference internal" href="concepts.html#fig-kernel-fragment"><span class="std std-numref">Fig. 6.14</span></a> summarises the workflow.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Buildroot also has <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">linux-update-config</span></code>, but it does not work when
+a configuration fragment is used: it stops with <em>Unable to perform
+linux-update-config when fragment files are set</em>.</p>
+</div>
+<p>All the commands below are run inside <code class="docutils literal notranslate"><span class="pre">output</span></code>.</p>
+<ol class="arabic">
+<li><p><strong>Explore and change the kernel configuration:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>make<span class="w"> </span>linux-menuconfig
+</pre></div>
+</div>
+<p>Using the different menus you can configure specific kernel features, add
+support for specific device drivers and multiple additional
+functionalities. To see the name of an option, move to it and press
+<code class="docutils literal notranslate"><span class="pre">?</span></code>: the help shows, for example, <code class="docutils literal notranslate"><span class="pre">Symbol:</span> <span class="pre">I2C_CHARDEV</span></code>. Press <code class="docutils literal notranslate"><span class="pre">/</span></code>
+to search for an option by name. Exit saving the changes.</p>
+</li>
+<li><p><strong>See what you changed.</strong> <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">linux-diff-config</span></code> compares the current
+kernel configuration with the one obtained from <code class="docutils literal notranslate"><span class="pre">bcm2711_defconfig</span></code> and
+<code class="docutils literal notranslate"><span class="pre">linux.fragment</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>make<span class="w"> </span>linux-diff-config
+<span class="w"> </span>I2C_CHARDEV<span class="w"> </span>m<span class="w"> </span>-&gt;<span class="w"> </span>y
+<span class="w"> </span>SOUND<span class="w"> </span>y<span class="w"> </span>-&gt;<span class="w"> </span>n
+-SND<span class="w"> </span>m
+</pre></div>
+</div>
+<p>Each line that starts with a space is an option you changed, with its old
+and new value (<code class="docutils literal notranslate"><span class="pre">y</span></code> built into the kernel, <code class="docutils literal notranslate"><span class="pre">m</span></code> built as a module,
+<code class="docutils literal notranslate"><span class="pre">n</span></code> disabled). Lines that start with <code class="docutils literal notranslate"><span class="pre">+</span></code> or <code class="docutils literal notranslate"><span class="pre">-</span></code> are options that
+appear or disappear as a consequence: here <code class="docutils literal notranslate"><span class="pre">SND</span></code> disappears because it
+depends on <code class="docutils literal notranslate"><span class="pre">SOUND</span></code>. Write in the fragment only the options you changed.</p>
+</li>
+<li><p><strong>Write the changes in</strong> <code class="docutils literal notranslate"><span class="pre">br2-external/board/upm-rpi4/linux.fragment</span></code>,
+with a text editor, in the format of a kernel <code class="docutils literal notranslate"><span class="pre">.config</span></code> file: add
+<code class="docutils literal notranslate"><span class="pre">CONFIG_</span></code> in front of each name. To disable an option, write
+<code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">CONFIG_&lt;name&gt;</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">set</span></code>, not <code class="docutils literal notranslate"><span class="pre">CONFIG_&lt;name&gt;=n</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>CONFIG_I2C_CHARDEV=y
+# CONFIG_SOUND is not set
+</pre></div>
+</div>
+</li>
+<li><p><strong>Check the fragment.</strong> Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">linux-diff-config</span></code> again. If it shows
+nothing, <code class="docutils literal notranslate"><span class="pre">linux.fragment</span></code> contains all your changes. If it still shows
+some lines, add them to the fragment.</p></li>
+<li><p><strong>Apply the fragment and build the image.</strong> <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">linux-reconfigure</span></code>
+merges <code class="docutils literal notranslate"><span class="pre">bcm2711_defconfig</span></code> and <code class="docutils literal notranslate"><span class="pre">linux.fragment</span></code> again and compiles the
+kernel; <code class="docutils literal notranslate"><span class="pre">make</span></code> generates the new <code class="docutils literal notranslate"><span class="pre">sdcard.img</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>make<span class="w"> </span>linux-reconfigure
+$<span class="w"> </span>make
+</pre></div>
+</div>
+<p>To check the value an option has now, use <code class="docutils literal notranslate"><span class="pre">grep</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>grep<span class="w"> </span>CONFIG_I2C_CHARDEV<span class="w"> </span>build/linux-custom/.config
+<span class="nv">CONFIG_I2C_CHARDEV</span><span class="o">=</span>y
+</pre></div>
+</div>
+</li>
+<li><p><strong>Save the fragment in git</strong>, from the folder of your repository, with a
+message that says which option you changed and why:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
+$<span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>br2-external/board/upm-rpi4/linux.fragment
+$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"lab3: enable the I2C character device in the kernel"</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A change made in <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">linux-menuconfig</span></code> and not written in
+<code class="docutils literal notranslate"><span class="pre">linux.fragment</span></code> is lost the next time the fragment changes or
+<code class="docutils literal notranslate"><span class="pre">output</span></code> is deleted, and it is not in your repository.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Buildroot user manual:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#customize-store-package-config">Storing the configuration of other components</a>: kernel and BusyBox configuration</p></li>
+<li><p><a class="reference external" href="https://buildroot.org/downloads/manual/manual.html#_infrastructure_for_packages_using_kconfig_for_configuration_files">Infrastructure for packages using kconfig</a>: configuration fragments and the <code class="docutils literal notranslate"><span class="pre">linux-diff-config</span></code> target</p></li>
+</ul>
+</div>
+<p>Lab 3 is complete when the system boots with your network configuration and
+your kernel fragment, and everything is in git. Mark it with the tag <code class="docutils literal notranslate"><span class="pre">lab3</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>tag<span class="w"> </span>lab3
+$<span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>lab3
+
+Raspberry<span class="w"> </span>Pi<span class="w"> </span>documentation:<span class="w"> </span><span class="sb">`</span>The<span class="w"> </span>Linux<span class="w"> </span>kernel<span class="w"> </span>&lt;https://www.raspberrypi.com/documentation/computers/linux_kernel.html&gt;<span class="sb">`</span>__,
+the<span class="w"> </span>kernel<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Raspberry<span class="w"> </span>Pi<span class="w"> </span>and<span class="w"> </span>its<span class="w"> </span>configuration.
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="gettingstartedrpi.html" class="btn btn-neutral float-left" title="2. Getting started with RPI" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="vscode.html" class="btn btn-neutral float-right" title="4. Using Visual Studio Code for Raspberry Pi Development" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Universidad Politécnica de Madrid.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

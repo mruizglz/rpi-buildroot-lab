@@ -1,0 +1,308 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building Embedded Linux for Raspberry PI &mdash; Design of Embedded Systems with RaspberryPI 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="1. Ubuntu, the terminal and git (Lab 0)" href="ubuntu-basics.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            Design of Embedded Systems with RaspberryPI
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ubuntu-basics.html">1. Ubuntu, the terminal and git (Lab 0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gettingstartedrpi.html">2. Getting started with RPI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpi-tutorial.html">3. Embedded Linux With RPI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vscode.html">4. Using Visual Studio Code for Raspberry Pi Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iot-application.html">5. IoT application with Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concepts.html">6. Concept diagrams</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Appendices:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="virtualmachine.html">Appendix A. Preparing the Ubuntu virtual machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex-manual-config.html">Appendix B. Configuring Buildroot manually</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Appendix C. Eclipse/CDT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex-sphinx.html">Appendix D. Lab log, report and slides with Sphinx</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Appendix E. Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Design of Embedded Systems with RaspberryPI</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Building Embedded Linux for Raspberry PI</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="building-embedded-linux-for-raspberry-pi">
+<h1>Building Embedded Linux for Raspberry PI<a class="headerlink" href="#building-embedded-linux-for-raspberry-pi" title="Link to this heading"></a></h1>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ubuntu-basics.html">1. Ubuntu, the terminal and git (Lab 0)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ubuntu-basics.html#logging-in">1.1. Logging in</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ubuntu-basics.html#the-terminal">1.2. The terminal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ubuntu-basics.html#files-and-folders">1.3. Files and folders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ubuntu-basics.html#editing-text-files">1.4. Editing text files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ubuntu-basics.html#nano">1.4.1. nano</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ubuntu-basics.html#vi">1.4.2. vi</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ubuntu-basics.html#users-permissions-and-sudo">1.5. Users, permissions and sudo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ubuntu-basics.html#git">1.6. git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ubuntu-basics.html#exercise-lab-0">1.7. Exercise: Lab 0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ubuntu-basics.html#practise-with-the-terminal">1.7.1. Practise with the terminal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ubuntu-basics.html#prepare-git">1.7.2. Prepare git</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ubuntu-basics.html#create-your-repository-on-github">1.7.3. Create your repository on GitHub</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ubuntu-basics.html#connect-the-host-pc-to-github">1.7.4. Connect the host PC to GitHub</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ubuntu-basics.html#clone-your-repository">1.7.5. Clone your repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ubuntu-basics.html#prepare-your-lab-log">1.7.6. Prepare your lab log</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ubuntu-basics.html#your-first-commit">1.7.7. Your first commit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ubuntu-basics.html#mark-the-end-of-the-lab">1.7.8. Mark the end of the lab</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ubuntu-basics.html#questions-to-be-reported-to-instructors">1.7.9. Questions to be reported to instructors</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="gettingstartedrpi.html">2. Getting started with RPI</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="gettingstartedrpi.html#reference-documentation">2.1. Reference Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gettingstartedrpi.html#operating-system-installation">2.2. Operating System Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="gettingstartedrpi.html#downloading-and-installing-raspberry-pi-os">2.2.1. Downloading and installing Raspberry PI OS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gettingstartedrpi.html#setting-up-the-raspberry-pi">2.2.2. Setting up the Raspberry Pi</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gettingstartedrpi.html#reviewing-the-sd-card-content">2.2.3. Reviewing the SD card content</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gettingstartedrpi.html#booting-the-rpi">2.2.4. Booting the RPI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gettingstartedrpi.html#discovering-the-rpi-ip-address">2.2.5. Discovering the RPI IP address</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gettingstartedrpi.html#raspberry-pi-os-update">2.2.6. Raspberry Pi OS Update</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="gettingstartedrpi.html#compiling-linking-a-c-program-in-linux">2.3. Compiling &amp; linking a C program in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gettingstartedrpi.html#compiling-and-linking-a-c-program">2.4. Compiling and linking a C++ program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gettingstartedrpi.html#integration-of-a-3-axis-accelerometer-with-raspberry-pi">2.5. Integration of a 3-axis accelerometer with Raspberry Pi</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="gettingstartedrpi.html#specifications">2.5.1. Specifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gettingstartedrpi.html#connecting-the-sensor">2.5.2. Connecting the sensor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gettingstartedrpi.html#checking-the-sensor-from-the-terminal">2.5.3. Checking the sensor from the terminal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gettingstartedrpi.html#registers-you-need">2.5.4. Registers you need</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gettingstartedrpi.html#accessing-i2c-from-a-c-program-first-approach">2.5.5. Accessing I2C from a C program: first approach</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gettingstartedrpi.html#accessing-i2c-from-a-c-program-the-i2c-rdwr-approach">2.5.6. Accessing I2C from a C program: the <code class="docutils literal notranslate"><span class="pre">I2C_RDWR</span></code> approach</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gettingstartedrpi.html#suggested-improvements">2.5.7. Suggested improvements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gettingstartedrpi.html#optional-python-script">2.5.8. Optional: Python Script</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="gettingstartedrpi.html#documenting-and-checking-your-code">2.6. Documenting and checking your code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gettingstartedrpi.html#questions-to-be-reported-to-instructors">2.7. Questions to be reported to instructors</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="rpi-tutorial.html">3. Embedded Linux With RPI</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="rpi-tutorial.html#document-overview">3.1. Document Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rpi-tutorial.html#references">3.2. References</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rpi-tutorial.html#building-linux-using-buildroot">3.3. Building Linux using buildroot</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rpi-tutorial.html#elements-needed-for-the-execution-of-these-labs">3.3.1. Elements needed for the execution of these LABS</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="rpi-tutorial.html#starting-ubuntu">3.4. Starting Ubuntu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rpi-tutorial.html#configuring-buildroot-for-rpi4">3.5. Configuring Buildroot for RPI4</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rpi-tutorial.html#check-your-repository">3.5.1. Check your repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rpi-tutorial.html#load-the-starting-configuration-only-once">3.5.2. Load the starting configuration (only once)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rpi-tutorial.html#configure-buildroot">3.5.3. Configure Buildroot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rpi-tutorial.html#save-the-configuration-in-your-repository">3.5.4. Save the configuration in your repository</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="rpi-tutorial.html#compiling-buildroot">3.6. Compiling buildroot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rpi-tutorial.html#buildroot-output">3.7. Buildroot Output.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rpi-tutorial.html#booting-the-raspberry-pi">3.8. Booting the Raspberry Pi.</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rpi-tutorial.html#check-the-version-of-your-image">3.8.1. Check the version of your image</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="rpi-tutorial.html#connecting-the-rpi-to-the-cabled-ethernet-network">3.9. Connecting the RPI to the cabled ethernet network</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rpi-tutorial.html#inspecting-the-configuration-of-the-network-interface">3.9.1. Inspecting the configuration of the network interface</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="rpi-tutorial.html#adding-wifi-support">3.10. Adding WIFI support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rpi-tutorial.html#adding-mdev-support-to-embedded-linux">3.10.1. Adding mdev support to Embedded Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rpi-tutorial.html#adding-the-broadcom-firmware-support-for-wireless-hardware">3.10.2. Adding the Broadcom firmware support for Wireless hardware</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="rpi-tutorial.html#customizing-the-linux-kernel">3.11. Customizing the Linux kernel</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rpi-tutorial.html#kernel-configuration">3.11.1. Kernel configuration</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="vscode.html">4. Using Visual Studio Code for Raspberry Pi Development</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="vscode.html#installing-vscode-in-ubuntu">4.1. Installing VSCode in Ubuntu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vscode.html#setting-up-vscode-for-remote-development">4.2. Setting up VSCode for Remote Development</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="vscode.html#installing-the-remote-ssh-extension">4.2.1. Installing the Remote - SSH Extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vscode.html#adding-the-raspberry-pi-as-a-remote-host">4.2.2. Adding the Raspberry Pi as a Remote Host</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vscode.html#connecting-to-the-raspberry-pi">4.2.3. Connecting to the Raspberry Pi</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vscode.html#optional-setting-up-ssh-key-based-authentication">4.2.4. (Optional) Setting up SSH Key-based Authentication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vscode.html#compiling-c-c-applications-on-the-raspberry-pi">4.2.5. Compiling C/C++ Applications on the Raspberry Pi</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vscode.html#debugging-c-c-applications-on-the-raspberry-pi">4.2.6. Debugging C/C++ Applications on the Raspberry Pi</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="vscode.html#setting-up-vscode-for-cross-compiling-applications">4.3. Setting up VSCode for Cross-Compiling Applications</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="vscode.html#configuring-the-vscode-project-for-cross-compilation">4.3.1. Configuring the VSCode project for Cross-Compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vscode.html#setting-up-an-ssh-key">4.3.2. Setting up an SSH Key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vscode.html#cross-compiling-deploying-and-executing-the-application">4.3.3. Cross-Compiling, Deploying and Executing the Application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vscode.html#debugging-the-application">4.3.4. Debugging the Application</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="iot-application.html">5. IoT application with Raspberry Pi</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="iot-application.html#elements-needed">5.1. Elements needed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="iot-application.html#integration-of-a-colour-sensor-tcs34725-with-raspberry-pi">5.2. Integration of a colour sensor (TCS34725) with Raspberry Pi</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="iot-application.html#specifications">5.2.1. Specifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iot-application.html#connecting-the-sensor">5.2.2. Connecting the sensor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iot-application.html#checking-the-sensor-from-the-terminal">5.2.3. Checking the sensor from the terminal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iot-application.html#registers-you-need">5.2.4. Registers you need</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iot-application.html#suggested-improvements">5.2.5. Suggested improvements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iot-application.html#question">5.2.6. Question</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="iot-application.html#first-part-udp-server-client-hello-world-mandatory">5.3. First part: UDP server-client <em>hello world</em> (mandatory)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="iot-application.html#second-part-sensors-integration-mandatory">5.4. Second part: sensors integration (mandatory)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="iot-application.html#third-part-integration-with-thingsboard-optional">5.5. Third part: integration with ThingsBoard (optional)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="iot-application.html#references">5.6. References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="concepts.html">6. Concept diagrams</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html#the-big-picture">6.1. The big picture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html#lab-0-shell-and-git">6.2. Lab 0: shell and git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html#lab-1-raspberry-pi-os-and-the-sensor">6.3. Lab 1: Raspberry Pi OS and the sensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html#lab-2-first-buildroot-image">6.4. Lab 2: first Buildroot image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html#lab-3-make-it-yours">6.5. Lab 3: make it yours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html#lab-4-cross-development">6.6. Lab 4: cross-development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html#iot-project">6.7. IoT project</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Appendices:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="virtualmachine.html">Appendix A. Preparing the Ubuntu virtual machine</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="virtualmachine.html#download-vmware-workstation-player">Download VMware Workstation Player.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtualmachine.html#installing-ubuntu-24-04-lts-as-a-virtual-machine">Installing Ubuntu 24.04 LTS as a virtual machine.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtualmachine.html#installing-synaptic">Installing synaptic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtualmachine.html#installing-the-serial-terminal-program">Installing the serial terminal program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtualmachine.html#installing-packages-for-supporting-buildroot">Installing packages for supporting Buildroot.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtualmachine.html#installing-eclipse-optional-appendix-c">Installing Eclipse (optional, Appendix C)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="annex-manual-config.html">Appendix B. Configuring Buildroot manually</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="annex-manual-config.html#downloading-buildroot">Downloading Buildroot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex-manual-config.html#configuring-buildroot-for-rpi4">Configuring Buildroot for RPI4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex-manual-config.html#compiling-buildroot">Compiling Buildroot</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Appendix C. Eclipse/CDT</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="eclipse.html#eclipse-ide-for-c-c-developers">Eclipse IDE for C/C++ developers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eclipse.html#cross-compiling-applications-using-eclipse">Cross-Compiling applications using Eclipse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eclipse.html#building-a-project">Building a project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eclipse.html#moving-the-binary-to-the-target">Moving the binary to the target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eclipse.html#executing-the-application">Executing the application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eclipse.html#automatic-debugging-using-gdb-and-gdbserver">Automatic debugging using gdb and gdbserver</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="annex-sphinx.html">Appendix D. Lab log, report and slides with Sphinx</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="annex-sphinx.html#where-each-part-goes">Where each part goes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex-sphinx.html#from-the-rst-files-to-html-and-pdf">From the <code class="docutils literal notranslate"><span class="pre">.rst</span></code> files to HTML and PDF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex-sphinx.html#restructuredtext-in-five-minutes">reStructuredText in five minutes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex-sphinx.html#adding-content-to-the-report">Adding content to the report</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex-sphinx.html#adding-content-to-the-slides">Adding content to the slides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex-sphinx.html#figures-with-draw-io">Figures with draw.io</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annex-sphinx.html#code-documentation-and-code-checks">Code documentation and code checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Appendix E. Glossary</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="glossary.html#acronyms">Acronyms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="glossary.html#terms">Terms</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="indices-and-tables">
+<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading"></a></h1>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ubuntu-basics.html" class="btn btn-neutral float-right" title="1. Ubuntu, the terminal and git (Lab 0)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Universidad Politécnica de Madrid.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
