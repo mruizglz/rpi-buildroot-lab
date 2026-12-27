@@ -1,0 +1,466 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appendix D. Lab log, report and slides with Sphinx &mdash; Design of Embedded Systems with RaspberryPI 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Appendix E. Glossary" href="glossary.html" />
+    <link rel="prev" title="Appendix C. Eclipse/CDT" href="eclipse.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Design of Embedded Systems with RaspberryPI
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ubuntu-basics.html">1. Ubuntu, the terminal and git (Lab 0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gettingstartedrpi.html">2. Getting started with RPI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpi-tutorial.html">3. Embedded Linux With RPI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vscode.html">4. Using Visual Studio Code for Raspberry Pi Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iot-application.html">5. IoT application with Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concepts.html">6. Concept diagrams</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Appendices:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="virtualmachine.html">Appendix A. Preparing the Ubuntu virtual machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex-manual-config.html">Appendix B. Configuring Buildroot manually</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Appendix C. Eclipse/CDT</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Appendix D. Lab log, report and slides with Sphinx</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#where-each-part-goes">Where each part goes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#from-the-rst-files-to-html-and-pdf">From the <code class="docutils literal notranslate"><span class="pre">.rst</span></code> files to HTML and PDF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#restructuredtext-in-five-minutes">reStructuredText in five minutes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#adding-content-to-the-report">Adding content to the report</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#writing-the-lab-log">Writing the lab log</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#code-and-console-output">Code and console output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#figures-and-references">Figures and references</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#a-new-chapter">A new chapter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#before-you-submit">Before you submit</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#adding-content-to-the-slides">Adding content to the slides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figures-with-draw-io">Figures with draw.io</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#code-documentation-and-code-checks">Code documentation and code checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Appendix E. Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Design of Embedded Systems with RaspberryPI</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Appendix D. Lab log, report and slides with Sphinx</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/annex-sphinx.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="appendix-d-lab-log-report-and-slides-with-sphinx">
+<span id="ch-sphinx-report"></span><h1>Appendix D. Lab log, report and slides with Sphinx<a class="headerlink" href="#appendix-d-lab-log-report-and-slides-with-sphinx" title="Link to this heading"></a></h1>
+<p>Your repository has three documents besides the code: the <strong>lab log</strong>, which
+you write in every session, the <strong>report</strong> and the <strong>slides</strong> of your final
+presentation. They are written in <a class="reference internal" href="glossary.html#term-reStructuredText"><span class="xref std std-term">reStructuredText</span></a> (<code class="docutils literal notranslate"><span class="pre">.rst</span></code> files)
+and built with <a class="reference internal" href="glossary.html#term-Sphinx"><span class="xref std std-term">Sphinx</span></a>, the same tool used for this documentation.
+Lab 0 (<a class="reference internal" href="ubuntu-basics.html#sec-prepare-lablog"><span class="std std-ref">Prepare your lab log</span></a>) explains how to install Sphinx; this
+appendix explains how to write and add content to each document.</p>
+<p>Official references, to look up anything that is not here:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html">reStructuredText Primer</a>:
+the basic syntax (paragraphs, lists, tables, links, images).</p></li>
+<li><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html">Sphinx directives</a>:
+<code class="docutils literal notranslate"><span class="pre">code-block</span></code>, <code class="docutils literal notranslate"><span class="pre">literalinclude</span></code>, <code class="docutils literal notranslate"><span class="pre">toctree</span></code>, <code class="docutils literal notranslate"><span class="pre">figure</span></code> and others.</p></li>
+<li><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/referencing.html">Cross-referencing with Sphinx</a>:
+<code class="docutils literal notranslate"><span class="pre">:ref:</span></code>, <code class="docutils literal notranslate"><span class="pre">:numref:</span></code> and <code class="docutils literal notranslate"><span class="pre">:doc:</span></code>.</p></li>
+<li><p><a class="reference external" href="https://sphinx-revealjs.readthedocs.io/en/stable/directives/">sphinx-revealjs directives</a>:
+options of the slides.</p></li>
+</ul>
+<section id="where-each-part-goes">
+<h2>Where each part goes<a class="headerlink" href="#where-each-part-goes" title="Link to this heading"></a></h2>
+<figure class="align-default" id="id1">
+<span id="fig-sphinx-files"></span><a class="reference internal image-reference" href="_images/18-sphinx-template-files.drawio.svg"><img alt="Files of the lab log, the report and the slides in the student repository" src="_images/18-sphinx-template-files.drawio.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 17 </span><span class="caption-text">Files of the lab log, the report and the slides in your repository.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>As <a class="reference internal" href="#fig-sphinx-files"><span class="std std-numref">Fig. 17</span></a> shows, everything is in two folders:</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 9 </span><span class="caption-text">Files you edit.</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>What goes in it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">docs/project.py</span></code></p></td>
+<td><p>Your name, group, title and repository, in the section <em>YOUR DETAILS</em>.
+The report and the slides take them from here. <code class="docutils literal notranslate"><span class="pre">show_instructions</span></code>
+shows or hides the instruction boxes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">docs/lablog.rst</span></code></p></td>
+<td><p>Your lab log: one entry per session, under the title of its lab.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">docs/report/*.rst</span></code></p></td>
+<td><p>One file per chapter of the report.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">docs/index.rst</span></code></p></td>
+<td><p>The title of the report and the order of the chapters.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">docs/references.bib</span></code></p></td>
+<td><p>The bibliography of the report.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">docs/figures/own/</span></code></p></td>
+<td><p>Your images: screenshots, photos and draw.io figures.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slides/index.rst</span></code></p></td>
+<td><p>Your presentation.</p></td>
+</tr>
+</tbody>
+</table>
+<p>You do not need to edit <code class="docutils literal notranslate"><span class="pre">docs/conf.py</span></code>, <code class="docutils literal notranslate"><span class="pre">slides/conf.py</span></code> or
+<code class="docutils literal notranslate"><span class="pre">docs/traceability.rst</span></code>: the traceability appendix of the report is filled
+in automatically with your lab tags and your Buildroot configuration.</p>
+</section>
+<section id="from-the-rst-files-to-html-and-pdf">
+<h2>From the <code class="docutils literal notranslate"><span class="pre">.rst</span></code> files to HTML and PDF<a class="headerlink" href="#from-the-rst-files-to-html-and-pdf" title="Link to this heading"></a></h2>
+<figure class="align-default" id="id3">
+<span id="fig-sphinx-build"></span><a class="reference internal image-reference" href="_images/19-sphinx-build-flow.drawio.svg"><img alt="Commands that build the report and the slides, and what GitHub Actions does" src="_images/19-sphinx-build-flow.drawio.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 18 </span><span class="caption-text">On your PC you build HTML to check your work; GitHub Actions builds the PDFs
+of every tag.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Activate the Python virtual environment in every new terminal, and build from
+the top folder of your repository (<a class="reference internal" href="#fig-sphinx-build"><span class="std std-numref">Fig. 18</span></a>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+<span class="c1"># report and lab log, as HTML</span>
+$<span class="w"> </span>sphinx-build<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs<span class="w"> </span>docs/_build/html
+<span class="c1"># report as PDF</span>
+$<span class="w"> </span>sphinx-build<span class="w"> </span>-M<span class="w"> </span>simplepdf<span class="w"> </span>docs<span class="w"> </span>docs/_build
+<span class="c1"># slides</span>
+$<span class="w"> </span>sphinx-build<span class="w"> </span>-b<span class="w"> </span>revealjs<span class="w"> </span>slides<span class="w"> </span>slides/_build/revealjs
+</pre></div>
+</div>
+<p>Open <code class="docutils literal notranslate"><span class="pre">docs/_build/html/index.html</span></code> and
+<code class="docutils literal notranslate"><span class="pre">slides/_build/revealjs/index.html</span></code> in the browser. Build often: Sphinx
+shows a <code class="docutils literal notranslate"><span class="pre">WARNING</span></code> with the file and the line of each mistake, and it is much
+easier to fix one mistake than twenty.</p>
+<p>The build folders (<code class="docutils literal notranslate"><span class="pre">_build/</span></code>) are not saved in git. The PDFs that are
+assessed are built by GitHub Actions: when you push a tag (<code class="docutils literal notranslate"><span class="pre">lab0</span></code> …
+<code class="docutils literal notranslate"><span class="pre">lab4</span></code>, <code class="docutils literal notranslate"><span class="pre">submission</span></code>), it builds the report and the slides and publishes
+<code class="docutils literal notranslate"><span class="pre">report-&lt;version&gt;.pdf</span></code> and <code class="docutils literal notranslate"><span class="pre">slides-&lt;version&gt;.pdf</span></code> in the release of the
+tag (<strong>Releases</strong> in the page of your repository on GitHub).</p>
+</section>
+<section id="restructuredtext-in-five-minutes">
+<h2>reStructuredText in five minutes<a class="headerlink" href="#restructuredtext-in-five-minutes" title="Link to this heading"></a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">.rst</span></code> file is plain text with a few marks. Indentation matters, and
+blocks are separated by blank lines.</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="gh">Title of a chapter</span>
+<span class="gh">==================</span>
+
+<span class="gh">Title of a section</span>
+<span class="gh">------------------</span>
+
+A paragraph with <span class="ge">*italics*</span>, <span class="gs">**bold**</span> and <span class="s">``code``</span>. A link to
+<span class="s">`the Buildroot manual </span><span class="si">&lt;https://buildroot.org/downloads/manual/manual.html&gt;</span><span class="s">`_</span>.
+
+<span class="m">*</span> A bulleted list.
+<span class="m">*</span> Second item.
+
+<span class="m">#.</span> A numbered list.
+<span class="m">#.</span> Second item.
+
+<span class="p">..</span> <span class="ow">code-block</span><span class="p">::</span> <span class="k">bash</span>
+
+   $<span class="w"> </span>make<span class="w"> </span>-j<span class="k">$(</span>nproc<span class="k">)</span>
+
+<span class="p">..</span> <span class="ow">note</span><span class="p">::</span>
+
+   A box with a note.
+</pre></div>
+</div>
+<p>The underline of a title must be at least as long as the title. Use always
+the same characters for the same level: <code class="docutils literal notranslate"><span class="pre">=</span></code> for chapters, <code class="docutils literal notranslate"><span class="pre">-</span></code> for
+sections and <code class="docutils literal notranslate"><span class="pre">~</span></code> for subsections, as the template does.</p>
+<p>Tables are easiest to write as a <code class="docutils literal notranslate"><span class="pre">list-table</span></code>: each row starts with <code class="docutils literal notranslate"><span class="pre">*</span></code>
+and each cell with <code class="docutils literal notranslate"><span class="pre">-</span></code>:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">list-table</span><span class="p">::</span> Results of the tests.
+   <span class="nc">:header-rows:</span> 1
+
+   <span class="m">*</span> - Test
+     <span class="m">-</span> Result
+   <span class="m">*</span> - Boot from microSD
+     <span class="m">-</span> Login prompt after 6 s
+</pre></div>
+</div>
+</section>
+<section id="adding-content-to-the-report">
+<h2>Adding content to the report<a class="headerlink" href="#adding-content-to-the-report" title="Link to this heading"></a></h2>
+<section id="writing-the-lab-log">
+<h3>Writing the lab log<a class="headerlink" href="#writing-the-lab-log" title="Link to this heading"></a></h3>
+<p>At the end of every session, add an entry under the title of the lab in
+<code class="docutils literal notranslate"><span class="pre">docs/lablog.rst</span></code>, and commit it with your code:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="gh">2027-03-17</span>
+<span class="gh">~~~~~~~~~~</span>
+
+<span class="nc">:Done:</span> Enabled the I2C character device in linux.fragment.
+<span class="nc">:Failed:</span> /dev/i2c-1 did not exist after the boot.
+<span class="nc">:Fix:</span> The option was =m; changed it to =y (commit a17c3e0).
+</pre></div>
+</div>
+<p>Copy the exact error messages: they help you, and the instructors, later.
+The chapter <em>Problems found and solutions</em> of the report is written from
+this log.</p>
+</section>
+<section id="code-and-console-output">
+<h3>Code and console output<a class="headerlink" href="#code-and-console-output" title="Link to this heading"></a></h3>
+<p>Copy console output as text in a <code class="docutils literal notranslate"><span class="pre">code-block</span></code>: it is easier to read than a
+screenshot. To show code of your repository, include the file instead of
+copying it, so that the report always shows the current version. The path
+is relative to the <code class="docutils literal notranslate"><span class="pre">.rst</span></code> file, and <code class="docutils literal notranslate"><span class="pre">:lines:</span></code> chooses the lines:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">literalinclude</span><span class="p">::</span> ../../src/accel-mpu/accel-mpu.c
+   <span class="nc">:language:</span> c
+   <span class="nc">:lines:</span> 40-58
+   <span class="nc">:caption:</span> Reading the acceleration registers.
+   <span class="nc">:name:</span> lst-read-accel
+</pre></div>
+</div>
+</section>
+<section id="figures-and-references">
+<h3>Figures and references<a class="headerlink" href="#figures-and-references" title="Link to this heading"></a></h3>
+<p>Put your images in <code class="docutils literal notranslate"><span class="pre">docs/figures/own/</span></code> (PNG or JPG for screenshots and
+photos, <code class="docutils literal notranslate"><span class="pre">.drawio.svg</span></code> for diagrams, see <a class="reference internal" href="#sec-drawio-figures"><span class="std std-ref">Figures with draw.io</span></a>). Give
+each figure a label, and refer to it by its number:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="nt">_fig-lab2-boot:</span>
+
+<span class="p">..</span> <span class="ow">figure</span><span class="p">::</span> ../figures/own/lab2-boot.png
+   <span class="nc">:width:</span> 70%
+
+   System boot on the serial console.
+
+As <span class="na">:numref:</span><span class="nv">`fig-lab2-boot`</span> shows, the system boots in 6 seconds.
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">:numref:</span></code> writes <em>Figure 3</em> (or <em>Table</em>, <em>Listing</em>) and keeps the number
+right when you add figures. <code class="docutils literal notranslate"><span class="pre">:ref:</span></code> links to a section by its label, and
+<code class="docutils literal notranslate"><span class="pre">:cite:p:</span></code> cites an entry of <code class="docutils literal notranslate"><span class="pre">references.bib</span></code> by its key, for example
+<code class="docutils literal notranslate"><span class="pre">:cite:p:`buildroot-manual`</span></code>.</p>
+</section>
+<section id="a-new-chapter">
+<h3>A new chapter<a class="headerlink" href="#a-new-chapter" title="Link to this heading"></a></h3>
+<p>Create the file in <code class="docutils literal notranslate"><span class="pre">docs/report/</span></code>, for example <code class="docutils literal notranslate"><span class="pre">08-appendix-tests.rst</span></code>,
+starting with a title underlined with <code class="docutils literal notranslate"><span class="pre">=</span></code>, and add its name (without
+<code class="docutils literal notranslate"><span class="pre">.rst</span></code>) to the <code class="docutils literal notranslate"><span class="pre">toctree</span></code> of <code class="docutils literal notranslate"><span class="pre">docs/index.rst</span></code>, in the place where it must
+appear.</p>
+</section>
+<section id="before-you-submit">
+<h3>Before you submit<a class="headerlink" href="#before-you-submit" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Look for text still to be written: <code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-rn</span> <span class="pre">&quot;:todo:&quot;</span> <span class="pre">docs</span> <span class="pre">slides</span></code>.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">show_instructions</span> <span class="pre">=</span> <span class="pre">False</span></code> in <code class="docutils literal notranslate"><span class="pre">docs/project.py</span></code>.</p></li>
+<li><p>Build the HTML with no warnings, commit everything and check that
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> is clean: if the version of the PDF ends in <code class="docutils literal notranslate"><span class="pre">-dirty</span></code>, it
+was built with changes that are not in any commit.</p></li>
+<li><p>Tag and push: <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">tag</span> <span class="pre">submission</span></code> and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">origin</span> <span class="pre">submission</span></code>.</p></li>
+</ol>
+</section>
+</section>
+<section id="adding-content-to-the-slides">
+<h2>Adding content to the slides<a class="headerlink" href="#adding-content-to-the-slides" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">slides/index.rst</span></code> is one presentation. Its first title is the title slide;
+every title underlined with <code class="docutils literal notranslate"><span class="pre">-----</span></code> after it is <strong>a new slide</strong>. Keep about
+ten slides for ten minutes, with one idea each.</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="gh">Results</span>
+<span class="gh">-------</span>
+
+<span class="p">..</span> <span class="ow">container</span><span class="p">::</span> columns
+
+<span class="p">   ..</span> <span class="ow">container</span><span class="p">::</span> column
+
+<span class="p">      ..</span> <span class="ow">image</span><span class="p">::</span> ../docs/figures/own/accel-plot.svg
+         <span class="nc">:height:</span> 330px
+
+<span class="p">   ..</span> <span class="ow">container</span><span class="p">::</span> column
+
+      <span class="m">*</span> At rest: Z = 1.00 g ± 0.02 g
+      <span class="m">*</span> 100 samples/s with no lost samples
+
+<span class="p">..</span> <span class="ow">revealjs-notes</span><span class="p">::</span>
+
+   Say why the Z axis measures 1 g at rest.
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The images are those of the report: the paths start with <code class="docutils literal notranslate"><span class="pre">../docs/figures/</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">container::</span> <span class="pre">columns</span></code> with two <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">container::</span> <span class="pre">column</span></code> puts two
+columns side by side.</p></li>
+<li><p>The text of <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">revealjs-notes::</span></code> is not on the slide: it is in the speaker
+view.</p></li>
+</ul>
+<p>To present, open <code class="docutils literal notranslate"><span class="pre">slides/_build/revealjs/index.html</span></code>: <strong>F</strong> for full screen,
+the arrows to move, <strong>S</strong> for the speaker view (notes, next slide and a
+timer) and <strong>Esc</strong> for an overview of all the slides. The PDF of the slides is
+built by GitHub Actions; if you need one on your PC, add <code class="docutils literal notranslate"><span class="pre">?print-pdf</span></code> to the
+address in Chrome and print it to PDF.</p>
+</section>
+<section id="figures-with-draw-io">
+<span id="sec-drawio-figures"></span><h2>Figures with draw.io<a class="headerlink" href="#figures-with-draw-io" title="Link to this heading"></a></h2>
+<figure class="align-default" id="id4">
+<span id="fig-drawio-figure"></span><a class="reference internal image-reference" href="_images/20-drawio-figure.drawio.svg"><img alt="A drawio.svg file holds the picture shown by Sphinx and the diagram edited by draw.io" src="_images/20-drawio-figure.drawio.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 19 </span><span class="caption-text">A <code class="docutils literal notranslate"><span class="pre">.drawio.svg</span></code> file is a picture for Sphinx and a diagram for draw.io at
+the same time.</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Draw your diagrams with <a class="reference external" href="https://www.drawio.com/">draw.io</a> and save them as
+<code class="docutils literal notranslate"><span class="pre">.drawio.svg</span></code>. As <a class="reference internal" href="#fig-drawio-figure"><span class="std std-numref">Fig. 19</span></a> shows, such a file is a normal
+SVG picture, so Sphinx shows it in the report and in the slides, and it also
+keeps the diagram, so you can open it again in draw.io and change it. All the
+diagrams of this documentation are made this way.</p>
+<ol class="arabic simple">
+<li><p>Install the editor once: in VS Code, the extension
+<a class="reference external" href="https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio">Draw.io Integration</a>
+(Extensions → search <em>draw.io</em>); or the draw.io desktop application.</p></li>
+<li><p>Create an empty file with the extension <code class="docutils literal notranslate"><span class="pre">.drawio.svg</span></code> in
+<code class="docutils literal notranslate"><span class="pre">docs/figures/own/</span></code>, for example <code class="docutils literal notranslate"><span class="pre">docs/figures/own/my-system.drawio.svg</span></code>,
+and open it in VS Code: the draw.io editor opens.</p></li>
+<li><p>Draw, save, and use the file with <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">figure::</span></code> in the report or
+<code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">image::</span></code> in the slides, as any other image.</p></li>
+<li><p>Commit the file. To change the diagram later, open it again in VS Code.</p></li>
+</ol>
+<p>The course diagrams in <code class="docutils literal notranslate"><span class="pre">docs/figures/course/</span></code> are draw.io files too. To use
+one as the starting point of your own figure, copy it to
+<code class="docutils literal notranslate"><span class="pre">docs/figures/own/</span></code> with the extension <code class="docutils literal notranslate"><span class="pre">.drawio.svg</span></code>, for example
+<code class="docutils literal notranslate"><span class="pre">cp</span> <span class="pre">docs/figures/course/00-overview-host-target.svg</span> <span class="pre">docs/figures/own/my-overview.drawio.svg</span></code>,
+and edit the copy: the VS Code extension only opens files whose name ends in
+<code class="docutils literal notranslate"><span class="pre">.drawio.svg</span></code>.</p>
+</section>
+<section id="code-documentation-and-code-checks">
+<span id="sec-code-doc-checks"></span><h2>Code documentation and code checks<a class="headerlink" href="#code-documentation-and-code-checks" title="Link to this heading"></a></h2>
+<figure class="align-default" id="id5">
+<span id="fig-code-doc-checks"></span><a class="reference internal image-reference" href="_images/21-code-doc-checks.drawio.svg"><img alt="Doxygen builds the code documentation and cppcheck checks the code, on the PC and in GitHub Actions" src="_images/21-code-doc-checks.drawio.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 20 </span><span class="caption-text">Doxygen turns the comments of <code class="docutils literal notranslate"><span class="pre">src/</span></code> into HTML documentation, and cppcheck
+checks the code; both run on your PC and in GitHub Actions.</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Your repository also documents and checks the code of <code class="docutils literal notranslate"><span class="pre">src/</span></code>
+(<a class="reference internal" href="#fig-code-doc-checks"><span class="std std-numref">Fig. 20</span></a>; how to comment the code is in
+<a class="reference internal" href="gettingstartedrpi.html#sec-document-check-code"><span class="std std-ref">Documenting and checking your code</span></a>):</p>
+<ul class="simple">
+<li><p><strong>Doxygen</strong> runs when you build the HTML of the report. Its settings are in
+the <code class="docutils literal notranslate"><span class="pre">Doxyfile</span></code> of the repository, which you do not need to change. The
+documentation is in <code class="docutils literal notranslate"><span class="pre">docs/_build/html/code/</span></code> and the index of the report
+links to it; the functions without a comment are listed in
+<code class="docutils literal notranslate"><span class="pre">docs/_build/doxygen/warnings.txt</span></code>. If Doxygen is not installed, Sphinx
+shows a warning and builds the report without it.</p></li>
+<li><p><strong>cppcheck</strong> is run by hand on the PC, with the command below, and by
+GitHub Actions on every push.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cppcheck<span class="w"> </span>--enable<span class="o">=</span>warning,style,performance,portability<span class="w"> </span>--inline-suppr<span class="w"> </span>src
+</pre></div>
+</div>
+<p><strong>Downloading the results from GitHub.</strong> Open the page of your repository,
+then <strong>Actions</strong> and the last run:</p>
+<ul class="simple">
+<li><p>the <strong>Summary</strong> of the run shows the cppcheck findings;</p></li>
+<li><p><strong>Artifacts</strong>, at the bottom of the Summary, has a zip file with the PDFs of
+the report and the slides, the code documentation (<code class="docutils literal notranslate"><span class="pre">code-doc-&lt;version&gt;.zip</span></code>),
+the cppcheck report as text (<code class="docutils literal notranslate"><span class="pre">cppcheck-&lt;version&gt;.txt</span></code>) and as HTML
+(<code class="docutils literal notranslate"><span class="pre">cppcheck-html-&lt;version&gt;.zip</span></code>), and Doxygen’s warnings;</p></li>
+<li><p>for a tag (<code class="docutils literal notranslate"><span class="pre">lab0</span></code> … <code class="docutils literal notranslate"><span class="pre">lab4</span></code>, <code class="docutils literal notranslate"><span class="pre">submission</span></code>), the same files are in the
+<strong>Release</strong> of the tag.</p></li>
+</ul>
+<p>The findings of cppcheck do not stop the workflow: download the report, fix the
+code and push again. To silence a finding that you have checked and is not a
+mistake, write <code class="docutils literal notranslate"><span class="pre">//</span> <span class="pre">cppcheck-suppress</span> <span class="pre">&lt;id&gt;</span></code> on the line before it.</p>
+<p>References: <a class="reference external" href="https://www.doxygen.nl/manual/docblocks.html">Documenting the code (Doxygen manual)</a>,
+<a class="reference external" href="https://www.doxygen.nl/manual/commands.html">Doxygen special commands</a> and the
+<a class="reference external" href="https://cppcheck.sourceforge.io/manual.html">cppcheck manual</a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="eclipse.html" class="btn btn-neutral float-left" title="Appendix C. Eclipse/CDT" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="glossary.html" class="btn btn-neutral float-right" title="Appendix E. Glossary" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Universidad Politécnica de Madrid.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

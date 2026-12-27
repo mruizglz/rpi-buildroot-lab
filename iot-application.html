@@ -1,0 +1,572 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. IoT application with Raspberry Pi &mdash; Design of Embedded Systems with RaspberryPI 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="6. Concept diagrams" href="concepts.html" />
+    <link rel="prev" title="4. Using Visual Studio Code for Raspberry Pi Development" href="vscode.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Design of Embedded Systems with RaspberryPI
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ubuntu-basics.html">1. Ubuntu, the terminal and git (Lab 0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gettingstartedrpi.html">2. Getting started with RPI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpi-tutorial.html">3. Embedded Linux With RPI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vscode.html">4. Using Visual Studio Code for Raspberry Pi Development</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. IoT application with Raspberry Pi</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#elements-needed">5.1. Elements needed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#integration-of-a-colour-sensor-tcs34725-with-raspberry-pi">5.2. Integration of a colour sensor (TCS34725) with Raspberry Pi</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#specifications">5.2.1. Specifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#connecting-the-sensor">5.2.2. Connecting the sensor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#checking-the-sensor-from-the-terminal">5.2.3. Checking the sensor from the terminal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#registers-you-need">5.2.4. Registers you need</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#suggested-improvements">5.2.5. Suggested improvements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#question">5.2.6. Question</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#first-part-udp-server-client-hello-world-mandatory">5.3. First part: UDP server-client <em>hello world</em> (mandatory)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#second-part-sensors-integration-mandatory">5.4. Second part: sensors integration (mandatory)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#third-part-integration-with-thingsboard-optional">5.5. Third part: integration with ThingsBoard (optional)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#references">5.6. References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="concepts.html">6. Concept diagrams</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Appendices:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="virtualmachine.html">Appendix A. Preparing the Ubuntu virtual machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex-manual-config.html">Appendix B. Configuring Buildroot manually</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Appendix C. Eclipse/CDT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex-sphinx.html">Appendix D. Lab log, report and slides with Sphinx</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Appendix E. Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Design of Embedded Systems with RaspberryPI</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">5. </span>IoT application with Raspberry Pi</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/iot-application.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="iot-application-with-raspberry-pi">
+<span id="ch-iot-application"></span><h1><span class="section-number">5. </span>IoT application with Raspberry Pi<a class="headerlink" href="#iot-application-with-raspberry-pi" title="Link to this heading"></a></h1>
+<p>This chapter specifies the requirements of a small <a class="reference internal" href="glossary.html#term-IoT"><span class="xref std std-term">IoT</span></a> application
+that uses the Raspberry Pi with the embedded Linux system you built with
+<a class="reference internal" href="glossary.html#term-Buildroot"><span class="xref std std-term">Buildroot</span></a>, and gives some guidelines to implement it. All the
+software used is licensed under the <a class="reference internal" href="glossary.html#term-GPL"><span class="xref std std-term">GPL</span></a>.</p>
+<p>First you add a second sensor to the Raspberry Pi, the TCS34725 colour
+sensor (<a class="reference internal" href="#sec-tcs34725"><span class="std std-ref">Integration of a colour sensor (TCS34725) with Raspberry Pi</span></a>). Then the application has three parts. The
+first two are mandatory and the third one is optional:</p>
+<ol class="arabic simple">
+<li><p>A <a class="reference internal" href="glossary.html#term-UDP"><span class="xref std std-term">UDP</span></a> client and server that exchange a <em>hello</em> message.</p></li>
+<li><p>The client sends the data of the sensors to the server, which computes
+statistics.</p></li>
+<li><p>Integration with the ThingsBoard IoT platform using <a class="reference internal" href="glossary.html#term-MQTT"><span class="xref std std-term">MQTT</span></a>.</p></li>
+</ol>
+<section id="elements-needed">
+<h2><span class="section-number">5.1. </span>Elements needed<a class="headerlink" href="#elements-needed" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The <a class="reference internal" href="glossary.html#term-host-PC"><span class="xref std std-term">host PC</span></a> with Ubuntu 24.04 LTS: the lab PC with Ubuntu or the
+Ubuntu virtual machine (see <a class="reference internal" href="rpi-tutorial.html#sec-start-vm"><span class="std std-ref">Starting Ubuntu</span></a>).</p></li>
+<li><p>A Raspberry Pi and its accessories, available at the laboratory.</p></li>
+<li><p>The embedded Linux system built with Buildroot (<a class="reference internal" href="rpi-tutorial.html#ch-buildroot"><span class="std std-ref">Embedded Linux With RPI</span></a>) and the
+cross-compiling and debugging environment of VS Code (<a class="reference internal" href="vscode.html#ch-vscode"><span class="std std-ref">Using Visual Studio Code for Raspberry Pi Development</span></a>).</p></li>
+<li><p>The accelerometer program of Lab 1, and the colour sensor program of the
+first section of this chapter.</p></li>
+<li><p>Basic knowledge of Linux commands (<a class="reference internal" href="ubuntu-basics.html#ch-ubuntu-basics"><span class="std std-ref">Ubuntu, the terminal and git (Lab 0)</span></a>).</p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Keep both programs in your git <a class="reference internal" href="glossary.html#term-repository"><span class="xref std std-term">repository</span></a>, for example in
+<code class="docutils literal notranslate"><span class="pre">src/iot-client/</span></code> and <code class="docutils literal notranslate"><span class="pre">src/iot-server/</span></code>, and <a class="reference internal" href="glossary.html#term-commit"><span class="xref std std-term">commit</span></a> your work
+at the end of each part.</p>
+</div>
+</section>
+<section id="integration-of-a-colour-sensor-tcs34725-with-raspberry-pi">
+<span id="sec-tcs34725"></span><h2><span class="section-number">5.2. </span>Integration of a colour sensor (TCS34725) with Raspberry Pi<a class="headerlink" href="#integration-of-a-colour-sensor-tcs34725-with-raspberry-pi" title="Link to this heading"></a></h2>
+<p>The TCS34725 is a colour sensor with four photodiode channels: <strong>clear</strong>
+(all the visible light), <strong>red</strong>, <strong>green</strong> and <strong>blue</strong>. Each channel has
+its own 16-bit analog-to-digital converter (<a class="reference internal" href="glossary.html#term-ADC"><span class="xref std std-term">ADC</span></a>), and an infrared
+blocking filter makes the colour measurement more accurate. It is connected
+to the same <a class="reference internal" href="glossary.html#term-I2C"><span class="xref std std-term">I2C</span></a> bus as the accelerometer, at the fixed address
+<strong>0x29</strong>. Most modules also include a white LED that lights the object being
+measured.</p>
+<section id="specifications">
+<h3><span class="section-number">5.2.1. </span>Specifications<a class="headerlink" href="#specifications" title="Link to this heading"></a></h3>
+<p>Investigate the functions and commands needed and implement a C/C++ program
+that meets the following requirements:</p>
+<ol class="arabic simple">
+<li><p>Configure the integration time and the gain of the sensor, and explain in
+the report the values you chose.</p></li>
+<li><p>Show the four raw values (clear, red, green and blue) and the colour as
+<a class="reference internal" href="glossary.html#term-RGB"><span class="xref std std-term">RGB</span></a> values from 0 to 255.</p></li>
+<li><p>Show a new reading every 3 seconds.</p></li>
+<li><p>If the sensor cannot be opened or does not answer, show a clear error
+message and end with an error code.</p></li>
+</ol>
+<p>Write the program in a new folder of your repository, <code class="docutils literal notranslate"><span class="pre">src/color-tcs/</span></code>,
+with its own <code class="docutils literal notranslate"><span class="pre">Makefile</span></code> (you can start from the one in <code class="docutils literal notranslate"><span class="pre">src/accel-mpu/</span></code>),
+cross-compile it and debug it on your Buildroot system as in Lab 4. Commit
+your work: in the second part of the project this program becomes the colour
+module of the IoT client.</p>
+</section>
+<section id="connecting-the-sensor">
+<h3><span class="section-number">5.2.2. </span>Connecting the sensor<a class="headerlink" href="#connecting-the-sensor" title="Link to this heading"></a></h3>
+<p>Both sensors share the I2C bus: the same four signals (3.3 V, GND, SDA and
+SCL) go to both modules. The easiest way is a breadboard, as in
+<a class="reference internal" href="#fig-i2c-breadboard"><span class="std std-numref">Fig. 5.1</span></a>. In a breadboard, the five holes of each column
+(a to e, and f to j) are connected, and each rail is connected along the
+board. Plug each module in row <em>e</em>, so that every pin has its own column, and
+use jumper wires:</p>
+<ol class="arabic simple">
+<li><p>Header pin 1 (3.3 V) to the <strong>+</strong> rail, and a GND pin of the header (pin
+6, 9 or any other GND pin; the figure uses pin 9) to the <strong>−</strong> rail.</p></li>
+<li><p>From the column of the VCC/VIN pin of each module to the <strong>+</strong> rail, and
+from the column of its GND pin to the <strong>−</strong> rail.</p></li>
+<li><p>Header pin 3 (SDA) and pin 5 (SCL) to the SDA and SCL columns of the
+accelerometer.</p></li>
+<li><p>From the SDA and SCL columns of the accelerometer to the SDA and SCL
+columns of the colour sensor.</p></li>
+</ol>
+<figure class="align-center" id="fig-i2c-breadboard">
+<a class="reference internal image-reference" href="_images/17-i2c-breadboard-wiring.drawio.svg"><img alt="_images/17-i2c-breadboard-wiring.drawio.svg" src="_images/17-i2c-breadboard-wiring.drawio.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 5.1 </span><span class="caption-text">Connection of the accelerometer and the colour sensor to the 40-pin header
+through a breadboard (400 tie points, 30 columns).</span><a class="headerlink" href="#fig-i2c-breadboard" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="tcs-wiring">
+<caption><span class="caption-number">Table 5.1 </span><span class="caption-text">Connection of the TCS34725 module</span><a class="headerlink" href="#tcs-wiring" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 30.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Sensor pin</p></th>
+<th class="head"><p>Raspberry Pi pin</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VIN</p></td>
+<td><p>Pin 1 (3.3 V)</p></td>
+<td><p>Power supply of the module</p></td>
+</tr>
+<tr class="row-odd"><td><p>GND</p></td>
+<td><p>Pin 6, 9 or any other GND pin</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>SDA</p></td>
+<td><p>Pin 3 (GPIO2, SDA1)</p></td>
+<td><p>I2C data, shared with the accelerometer</p></td>
+</tr>
+<tr class="row-odd"><td><p>SCL</p></td>
+<td><p>Pin 5 (GPIO3, SCL1)</p></td>
+<td><p>I2C clock, shared with the accelerometer</p></td>
+</tr>
+<tr class="row-even"><td><p>3V3</p></td>
+<td><p>Not connected</p></td>
+<td><p>Output of the regulator of the module</p></td>
+</tr>
+<tr class="row-odd"><td><p>INT</p></td>
+<td><p>Not connected</p></td>
+<td><p>Interrupt output (not used in this lab)</p></td>
+</tr>
+<tr class="row-even"><td><p>LED</p></td>
+<td><p>Not connected</p></td>
+<td><p>The LED is on while this pin is not connected; connect it to GND to
+turn it off</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Connect and disconnect the sensors with the Raspberry Pi turned off. The
+order of the pins changes from one module to another: follow the names
+printed on your module.</p>
+</div>
+</section>
+<section id="checking-the-sensor-from-the-terminal">
+<h3><span class="section-number">5.2.3. </span>Checking the sensor from the terminal<a class="headerlink" href="#checking-the-sensor-from-the-terminal" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>i2cdetect<span class="w"> </span>-y<span class="w"> </span><span class="m">1</span><span class="w">               </span><span class="c1"># both sensors: 29 (colour) and 68 (accelerometer)</span>
+$<span class="w"> </span>i2cget<span class="w"> </span>-y<span class="w"> </span><span class="m">1</span><span class="w"> </span>0x29<span class="w"> </span>0x92<span class="w">        </span><span class="c1"># ID register (0x12) with the command bit: 0x44</span>
+</pre></div>
+</div>
+<p>On your Buildroot system, <code class="docutils literal notranslate"><span class="pre">i2cdetect</span></code> and <code class="docutils literal notranslate"><span class="pre">i2cget</span></code> are in the package
+<code class="docutils literal notranslate"><span class="pre">i2c-tools</span></code> (<em>Target packages → Hardware handling → i2c-tools</em>); the
+<code class="docutils literal notranslate"><span class="pre">/dev/i2c-1</span></code> device needs the kernel option you enabled in Lab 3.</p>
+<p>Note that the register is read as <code class="docutils literal notranslate"><span class="pre">0x92</span></code> and not as <code class="docutils literal notranslate"><span class="pre">0x12</span></code>: the next
+section explains why. Once your program has enabled the sensor, you can
+also read the clear channel from the terminal with
+<code class="docutils literal notranslate"><span class="pre">i2cget</span> <span class="pre">-y</span> <span class="pre">1</span> <span class="pre">0x29</span> <span class="pre">0xb4</span> <span class="pre">w</span></code>.</p>
+</section>
+<section id="registers-you-need">
+<h3><span class="section-number">5.2.4. </span>Registers you need<a class="headerlink" href="#registers-you-need" title="Link to this heading"></a></h3>
+<p><strong>The command byte.</strong> Every access to the TCS34725 starts with a <em>command
+byte</em> that contains the register address. Its bit 7 (<code class="docutils literal notranslate"><span class="pre">CMD</span></code>) must always be
+1, and bits 6 and 5 select how the following bytes are handled:</p>
+<table class="docutils align-default" id="tcs-command">
+<caption><span class="caption-number">Table 5.2 </span><span class="caption-text">Command byte of the TCS34725</span><a class="headerlink" href="#tcs-command" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Bits</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>7 (CMD)</p></td>
+<td><p>1</p></td>
+<td><p>Always 1. Without it the sensor does not use the byte as a register
+address</p></td>
+</tr>
+<tr class="row-odd"><td><p>6:5 (TYPE)</p></td>
+<td><p>00</p></td>
+<td><p><em>Repeated byte</em>: every byte read or written uses the same register.
+Command byte = 0x80 | register</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>01</p></td>
+<td><p><em>Auto-increment</em>: each byte goes to the next register. Command
+byte = 0xA0 | register. Use it to read several registers at once</p></td>
+</tr>
+<tr class="row-odd"><td><p>4:0 (ADDR)</p></td>
+<td><p>0x00 to 0x1B</p></td>
+<td><p>Address of the register</p></td>
+</tr>
+</tbody>
+</table>
+<p>For example, to write the ENABLE register (0x00), send the bytes <code class="docutils literal notranslate"><span class="pre">0x80</span></code> and
+the value; to read the ID register (0x12), write <code class="docutils literal notranslate"><span class="pre">0x92</span></code> and then read one
+byte.</p>
+<p><a class="reference internal" href="#tcs-registers"><span class="std std-numref">Table 5.3</span></a> lists the registers used in this lab. Look them up
+in the <em>TCS3472 Color Light-to-Digital Converter</em> datasheet of the
+manufacturer (ams OSRAM) to understand each bit.</p>
+<table class="docutils align-default" id="tcs-registers">
+<caption><span class="caption-number">Table 5.3 </span><span class="caption-text">TCS34725 registers used in this lab</span><a class="headerlink" href="#tcs-registers" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 18.2%" />
+<col style="width: 18.2%" />
+<col style="width: 63.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Address</p></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0x00</p></td>
+<td><p>ENABLE</p></td>
+<td><p>Bit 0 (PON) turns the oscillator on; bit 1 (AEN) starts the colour
+measurements. The sensor starts with both bits at 0. Set PON first,
+wait at least 2.4 ms, then set AEN</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x01</p></td>
+<td><p>ATIME</p></td>
+<td><p>Integration time of each measurement: (256 − ATIME) × 2.4 ms. It also
+sets the maximum count of the channels: (256 − ATIME) × 1024, up to
+65535</p></td>
+</tr>
+<tr class="row-even"><td><p>0x0F</p></td>
+<td><p>CONTROL</p></td>
+<td><p>Bits 1:0 (AGAIN): gain of 1×, 4×, 16× or 60×</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x12</p></td>
+<td><p>ID</p></td>
+<td><p>Identifies the sensor. Reads 0x44 for the TCS34725</p></td>
+</tr>
+<tr class="row-even"><td><p>0x13</p></td>
+<td><p>STATUS</p></td>
+<td><p>Bit 0 (AVALID) is 1 when a complete measurement is available</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x14 to 0x1B</p></td>
+<td><p>CDATAL, CDATAH … BDATAL, BDATAH</p></td>
+<td><p>Clear, red, green and blue: eight bytes, two per channel</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="tcs-atime">
+<caption><span class="caption-number">Table 5.4 </span><span class="caption-text">Examples of integration times</span><a class="headerlink" href="#tcs-atime" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 37.5%" />
+<col style="width: 37.5%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ATIME</p></th>
+<th class="head"><p>Integration time</p></th>
+<th class="head"><p>Maximum count</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0xFF</p></td>
+<td><p>2.4 ms</p></td>
+<td><p>1024</p></td>
+</tr>
+<tr class="row-odd"><td><p>0xF6</p></td>
+<td><p>24 ms</p></td>
+<td><p>10240</p></td>
+</tr>
+<tr class="row-even"><td><p>0xD5</p></td>
+<td><p>101 ms</p></td>
+<td><p>43008</p></td>
+</tr>
+<tr class="row-odd"><td><p>0xC0</p></td>
+<td><p>154 ms</p></td>
+<td><p>65535</p></td>
+</tr>
+<tr class="row-even"><td><p>0x00</p></td>
+<td><p>700 ms</p></td>
+<td><p>65535</p></td>
+</tr>
+</tbody>
+</table>
+<p>Each channel is a 16-bit unsigned number sent as two bytes, <strong>low byte
+first</strong> (the opposite of the accelerometer). Read the eight bytes in a
+single transaction with the auto-increment command byte <code class="docutils literal notranslate"><span class="pre">0xB4</span></code>
+(0xA0 | 0x14), for example with <code class="docutils literal notranslate"><span class="pre">ioctl(I2C_RDWR)</span></code>: a write message with the
+command byte and a read message of eight bytes.</p>
+<p>A long integration time and a high gain measure dim light better, but the
+channels saturate (reach the maximum count) with bright light. To convert
+the raw values to RGB from 0 to 255, a simple method is to divide each colour
+by the clear channel: R = 255 × red / clear, and the same for green and
+blue.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>With the LED on and a white sheet of paper in front of the sensor, red,
+green and blue should be similar. With a red object, the red channel
+should be clearly the highest.</p>
+</div>
+</section>
+<section id="suggested-improvements">
+<h3><span class="section-number">5.2.5. </span>Suggested improvements<a class="headerlink" href="#suggested-improvements" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Saturation.</strong> Detect when the clear channel reaches the maximum count,
+and reduce the gain or the integration time automatically.</p></li>
+<li><p><strong>White balance.</strong> Measure a white sheet of paper at start-up and use
+those values to correct the following readings.</p></li>
+<li><p><strong>Wait for valid data.</strong> Read STATUS and only read the channels when
+AVALID is 1.</p></li>
+<li><p><strong>Stop with Ctrl+C</strong>, as in the accelerometer program.</p></li>
+</ul>
+</section>
+<section id="question">
+<h3><span class="section-number">5.2.6. </span>Question<a class="headerlink" href="#question" title="Link to this heading"></a></h3>
+<p>The accelerometer and the colour sensor are connected to the same SDA and SCL
+lines. How does each sensor know that a message is for it? What would happen
+if two devices had the same address?</p>
+</section>
+</section>
+<section id="first-part-udp-server-client-hello-world-mandatory">
+<h2><span class="section-number">5.3. </span>First part: UDP server-client <em>hello world</em> (mandatory)<a class="headerlink" href="#first-part-udp-server-client-hello-world-mandatory" title="Link to this heading"></a></h2>
+<p>Create two C/C++ projects: <em>IOTServer</em> and <em>IOTClient</em>.</p>
+<ul class="simple">
+<li><p><strong>IOTClient</strong> runs on the Raspberry Pi. Cross-compile and debug it as
+explained in <a class="reference internal" href="vscode.html#ch-vscode"><span class="std std-ref">Using Visual Studio Code for Raspberry Pi Development</span></a>.</p></li>
+<li><p><strong>IOTServer</strong> runs on the host PC (Ubuntu, x86_64), so it needs no
+additional configuration: compile it with the <code class="docutils literal notranslate"><span class="pre">gcc</span></code> of Ubuntu.</p></li>
+</ul>
+<p>Review the details of the UDP/IP C API in the course slides <a class="reference internal" href="#iotapprpi" id="id1"><span>[IoTAppRPI]</span></a> and
+implement a first version of the IoT application:</p>
+<ol class="arabic simple">
+<li><p>Once started, the server waits for a single message from the Raspberry
+Pi.</p></li>
+<li><p>The Raspberry Pi sends the message <code class="docutils literal notranslate"><span class="pre">Hello</span> <span class="pre">Server</span></code>.</p></li>
+<li><p>When the server receives it, it checks and prints the message. If the
+message is <code class="docutils literal notranslate"><span class="pre">Hello</span> <span class="pre">Server</span></code>, the server replies <code class="docutils literal notranslate"><span class="pre">Hello</span> <span class="pre">RPI</span></code>; otherwise,
+it replies <code class="docutils literal notranslate"><span class="pre">Wrong</span> <span class="pre">Message</span></code>. After sending the reply, the server closes
+the socket.</p></li>
+<li><p>The client waits for the reply of the server, prints it and closes the
+socket.</p></li>
+</ol>
+<div class="admonition-questions admonition">
+<p class="admonition-title">Questions</p>
+<ul class="simple">
+<li><p>What are the IP address and the port of the server?</p></li>
+<li><p>Is the address of the server dynamic or static? Can it be changed?</p></li>
+<li><p>What information about the server configuration must be given to the
+client application?</p></li>
+<li><p>What libraries do the client and the server applications need?</p></li>
+</ul>
+</div>
+</section>
+<section id="second-part-sensors-integration-mandatory">
+<h2><span class="section-number">5.4. </span>Second part: sensors integration (mandatory)<a class="headerlink" href="#second-part-sensors-integration-mandatory" title="Link to this heading"></a></h2>
+<p>Add the source code you developed in the previous labs to the client project
+as a module: a header file plus a source file. The module must provide the
+functions that the client calls to read the sensors. Add those calls to the
+client (<code class="docutils literal notranslate"><span class="pre">UDPClient.c</span></code>) to meet the following requirements:</p>
+<ul class="simple">
+<li><p>The sensors (acceleration and colour) are sampled at 1 sample per second.</p></li>
+<li><p>Every 10 seconds, the client sends to the server the data collected during
+the last 10 seconds: the acceleration on the three axes and the RGB values.</p></li>
+</ul>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Think carefully about how to format the data before sending it. The server
+must be able to parse it without losing information and without confusing
+the data of one variable with another.</p>
+</div>
+<p>Then modify the server application:</p>
+<ul class="simple">
+<li><p>Parse and print the data received from the client, and send an
+acknowledgement message to the client.</p></li>
+<li><p>Every 10 seconds, calculate and print the mean, maximum, minimum and
+standard deviation of the data received.</p></li>
+</ul>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>The times for sampling, communication and statistics are fixed and agreed
+between the server and the client. This adds a coordination between them
+that could be avoided. For example, could you implement the server and the
+client so that the server does not need to know which parameters it
+receives, or how many samples each datagram contains?</p>
+</div>
+</section>
+<section id="third-part-integration-with-thingsboard-optional">
+<h2><span class="section-number">5.5. </span>Third part: integration with ThingsBoard (optional)<a class="headerlink" href="#third-part-integration-with-thingsboard-optional" title="Link to this heading"></a></h2>
+<p>In this part, your application on the Raspberry Pi sends its data to
+ThingsBoard, an open-source IoT platform that stores the data and shows it in
+dashboards. The Raspberry Pi publishes the data with <a class="reference internal" href="glossary.html#term-MQTT"><span class="xref std std-term">MQTT</span></a>, using the
+<code class="docutils literal notranslate"><span class="pre">mosquitto_pub</span></code> client.</p>
+<ol class="arabic">
+<li><p>Install ThingsBoard on the Ubuntu host PC following its installation guide
+<a class="reference internal" href="#thingsinstall" id="id2"><span>[ThingsInstall]</span></a>. Do not install the Mosquitto client on Ubuntu.</p></li>
+<li><p>Add the Mosquitto client to the embedded Linux system. In <code class="docutils literal notranslate"><span class="pre">output</span></code>, run
+<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">menuconfig</span></code>, select <em>Target packages → Networking applications →
+mosquitto</em>, then save and commit the configuration
+(<a class="reference internal" href="rpi-tutorial.html#sec-configure-git"><span class="std std-ref">Configuring Buildroot for RPI4</span></a>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>make<span class="w"> </span>savedefconfig
+$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
+$<span class="w"> </span>git<span class="w"> </span>diff
+$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"iot: add the mosquitto client"</span>
+$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>output
+$<span class="w"> </span>make
+</pre></div>
+</div>
+<p>The package always installs the clients <code class="docutils literal notranslate"><span class="pre">mosquitto_pub</span></code> and
+<code class="docutils literal notranslate"><span class="pre">mosquitto_sub</span></code>; the broker is a separate option that you do not need.</p>
+</li>
+<li><p>Write the new image to the microSD card, boot the Raspberry Pi and check
+that the Mosquitto client works with <code class="docutils literal notranslate"><span class="pre">mosquitto_pub</span></code> <a class="reference internal" href="#thingsgs" id="id3"><span>[ThingsGS]</span></a>.</p></li>
+<li><p>To simplify the integration, make your application on the Raspberry Pi
+call <code class="docutils literal notranslate"><span class="pre">mosquitto_pub</span></code> with the C function <code class="docutils literal notranslate"><span class="pre">system()</span></code> to send the data
+to ThingsBoard on the host PC.</p></li>
+<li><p>In ThingsBoard, create the device and a dashboard that displays the
+values of your variables.</p></li>
+</ol>
+</section>
+<section id="references">
+<h2><span class="section-number">5.6. </span>References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<div role="list" class="citation-list">
+<div class="citation" id="iotapprpi" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">IoTAppRPI</a><span class="fn-bracket">]</span></span>
+<p>M. Ruiz. <em>IoT Application with Raspberry Pi</em>, course slides.
+<a class="reference external" href="https://github.com/mruizglz/upm-rpi/releases/download/1/UPMRPI-project2-iot.pdf">https://github.com/mruizglz/upm-rpi/releases/download/1/UPMRPI-project2-iot.pdf</a></p>
+</div>
+<div class="citation" id="thingsinstall" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">ThingsInstall</a><span class="fn-bracket">]</span></span>
+<p>ThingsBoard. <em>Installing ThingsBoard CE on Ubuntu Server</em>.
+<a class="reference external" href="https://thingsboard.io/docs/user-guide/install/ubuntu/">https://thingsboard.io/docs/user-guide/install/ubuntu/</a></p>
+</div>
+<div class="citation" id="thingsgs" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">ThingsGS</a><span class="fn-bracket">]</span></span>
+<p>ThingsBoard. <em>Getting started guide: connect a device with
+MQTT (Linux)</em>.
+<a class="reference external" href="https://thingsboard.io/docs/getting-started-guides/helloworld/?connectdevice=mqtt-linux">https://thingsboard.io/docs/getting-started-guides/helloworld/?connectdevice=mqtt-linux</a></p>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="vscode.html" class="btn btn-neutral float-left" title="4. Using Visual Studio Code for Raspberry Pi Development" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="concepts.html" class="btn btn-neutral float-right" title="6. Concept diagrams" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Universidad Politécnica de Madrid.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

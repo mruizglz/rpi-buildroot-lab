@@ -1,0 +1,792 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Ubuntu, the terminal and git (Lab 0) &mdash; Design of Embedded Systems with RaspberryPI 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="2. Getting started with RPI" href="gettingstartedrpi.html" />
+    <link rel="prev" title="Building Embedded Linux for Raspberry PI" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Design of Embedded Systems with RaspberryPI
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. Ubuntu, the terminal and git (Lab 0)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#logging-in">1.1. Logging in</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-terminal">1.2. The terminal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#files-and-folders">1.3. Files and folders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#editing-text-files">1.4. Editing text files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#nano">1.4.1. nano</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vi">1.4.2. vi</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#users-permissions-and-sudo">1.5. Users, permissions and sudo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#git">1.6. git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#exercise-lab-0">1.7. Exercise: Lab 0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#practise-with-the-terminal">1.7.1. Practise with the terminal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#prepare-git">1.7.2. Prepare git</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#create-your-repository-on-github">1.7.3. Create your repository on GitHub</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#connect-the-host-pc-to-github">1.7.4. Connect the host PC to GitHub</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#clone-your-repository">1.7.5. Clone your repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#prepare-your-lab-log">1.7.6. Prepare your lab log</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#your-first-commit">1.7.7. Your first commit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mark-the-end-of-the-lab">1.7.8. Mark the end of the lab</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#questions-to-be-reported-to-instructors">1.7.9. Questions to be reported to instructors</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="gettingstartedrpi.html">2. Getting started with RPI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpi-tutorial.html">3. Embedded Linux With RPI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vscode.html">4. Using Visual Studio Code for Raspberry Pi Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iot-application.html">5. IoT application with Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concepts.html">6. Concept diagrams</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Appendices:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="virtualmachine.html">Appendix A. Preparing the Ubuntu virtual machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex-manual-config.html">Appendix B. Configuring Buildroot manually</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Appendix C. Eclipse/CDT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex-sphinx.html">Appendix D. Lab log, report and slides with Sphinx</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Appendix E. Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Design of Embedded Systems with RaspberryPI</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">1. </span>Ubuntu, the terminal and git (Lab 0)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/ubuntu-basics.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ubuntu-the-terminal-and-git-lab-0">
+<span id="ch-ubuntu-basics"></span><h1><span class="section-number">1. </span>Ubuntu, the terminal and git (Lab 0)<a class="headerlink" href="#ubuntu-the-terminal-and-git-lab-0" title="Link to this heading"></a></h1>
+<p>In this course you work on a PC with Ubuntu 24.04 <a class="reference internal" href="glossary.html#term-LTS"><span class="xref std std-term">LTS</span></a>: the lab PC with
+Ubuntu, or an Ubuntu virtual machine. This document calls it <em>the host PC</em>.
+Almost everything is done by typing commands in a terminal, and every piece
+of work is saved with git.</p>
+<p>This chapter explains the basic use of Ubuntu, the terminal and git, and ends
+with the first lab exercise (<a class="reference internal" href="#sec-lab0"><span class="std std-ref">Exercise: Lab 0</span></a>). If you already use Linux and
+git, read the exercise and do it directly.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The acronyms and technical words of the course are explained in the
+<a class="reference internal" href="glossary.html#ch-glossary"><span class="std std-ref">Appendix E. Glossary</span></a> at the end of this documentation. Linked words, such
+as <a class="reference internal" href="glossary.html#term-SSH"><span class="xref std std-term">SSH</span></a>, take you to their explanation.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The time necessary to complete this chapter is approximately 2 hours.</p>
+</div>
+<section id="logging-in">
+<h2><span class="section-number">1.1. </span>Logging in<a class="headerlink" href="#logging-in" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Ubuntu on the lab PC:</strong> start the PC, choose Ubuntu if a boot menu
+appears, and log in with the user given by your instructor.</p></li>
+<li><p><strong>Ubuntu virtual machine:</strong> start VMware Player, open the RPI virtual
+machine and log in as the user <code class="docutils literal notranslate"><span class="pre">ubuntu</span></code> with the password <code class="docutils literal notranslate"><span class="pre">ubuntu</span></code>
+(see <a class="reference internal" href="rpi-tutorial.html#sec-start-vm"><span class="std std-ref">Starting Ubuntu</span></a>).</p></li>
+</ul>
+</section>
+<section id="the-terminal">
+<h2><span class="section-number">1.2. </span>The terminal<a class="headerlink" href="#the-terminal" title="Link to this heading"></a></h2>
+<p>Open a terminal with <strong>Ctrl+Alt+T</strong>, or search for <em>Terminal</em> in the list of
+applications. The terminal shows a <em>prompt</em> and waits for a command:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ubuntu@rpi-vm:~/Documents$
+</pre></div>
+</div>
+<p>The <a class="reference internal" href="glossary.html#term-prompt"><span class="xref std std-term">prompt</span></a> shows the user (<code class="docutils literal notranslate"><span class="pre">ubuntu</span></code>), the computer (<code class="docutils literal notranslate"><span class="pre">rpi-vm</span></code>) and the
+current folder (<code class="docutils literal notranslate"><span class="pre">~/Documents</span></code>). It ends with <code class="docutils literal notranslate"><span class="pre">$</span></code> for a normal user and
+with <code class="docutils literal notranslate"><span class="pre">#</span></code> for the administrator, <code class="docutils literal notranslate"><span class="pre">root</span></code>. In this documentation, the
+commands you type start with <code class="docutils literal notranslate"><span class="pre">$</span></code> (on the <a class="reference internal" href="glossary.html#term-host-PC"><span class="xref std std-term">host PC</span></a>) or <code class="docutils literal notranslate"><span class="pre">#</span></code> (on the
+Raspberry Pi as <code class="docutils literal notranslate"><span class="pre">root</span></code>). <strong>Do not type</strong> the <code class="docutils literal notranslate"><span class="pre">$</span></code> or <code class="docutils literal notranslate"><span class="pre">#</span></code> itself.</p>
+<p>A command is a name followed by options and arguments, separated by spaces:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>ls<span class="w"> </span>-l<span class="w"> </span>Documents
+</pre></div>
+</div>
+<p>Here <code class="docutils literal notranslate"><span class="pre">ls</span></code> is the command, <code class="docutils literal notranslate"><span class="pre">-l</span></code> an option (long format) and <code class="docutils literal notranslate"><span class="pre">Documents</span></code>
+the argument (the folder to list). Linux distinguishes upper and lower case:
+<code class="docutils literal notranslate"><span class="pre">Documents</span></code> and <code class="docutils literal notranslate"><span class="pre">documents</span></code> are different names.</p>
+<p><a class="reference internal" href="#terminal-keys"><span class="std std-numref">Table 1.1</span></a> lists the keys that save the most time.</p>
+<table class="docutils align-default" id="terminal-keys">
+<caption><span class="caption-number">Table 1.1 </span><span class="caption-text">Useful keys in the terminal</span><a class="headerlink" href="#terminal-keys" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Tab</strong></p></td>
+<td><p>Completes the name of a command, folder or file. Press it twice to
+see all the options. Use it always: it avoids typing errors</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>↑</strong> / <strong>↓</strong></p></td>
+<td><p>Shows the previous / next commands you typed</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Ctrl+C</strong></p></td>
+<td><p>Stops the command that is running</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Ctrl+Shift+C</strong> / <strong>Ctrl+Shift+V</strong></p></td>
+<td><p>Copy / paste in the terminal (Ctrl+C alone stops the command)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Ctrl+L</strong></p></td>
+<td><p>Clears the screen (or type <code class="docutils literal notranslate"><span class="pre">clear</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<p>To learn what a command does and which options it has, use <code class="docutils literal notranslate"><span class="pre">--help</span></code> or the
+manual (press <code class="docutils literal notranslate"><span class="pre">q</span></code> to exit the manual):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>ls<span class="w"> </span>--help
+$<span class="w"> </span>man<span class="w"> </span>ls
+</pre></div>
+</div>
+</section>
+<section id="files-and-folders">
+<h2><span class="section-number">1.3. </span>Files and folders<a class="headerlink" href="#files-and-folders" title="Link to this heading"></a></h2>
+<p>Linux organises all files in a single tree of folders that starts at <code class="docutils literal notranslate"><span class="pre">/</span></code>,
+the <em>root</em> folder. There are no drive letters as in Windows. Your personal
+folder is <code class="docutils literal notranslate"><span class="pre">/home/&lt;user&gt;</span></code>, written <code class="docutils literal notranslate"><span class="pre">~</span></code> for short. <a class="reference internal" href="#special-paths"><span class="std std-numref">Table 1.2</span></a>
+lists the names with a special meaning.</p>
+<table class="docutils align-default" id="special-paths">
+<caption><span class="caption-number">Table 1.2 </span><span class="caption-text">Special names in paths</span><a class="headerlink" href="#special-paths" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td><p>The root of the tree. A path that starts with <code class="docutils literal notranslate"><span class="pre">/</span></code> is <em>absolute</em>:
+<code class="docutils literal notranslate"><span class="pre">/home/ubuntu/Documents</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">~</span></code></p></td>
+<td><p>Your personal folder, <code class="docutils literal notranslate"><span class="pre">/home/&lt;user&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.</span></code></p></td>
+<td><p>The current folder</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">..</span></code></p></td>
+<td><p>The folder that contains the current one (one level up)</p></td>
+</tr>
+</tbody>
+</table>
+<p>A path that does not start with <code class="docutils literal notranslate"><span class="pre">/</span></code> or <code class="docutils literal notranslate"><span class="pre">~</span></code> is <em>relative</em>: it starts in
+the current folder. If you are in <code class="docutils literal notranslate"><span class="pre">/home/ubuntu</span></code>, <code class="docutils literal notranslate"><span class="pre">Documents/rpi</span></code> and
+<code class="docutils literal notranslate"><span class="pre">/home/ubuntu/Documents/rpi</span></code> are the same folder.</p>
+<p><a class="reference internal" href="#file-commands"><span class="std std-numref">Table 1.3</span></a> lists the commands to move around and to work with
+files and folders.</p>
+<table class="docutils align-default" id="file-commands">
+<caption><span class="caption-number">Table 1.3 </span><span class="caption-text">Commands for files and folders</span><a class="headerlink" href="#file-commands" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pwd</span></code></p></td>
+<td><p>Shows the current folder (<em>print working directory</em>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span></code></p></td>
+<td><p>Lists the content of the current folder</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code></p></td>
+<td><p>Lists with details: permissions, owner, size and date</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-a</span></code></p></td>
+<td><p>Also lists hidden files, whose names start with <code class="docutils literal notranslate"><span class="pre">.</span></code>, such as
+<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">&lt;folder&gt;</span></code></p></td>
+<td><p>Changes to the folder. <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">..</span></code> goes up one level; <code class="docutils literal notranslate"><span class="pre">cd</span></code> alone
+goes to <code class="docutils literal notranslate"><span class="pre">~</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">&lt;folder&gt;</span></code></p></td>
+<td><p>Creates a folder. <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">-p</span> <span class="pre">a/b/c</span></code> creates all the folders of the
+path that do not exist</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tree</span> <span class="pre">&lt;folder&gt;</span></code></p></td>
+<td><p>Shows the folder and everything inside it as a tree. <code class="docutils literal notranslate"><span class="pre">tree</span> <span class="pre">-L</span> <span class="pre">2</span></code>
+shows only two levels</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cp</span> <span class="pre">&lt;origin&gt;</span> <span class="pre">&lt;destination&gt;</span></code></p></td>
+<td><p>Copies a file. <code class="docutils literal notranslate"><span class="pre">cp</span> <span class="pre">-r</span></code> copies a folder with its content</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mv</span> <span class="pre">&lt;origin&gt;</span> <span class="pre">&lt;destination&gt;</span></code></p></td>
+<td><p>Moves or renames a file or folder</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">&lt;file&gt;</span></code></p></td>
+<td><p>Deletes a file. <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">-r</span> <span class="pre">&lt;folder&gt;</span></code> deletes a folder with its content</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">&lt;file&gt;</span></code></p></td>
+<td><p>Shows the content of a text file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">less</span> <span class="pre">&lt;file&gt;</span></code></p></td>
+<td><p>Shows a long file page by page (<code class="docutils literal notranslate"><span class="pre">q</span></code> to exit, <code class="docutils literal notranslate"><span class="pre">/</span></code> to search)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">&lt;text&gt;</span> <span class="pre">&lt;file&gt;</span></code></p></td>
+<td><p>Shows the lines of the file that contain the text</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">rm</span></code> does not use the trash: a deleted file cannot be recovered. Check
+the name before pressing Enter, and never type <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">-r</span></code> with <code class="docutils literal notranslate"><span class="pre">/</span></code> or
+<code class="docutils literal notranslate"><span class="pre">~</span></code> as the argument.</p>
+</div>
+<p>Example: create a folder, go into it and check where you are:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/Documents/rpi
+$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/Documents/rpi
+$<span class="w"> </span><span class="nb">pwd</span>
+/home/ubuntu/Documents/rpi
+</pre></div>
+</div>
+</section>
+<section id="editing-text-files">
+<h2><span class="section-number">1.4. </span>Editing text files<a class="headerlink" href="#editing-text-files" title="Link to this heading"></a></h2>
+<p>Configuration files and source code are plain text files. You edit them with
+a text editor in the terminal. Two are always available: <code class="docutils literal notranslate"><span class="pre">nano</span></code> and <code class="docutils literal notranslate"><span class="pre">vi</span></code>.</p>
+<section id="nano">
+<h3><span class="section-number">1.4.1. </span>nano<a class="headerlink" href="#nano" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">nano</span></code> is the easiest one. Open a file (it is created if it does not
+exist):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>nano<span class="w"> </span>notes.txt
+</pre></div>
+</div>
+<p>Type the text directly. The bottom lines show the shortcuts; <code class="docutils literal notranslate"><span class="pre">^</span></code> means
+<strong>Ctrl</strong> (see <a class="reference internal" href="#nano-keys"><span class="std std-numref">Table 1.4</span></a>).</p>
+<table class="docutils align-default" id="nano-keys">
+<caption><span class="caption-number">Table 1.4 </span><span class="caption-text">Basic nano keys</span><a class="headerlink" href="#nano-keys" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Keys</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Ctrl+O</strong>, then <strong>Enter</strong></p></td>
+<td><p>Saves the file</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Ctrl+X</strong></p></td>
+<td><p>Exits. If there are unsaved changes, it asks: <strong>Y</strong> to save, <strong>N</strong>
+to discard</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Ctrl+W</strong></p></td>
+<td><p>Searches for a text</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Ctrl+K</strong> / <strong>Ctrl+U</strong></p></td>
+<td><p>Cuts the current line / pastes it</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="vi">
+<h3><span class="section-number">1.4.2. </span>vi<a class="headerlink" href="#vi" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">vi</span></code> is on every Linux system, including the minimal one you will build
+for the Raspberry Pi, where <code class="docutils literal notranslate"><span class="pre">nano</span></code> is not available. It is also the editor
+that git opens by default. It works in two modes:</p>
+<ul class="simple">
+<li><p><strong>Command mode</strong>, when it starts: the keys are commands, not text.</p></li>
+<li><p><strong>Insert mode</strong>: the keys type text. Press <strong>i</strong> to enter it and <strong>Esc</strong>
+to go back to command mode.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>vi<span class="w"> </span>notes.txt
+</pre></div>
+</div>
+<table class="docutils align-default" id="vi-keys">
+<caption><span class="caption-number">Table 1.5 </span><span class="caption-text">Basic vi keys (in command mode)</span><a class="headerlink" href="#vi-keys" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Keys</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>i</strong></p></td>
+<td><p>Enters insert mode, to type text</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Esc</strong></p></td>
+<td><p>Goes back to command mode</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>:w</strong> then <strong>Enter</strong></p></td>
+<td><p>Saves the file</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>:wq</strong> then <strong>Enter</strong></p></td>
+<td><p>Saves and exits</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>:q!</strong> then <strong>Enter</strong></p></td>
+<td><p>Exits without saving</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>dd</strong></p></td>
+<td><p>Deletes the current line</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>u</strong></p></td>
+<td><p>Undoes the last change</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>/text</strong> then <strong>Enter</strong></p></td>
+<td><p>Searches for <em>text</em></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If you are lost in <code class="docutils literal notranslate"><span class="pre">vi</span></code>, press <strong>Esc</strong> several times and type <strong>:q!</strong>
+and <strong>Enter</strong>: you exit without changing anything.</p>
+</div>
+</section>
+</section>
+<section id="users-permissions-and-sudo">
+<h2><span class="section-number">1.5. </span>Users, permissions and sudo<a class="headerlink" href="#users-permissions-and-sudo" title="Link to this heading"></a></h2>
+<p>Every file has an owner and permissions. <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code> shows them:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ls -l
+-rw-rw-r-- 1 ubuntu ubuntu  120 Feb 16 10:42 notes.txt
+drwxrwxr-x 2 ubuntu ubuntu 4096 Feb 16 10:40 sandbox
+-rwxrwxr-x 1 ubuntu ubuntu  310 Feb 16 10:45 hello.sh
+</pre></div>
+</div>
+<p>The first character is <code class="docutils literal notranslate"><span class="pre">d</span></code> for a folder and <code class="docutils literal notranslate"><span class="pre">-</span></code> for a file. The next nine
+are three groups of three: the permissions of the owner, of the group and of
+everybody else. <code class="docutils literal notranslate"><span class="pre">r</span></code> is read, <code class="docutils literal notranslate"><span class="pre">w</span></code> write and <code class="docutils literal notranslate"><span class="pre">x</span></code> execute (for a folder,
+enter it). <code class="docutils literal notranslate"><span class="pre">hello.sh</span></code> can be executed; <code class="docutils literal notranslate"><span class="pre">notes.txt</span></code> cannot.</p>
+<p>To make a file executable and run it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span>hello.sh
+$<span class="w"> </span>./hello.sh
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">./</span></code> is needed because the terminal only looks for commands in the system
+folders, not in the current folder.</p>
+<p>Some tasks change the system and need administrator permissions: installing
+software, writing a disk, accessing some devices. Put <code class="docutils literal notranslate"><span class="pre">sudo</span></code> in front of
+the command. It asks for <strong>your</strong> password; the characters are not shown
+while you type it, that is normal.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+$<span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>git<span class="w"> </span>tree<span class="w"> </span>python3-venv
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">update</span></code> downloads the list of available packages, and <code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">install</span></code>
+installs the packages you name. You will also use <code class="docutils literal notranslate"><span class="pre">sudo</span></code> to write the
+microSD card and to give your user access to the serial port.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">sudo</span></code> only when a command needs it. A mistake with <code class="docutils literal notranslate"><span class="pre">sudo</span></code> can
+break the system, because nothing stops you.</p>
+</div>
+</section>
+<section id="git">
+<h2><span class="section-number">1.6. </span>git<a class="headerlink" href="#git" title="Link to this heading"></a></h2>
+<p>git saves the history of a folder, the <em>repository</em>: each saved version is a
+<em>commit</em>, with its author, its date and a message that explains the change.
+Your <a class="reference internal" href="glossary.html#term-repository"><span class="xref std std-term">repository</span></a> for the course lives on GitHub, and you have a copy, a
+<em>clone</em>, on the host PC. You work on the <a class="reference internal" href="glossary.html#term-clone"><span class="xref std std-term">clone</span></a> and upload your <a class="reference internal" href="glossary.html#term-commit"><span class="xref std std-term">commits</span></a> to
+GitHub with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code>.</p>
+<p>Saving a change always takes three steps (<a class="reference internal" href="concepts.html#fig-git-basics"><span class="std std-numref">Fig. 6.3</span></a>):</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">&lt;file&gt;</span></code>: choose the changes that go into the next commit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-m</span> <span class="pre">&quot;message&quot;</span></code>: save them as a commit in your clone.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code>: upload your new commits to GitHub.</p></li>
+</ol>
+<table class="docutils align-default" id="git-commands">
+<caption><span class="caption-number">Table 1.6 </span><span class="caption-text">Basic git commands</span><a class="headerlink" href="#git-commands" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span> <span class="pre">&lt;url&gt;</span></code></p></td>
+<td><p>Downloads a repository from GitHub into a new folder</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code></p></td>
+<td><p>Shows the changed files and what is ready to commit. Run it often</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code></p></td>
+<td><p>Shows the changed lines that are not added yet (<code class="docutils literal notranslate"><span class="pre">q</span></code> to exit)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">&lt;file&gt;</span></code></p></td>
+<td><p>Adds the changes of the file to the next commit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-m</span> <span class="pre">&quot;message&quot;</span></code></p></td>
+<td><p>Saves the added changes as a commit. Without <code class="docutils literal notranslate"><span class="pre">-m</span></code>, git opens the
+editor for the message</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code></p></td>
+<td><p>Uploads your commits to GitHub</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code></p></td>
+<td><p>Shows the list of commits, one per line</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">tag</span> <span class="pre">&lt;name&gt;</span></code></p></td>
+<td><p>Gives a name, such as <code class="docutils literal notranslate"><span class="pre">lab0</span></code>, to the current commit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">origin</span> <span class="pre">&lt;tag&gt;</span></code></p></td>
+<td><p>Uploads the <a class="reference internal" href="glossary.html#term-tag"><span class="xref std std-term">tag</span></a> to GitHub</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Write messages that say <em>what</em> changed and <em>why</em>, for example
+<code class="docutils literal notranslate"><span class="pre">lab3:</span> <span class="pre">enable</span> <span class="pre">wpa_supplicant</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">Wi-Fi</span></code>. Your instructor reads
+them, and you will need them to find a change later.</p>
+</div>
+</section>
+<section id="exercise-lab-0">
+<span id="sec-lab0"></span><h2><span class="section-number">1.7. </span>Exercise: Lab 0<a class="headerlink" href="#exercise-lab-0" title="Link to this heading"></a></h2>
+<p>At the end of this exercise you have your course repository on GitHub and on
+the host PC, with your first commit marked with the tag <code class="docutils literal notranslate"><span class="pre">lab0</span></code>.</p>
+<section id="practise-with-the-terminal">
+<h3><span class="section-number">1.7.1. </span>Practise with the terminal<a class="headerlink" href="#practise-with-the-terminal" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Install the tools you need for the course:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+$<span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>git<span class="w"> </span>tree<span class="w"> </span>python3-venv
+</pre></div>
+</div>
+</li>
+<li><p>Create a practice folder with this structure, using <code class="docutils literal notranslate"><span class="pre">mkdir</span></code> and
+<code class="docutils literal notranslate"><span class="pre">cd</span></code>, and create <code class="docutils literal notranslate"><span class="pre">notes.txt</span></code> with <code class="docutils literal notranslate"><span class="pre">nano</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>~/Documents/rpi/sandbox
+├── docs
+│   └── notes.txt
+└── src
+    ├── app
+    └── lib
+</pre></div>
+</div>
+</li>
+<li><p>Check the result with <code class="docutils literal notranslate"><span class="pre">tree</span> <span class="pre">~/Documents/rpi/sandbox</span></code>.</p></li>
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">notes.txt</span></code> with <code class="docutils literal notranslate"><span class="pre">vi</span></code>, add a line, save and exit. Show the
+content with <code class="docutils literal notranslate"><span class="pre">cat</span></code>.</p></li>
+<li><p>Rename <code class="docutils literal notranslate"><span class="pre">notes.txt</span></code> to <code class="docutils literal notranslate"><span class="pre">readme.txt</span></code> with <code class="docutils literal notranslate"><span class="pre">mv</span></code>, and show the details
+of the files with <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code>.</p></li>
+<li><p>Delete the practice folder:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>rm<span class="w"> </span>-r<span class="w"> </span>~/Documents/rpi/sandbox
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="prepare-git">
+<h3><span class="section-number">1.7.2. </span>Prepare git<a class="headerlink" href="#prepare-git" title="Link to this heading"></a></h3>
+<p>Tell git who you are. These details appear in every commit you make. Use the
+name and the e-mail address of your UPM account:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"First-name Last-name"</span>
+$<span class="w"> </span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"first.last@alumnos.upm.es"</span>
+$<span class="w"> </span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>core.editor<span class="w"> </span>nano
+</pre></div>
+</div>
+<p>The last line makes git open <code class="docutils literal notranslate"><span class="pre">nano</span></code> instead of <code class="docutils literal notranslate"><span class="pre">vi</span></code> when it needs a
+message. Check the configuration with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">--global</span> <span class="pre">--list</span></code>.</p>
+</section>
+<section id="create-your-repository-on-github">
+<h3><span class="section-number">1.7.3. </span>Create your repository on GitHub<a class="headerlink" href="#create-your-repository-on-github" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Sign in to <a class="reference external" href="https://github.com">https://github.com</a>. If you have no account, create one with
+your UPM e-mail address.</p></li>
+<li><p>Open the course template, <a class="reference external" href="https://github.com/mruizglz/rpi-student-template">https://github.com/mruizglz/rpi-student-template</a>,
+and click <strong>Use this template → Create a new repository</strong>.</p></li>
+<li><p>Fill in the form:</p>
+<ul class="simple">
+<li><p><strong>Owner</strong>: your user.</p></li>
+<li><p><strong>Repository name</strong>: the code of your lab session, then <code class="docutils literal notranslate"><span class="pre">-rpi-</span></code>,
+then your name and surname, for example <code class="docutils literal notranslate"><span class="pre">X010203A-rpi-name.surname</span></code>.
+The lab session code is the same for everyone in your session; your
+instructor gives it to you.</p></li>
+<li><p><strong>Private</strong>.</p></li>
+</ul>
+<p>Click <strong>Create repository</strong>.</p>
+</li>
+<li><p>Give your instructor access: in your repository, go to
+<strong>Settings → Collaborators → Add people</strong> and add the GitHub user your
+instructor gives you.</p></li>
+</ol>
+</section>
+<section id="connect-the-host-pc-to-github">
+<h3><span class="section-number">1.7.4. </span>Connect the host PC to GitHub<a class="headerlink" href="#connect-the-host-pc-to-github" title="Link to this heading"></a></h3>
+<p>Your repository is private, so git needs permission to access it. GitHub does
+not accept your password for git: you use an <a class="reference internal" href="glossary.html#term-SSH-key"><span class="xref std std-term">SSH key</span></a> instead. A key
+has two files: the <strong>private</strong> key stays on your PC, and the <strong>public</strong> key
+(<code class="docutils literal notranslate"><span class="pre">.pub</span></code>) is given to GitHub.</p>
+<ol class="arabic">
+<li><p>Create the key. Press Enter to accept the file <code class="docutils literal notranslate"><span class="pre">~/.ssh/id_ed25519</span></code>, then
+choose a passphrase (it protects the key if someone copies it):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-C<span class="w"> </span><span class="s2">"first.last@alumnos.upm.es"</span>
+</pre></div>
+</div>
+</li>
+<li><p>Load the key in the SSH agent, so that you do not type the passphrase
+every time:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>ssh-agent<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span>
+$<span class="w"> </span>ssh-add<span class="w"> </span>~/.ssh/id_ed25519
+</pre></div>
+</div>
+</li>
+<li><p>Show the public key and copy the whole line:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cat<span class="w"> </span>~/.ssh/id_ed25519.pub
+</pre></div>
+</div>
+</li>
+<li><p>On GitHub, go to <strong>Settings → SSH and GPG keys → New SSH key</strong>. Paste the
+key, give it a title (for example <em>Lab PC</em> or <em>Ubuntu VM</em>) and click
+<strong>Add SSH key</strong>.</p></li>
+<li><p>Test the connection. The first time, answer <code class="docutils literal notranslate"><span class="pre">yes</span></code> to the question about
+the authenticity of <code class="docutils literal notranslate"><span class="pre">github.com</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ssh<span class="w"> </span>-T<span class="w"> </span>git@github.com
+<span class="go">Hi &lt;user&gt;! You've successfully authenticated, but GitHub does not provide shell access.</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">~/.ssh/id_ed25519</span></code> is your <strong>private</strong> key: never copy it, share it or
+commit it. Only the <code class="docutils literal notranslate"><span class="pre">.pub</span></code> file goes to GitHub. Each computer has its
+own key: if you work on the lab PC and on a virtual machine, create a key
+on each one and add both to GitHub.</p>
+</div>
+</section>
+<section id="clone-your-repository">
+<h3><span class="section-number">1.7.5. </span>Clone your repository<a class="headerlink" href="#clone-your-repository" title="Link to this heading"></a></h3>
+<p>Use the <strong>SSH</strong> address of your repository (on GitHub: <strong>Code → SSH</strong>).
+Replace <code class="docutils literal notranslate"><span class="pre">&lt;user&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;repository&gt;</span></code> with your GitHub user and the name
+of your repository:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/Documents/rpi
+$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>git@github.com:&lt;user&gt;/&lt;repository&gt;.git
+$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>&lt;repository&gt;
+$<span class="w"> </span>tree<span class="w"> </span>-L<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--recurse-submodules</span></code> also downloads <a class="reference internal" href="glossary.html#term-Buildroot"><span class="xref std std-term">Buildroot</span></a> into the <code class="docutils literal notranslate"><span class="pre">buildroot/</span></code>
+folder; it takes a few minutes. <code class="docutils literal notranslate"><span class="pre">tree</span> <span class="pre">-L</span> <span class="pre">1</span></code> shows the folders of your
+repository; the <code class="docutils literal notranslate"><span class="pre">README.md</span></code> file explains each one. You will use this
+repository during the whole course.</p>
+</section>
+<section id="prepare-your-lab-log">
+<span id="sec-prepare-lablog"></span><h3><span class="section-number">1.7.6. </span>Prepare your lab log<a class="headerlink" href="#prepare-your-lab-log" title="Link to this heading"></a></h3>
+<p>Your lab log, your report and your slides are written in
+<a class="reference internal" href="glossary.html#term-reStructuredText"><span class="xref std std-term">reStructuredText</span></a> (<code class="docutils literal notranslate"><span class="pre">.rst</span></code> files) and built with <a class="reference internal" href="glossary.html#term-Sphinx"><span class="xref std std-term">Sphinx</span></a>, the
+same tool used for this documentation:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">docs/lablog.rst</span></code>: your <strong>lab log</strong>. Write in it at the end of <strong>every</strong>
+session: what you did, what failed and how you fixed it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docs/report/</span></code>: the chapters of your <strong>report</strong>, for the end of the course.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">slides/</span></code>: your <strong>presentation</strong>, shown in the browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docs/project.py</span></code>: your details (name, group, title and repository).</p></li>
+</ul>
+<ol class="arabic">
+<li><p>Install Sphinx in a Python virtual environment, inside your repository.
+The virtual environment (<code class="docutils literal notranslate"><span class="pre">.venv/</span></code>) is not saved in git:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">.venv/bin/activate</span></code> again in every new terminal before you
+use Sphinx; the prompt starts with <code class="docutils literal notranslate"><span class="pre">(.venv)</span></code> when it is active.</p>
+</li>
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">docs/project.py</span></code> with <code class="docutils literal notranslate"><span class="pre">nano</span></code> and fill in the section
+<em>YOUR DETAILS</em>: your name, e-mail, lab session and the address of your
+repository.</p></li>
+<li><p>Build the HTML version and open it in the browser:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sphinx-build<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs<span class="w"> </span>docs/_build/html
+$<span class="w"> </span>xdg-open<span class="w"> </span>docs/_build/html/index.html
+</pre></div>
+</div>
+<p>The blue <em>Instructions</em> boxes explain what to write in each part; text in
+red is still to be written. The PDFs of the report and the slides are
+built by GitHub Actions for every tag (see the <code class="docutils literal notranslate"><span class="pre">README.md</span></code> of your
+repository).</p>
+<p><a class="reference internal" href="annex-sphinx.html#ch-sphinx-report"><span class="std std-ref">Appendix D. Lab log, report and slides with Sphinx</span></a> explains how to write the lab log, the report and
+the slides, with the reStructuredText you need and how to make figures
+with draw.io.</p>
+</li>
+</ol>
+</section>
+<section id="your-first-commit">
+<h3><span class="section-number">1.7.7. </span>Your first commit<a class="headerlink" href="#your-first-commit" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Open the lab log with <code class="docutils literal notranslate"><span class="pre">nano</span></code> and fill in the entry of Lab 0: what you
+did, what failed and how you fixed it.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>nano<span class="w"> </span>docs/lablog.rst
+</pre></div>
+</div>
+<p>Each session is a block like this one, under the title of its lab:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="gh">2027-02-17</span>
+<span class="gh">~~~~~~~~~~</span>
+
+<span class="nc">:Done:</span> Created my repository from the template and configured git.
+<span class="nc">:Failed:</span> git push asked for a password.
+<span class="nc">:Fix:</span> Created an SSH key and cloned again with the SSH address.
+</pre></div>
+</div>
+<p>Build the HTML again (<code class="docutils literal notranslate"><span class="pre">sphinx-build</span> <span class="pre">-b</span> <span class="pre">html</span> <span class="pre">docs</span> <span class="pre">docs/_build/html</span></code>) and
+check your text in the browser. If Sphinx shows a warning, it gives the
+file and the line with the problem.</p>
+</li>
+<li><p>Look at what git sees:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>status
+$<span class="w"> </span>git<span class="w"> </span>diff
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> lists <code class="docutils literal notranslate"><span class="pre">docs/lablog.rst</span></code> and <code class="docutils literal notranslate"><span class="pre">docs/project.py</span></code> as
+<em>modified</em>, and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> shows your lines with <code class="docutils literal notranslate"><span class="pre">+</span></code>. The HTML you
+built (<code class="docutils literal notranslate"><span class="pre">docs/_build/</span></code>) does not appear: the <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> file keeps it
+out of git.</p>
+</li>
+<li><p>Save the change and upload it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>docs/lablog.rst<span class="w"> </span>docs/project.py
+$<span class="w"> </span>git<span class="w"> </span>status
+$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"lab0: first entry of the lab log"</span>
+$<span class="w"> </span>git<span class="w"> </span>push
+</pre></div>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> after each command and notice how the state of
+<code class="docutils literal notranslate"><span class="pre">docs/lablog.rst</span></code> changes.</p>
+</li>
+<li><p>Open your repository on GitHub, refresh the page and check that the
+commit and your text are there.</p></li>
+<li><p>Make a second change, this time without <code class="docutils literal notranslate"><span class="pre">-m</span></code>: add a line to
+<code class="docutils literal notranslate"><span class="pre">docs/lablog.rst</span></code>, then run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">docs/lablog.rst</span></code> and
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code>. git
+opens <code class="docutils literal notranslate"><span class="pre">nano</span></code> to write the message: write it, save with <strong>Ctrl+O</strong> and
+exit with <strong>Ctrl+X</strong>. Then run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code>.</p></li>
+<li><p>See your history:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>log<span class="w"> </span>--oneline
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="mark-the-end-of-the-lab">
+<h3><span class="section-number">1.7.8. </span>Mark the end of the lab<a class="headerlink" href="#mark-the-end-of-the-lab" title="Link to this heading"></a></h3>
+<p>Every lab ends with a tag on the commit that contains its work. Create the
+tag <code class="docutils literal notranslate"><span class="pre">lab0</span></code> and upload it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>tag<span class="w"> </span>lab0
+$<span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>lab0
+</pre></div>
+</div>
+<p>On GitHub, the tag appears in the branch selector, under <strong>Tags</strong>.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Lab 0 is complete when your instructor can see, in your repository on
+GitHub, your commits with your name and the tag <code class="docutils literal notranslate"><span class="pre">lab0</span></code>.</p>
+</div>
+</section>
+<section id="questions-to-be-reported-to-instructors">
+<h3><span class="section-number">1.7.9. </span>Questions to be reported to instructors<a class="headerlink" href="#questions-to-be-reported-to-instructors" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>What is the difference between the paths <code class="docutils literal notranslate"><span class="pre">/home</span></code>, <code class="docutils literal notranslate"><span class="pre">~</span></code> and <code class="docutils literal notranslate"><span class="pre">..</span></code>?</p></li>
+<li><p>What do the permissions <code class="docutils literal notranslate"><span class="pre">-rwxr-xr--</span></code> mean? Who can execute that file?</p></li>
+<li><p>Why does <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span></code> need <code class="docutils literal notranslate"><span class="pre">sudo</span></code>, and <code class="docutils literal notranslate"><span class="pre">ls</span></code> does not?</p></li>
+<li><p>What is the difference between <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code> and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code>? Where is
+your work after each of them?</p></li>
+<li><p>What does <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> show before <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code>, after <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> and
+after <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code>?</p></li>
+</ol>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Building Embedded Linux for Raspberry PI" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="gettingstartedrpi.html" class="btn btn-neutral float-right" title="2. Getting started with RPI" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Universidad Politécnica de Madrid.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

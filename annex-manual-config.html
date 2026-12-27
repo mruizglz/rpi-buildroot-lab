@@ -1,0 +1,611 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appendix B. Configuring Buildroot manually &mdash; Design of Embedded Systems with RaspberryPI 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Appendix C. Eclipse/CDT" href="eclipse.html" />
+    <link rel="prev" title="Appendix A. Preparing the Ubuntu virtual machine" href="virtualmachine.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Design of Embedded Systems with RaspberryPI
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ubuntu-basics.html">1. Ubuntu, the terminal and git (Lab 0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gettingstartedrpi.html">2. Getting started with RPI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpi-tutorial.html">3. Embedded Linux With RPI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vscode.html">4. Using Visual Studio Code for Raspberry Pi Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iot-application.html">5. IoT application with Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concepts.html">6. Concept diagrams</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Appendices:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="virtualmachine.html">Appendix A. Preparing the Ubuntu virtual machine</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Appendix B. Configuring Buildroot manually</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#downloading-buildroot">Downloading Buildroot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuring-buildroot-for-rpi4">Configuring Buildroot for RPI4</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#target-options">Target Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#toolchain">Toolchain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build-options">Build options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#system-configuration">System Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#linux-kernel">Linux Kernel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#target-packages">Target Packages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#file-system-images">File System Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#boot-loaders">Boot-loaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#host-utilities">Host Utilities</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#compiling-buildroot">Compiling Buildroot</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Appendix C. Eclipse/CDT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex-sphinx.html">Appendix D. Lab log, report and slides with Sphinx</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Appendix E. Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Design of Embedded Systems with RaspberryPI</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Appendix B. Configuring Buildroot manually</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/annex-manual-config.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="appendix-b-configuring-buildroot-manually">
+<span id="annex-manual-config"></span><h1>Appendix B. Configuring Buildroot manually<a class="headerlink" href="#appendix-b-configuring-buildroot-manually" title="Link to this heading"></a></h1>
+<p>This appendix keeps the original way of preparing <a class="reference internal" href="glossary.html#term-Buildroot"><span class="xref std std-term">Buildroot</span></a>: downloading it from
+its web page and filling in the whole configuration by hand, starting from an
+empty configuration. The tables in <a class="reference internal" href="#sec-configure-manual"><span class="std std-ref">Configuring Buildroot for RPI4</span></a> list every
+option of the course configuration with its value and an explanation.</p>
+<section id="downloading-buildroot">
+<h2>Downloading Buildroot<a class="headerlink" href="#downloading-buildroot" title="Link to this heading"></a></h2>
+<p>Open the <strong>Firefox</strong> web browser and download from
+<a class="reference external" href="https://buildroot.org/">https://buildroot.org/</a>, the version identified as <strong>buildroot-2025.02.20</strong>,
+the Long Term Support release used in this course (use the download link, see
+<a class="reference internal" href="#webbuildroot"><span class="std std-numref">Fig. 2</span></a>, and navigate searching for earlier releases if
+necessary, <a class="reference external" href="https://buildroot.org/downloads/">https://buildroot.org/downloads/</a> ). Save the file
+to the <strong>Documents</strong> folder in your account (<a class="reference internal" href="#download"><span class="std std-numref">Fig. 3</span></a>).</p>
+<figure class="align-center" id="webbuildroot">
+<a class="reference internal image-reference" href="_images/buildrootweb.png"><img alt="_images/buildrootweb.png" src="_images/buildrootweb.png" style="width: 10cm; height: 7cm;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 2 </span><span class="caption-text">Buildroot home page.</span><a class="headerlink" href="#webbuildroot" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Buildroot is a tool to generate embedded Linux systems in our PC, and
+then this Linux will be installed in the <a class="reference internal" href="glossary.html#term-target"><span class="xref std std-term">target</span></a>.</p>
+<figure class="align-center" id="download">
+<a class="reference internal image-reference" href="_images/buildrootdownload.png"><img alt="_images/buildrootdownload.png" src="_images/buildrootdownload.png" style="width: 10cm; height: 7cm;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3 </span><span class="caption-text">Example of Downloading Buildroot source code.</span><a class="headerlink" href="#download" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Create a folder “rpi” in “Documents”. Copy the file to the
+“Documents/rpi” folder and decompress the file (<a class="reference internal" href="#docfolder"><span class="std std-numref">Fig. 4</span></a>).</p>
+<figure class="align-center" id="docfolder">
+<a class="reference internal image-reference" href="_images/documentsfolder.png"><img alt="_images/documentsfolder.png" src="_images/documentsfolder.png" style="width: 6.69375in; height: 1.5in;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4 </span><span class="caption-text">Buildroot folder (the folder name depends on the version downloaded).</span><a class="headerlink" href="#docfolder" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Open a terminal in the “Documents/rpi” folder: right-click in the window
+and execute “Open in Terminal”, or use the Terminal application
+(<a class="reference internal" href="rpi-tutorial.html#terminal"><span class="std std-numref">Fig. 3.3</span></a>).</p>
+<p>In some seconds, a command window is displayed. Then, execute these
+commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>mkdir<span class="w"> </span>build
+$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+$<span class="w"> </span>make<span class="w"> </span><span class="nv">O</span><span class="o">=</span><span class="nv">$PWD</span><span class="w"> </span>-C<span class="w"> </span>~/Documents/rpi/buildroot-2025.02.20/<span class="w"> </span>menuconfig
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The <strong>build</strong> folder will contain all the compilation of the embedded Linux generated. Remember to change to this folder before doing any operation with buildroot</p>
+</div>
+<p>In some seconds, you will see a window similar to <a class="reference internal" href="rpi-tutorial.html#buildrootsetup"><span class="std std-numref">Fig. 3.4</span></a>.</p>
+</section>
+<section id="configuring-buildroot-for-rpi4">
+<span id="sec-configure-manual"></span><h2>Configuring Buildroot for RPI4<a class="headerlink" href="#configuring-buildroot-for-rpi4" title="Link to this heading"></a></h2>
+<p>Once the <strong>Buildroot</strong> configuration is started, it is necessary to
+configure the different items. You need to navigate the different menus
+and select the installation elements. Table I contains the specific
+configuration of <strong>Buildroot</strong> for installing it in the Raspberry Pi.
+Depending on the downloaded version, the organization and the items
+displayed can differ. If an item of buildroot configuration does not
+appear in the Table I leaves it with its default value.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The Buildroot configuration is an iterative process. In order to set up your embedded Linux system, you  will need to execute the configuration several times.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The tables have three columns. Check that you understand all the content shown.</p>
+</div>
+<section id="target-options">
+<h3>Target Options<a class="headerlink" href="#target-options" title="Link to this heading"></a></h3>
+<p>This is the  selection of the processor to use (<a class="reference internal" href="#id1"><span class="std std-numref">Table 1</span></a>).</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 1 </span><span class="caption-text">Target Options</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<tbody>
+<tr class="row-odd"><td><p>Target Architecture</p></td>
+<td><p>AArch64 (little endian)</p></td>
+<td><p><a class="reference internal" href="glossary.html#term-ARM"><span class="xref std std-term">ARM</span></a> 64 bits</p></td>
+</tr>
+<tr class="row-even"><td><p>Target Architecture Variants.</p></td>
+<td><p>Cortex-A72</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Floating Point Strategy</p></td>
+<td><p>VFPv4</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>MMU  Page Size</p></td>
+<td><p>4KB</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Target Binary Format</p></td>
+<td><p><a class="reference internal" href="glossary.html#term-ELF"><span class="xref std std-term">ELF</span></a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="toolchain">
+<h3>Toolchain<a class="headerlink" href="#toolchain" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="glossary.html#term-cross-compiler"><span class="xref std std-term">Cross Compiler</span></a>, linker, and libraries to be  built to compile our embedded application. Select the options shown in the following table (<a class="reference internal" href="#id2"><span class="std std-numref">Table 2</span></a>).</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 2 </span><span class="caption-text">Toolchain</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>Toolchain type</p></td>
+<td><p>Buildroot <a class="reference internal" href="glossary.html#term-toolchain"><span class="xref std std-term">toolchain</span></a></p></td>
+<td><p>The Embedded Linux System will be compiled with tools integrated  into Buildroot</p></td>
+</tr>
+<tr class="row-even"><td><p>Custom toolchain vendor name.</p></td>
+<td><p>buildroot</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>C library</p></td>
+<td><p>glibc</p></td>
+<td><p>Library    containing the typical C  libraries used in  Linux    environments   (stdlib, stdio,   etc)</p></td>
+</tr>
+<tr class="row-even"><td><p>Kernel Headers</p></td>
+<td><p>Same as <a class="reference internal" href="glossary.html#term-kernel"><span class="xref std std-term">kernel</span></a> being built</p></td>
+<td><p>Include files for kernel</p></td>
+</tr>
+<tr class="row-odd"><td><p>Kernel Header Options</p></td>
+<td><p>6.6.x kernel headers</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Binutils Version</p></td>
+<td><p>2.43.1</p></td>
+<td><p>Binutils contains  tools to manage    the binary files obtained in the   compilation of   the different     applications</p></td>
+</tr>
+<tr class="row-odd"><td><p>GCC  compiler Version</p></td>
+<td><p>gcc 13.x</p></td>
+<td><p><a class="reference internal" href="glossary.html#term-GCC"><span class="xref std std-term">GCC</span></a> tools version to be installed</p></td>
+</tr>
+<tr class="row-even"><td><p>Enable C++ support</p></td>
+<td><p>Yes.</p></td>
+<td><p>Including support for C++ programming, compiling, and    linking.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Build cross gdb for the host</p></td>
+<td><p>Yes.</p></td>
+<td><p>Includes the  support for <a class="reference internal" href="glossary.html#term-GDB"><span class="xref std std-term">GDB</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Add Python support</p></td>
+<td><p>Yes</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>GDB debugger version</p></td>
+<td><p>gdb 15.x</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="build-options">
+<h3>Build options<a class="headerlink" href="#build-options" title="Link to this heading"></a></h3>
+<p>How Buildroot will build the code. Leave the default values.</p>
+</section>
+<section id="system-configuration">
+<h3>System Configuration<a class="headerlink" href="#system-configuration" title="Link to this heading"></a></h3>
+<p>Here you can define the basic configuration of the embedded Linux to generate and specific scripts to add additional functionality ( <a class="reference internal" href="#sysconf"><span class="std std-numref">Table 3</span></a>).</p>
+<table class="docutils align-default" id="sysconf">
+<caption><span class="caption-number">Table 3 </span><span class="caption-text">System-configuration</span><a class="headerlink" href="#sysconf" title="Link to this table"></a></caption>
+<tbody>
+<tr class="row-odd"><td><p>Root FS skeleton</p></td>
+<td><p>Default target skeleton.</p></td>
+<td><p>Linux folder filesystem organization for skeleton the embedded system</p></td>
+</tr>
+<tr class="row-even"><td><p>System hostname</p></td>
+<td><p><strong>buildroot</strong></p></td>
+<td><p>Name of the embedded system</p></td>
+</tr>
+<tr class="row-odd"><td><p>System Banner</p></td>
+<td><p><strong>Linux RPI 4</strong></p></td>
+<td><p>Banner.</p></td>
+</tr>
+<tr class="row-even"><td><p>Passwords encoding</p></td>
+<td><p>sha 256</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Init System</p></td>
+<td><p>Busybox</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>/dev management</p></td>
+<td><p>Dynamic using devtmpfs + mdev</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Path to permissions for table</p></td>
+<td><p><strong>system/device_table.txt</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Enable root login with password</p></td>
+<td><p>yes</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Root password</p></td>
+<td><p>rpi</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Busybox’ default shell</p></td>
+<td><p>/bin/sh</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Run a getty after boot</p></td>
+<td><p>tty PORT: <strong>console</strong>. Baudrate: keep kernel default. TERM environment variable: vt100</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>remount root filesystem read write during boot</p></td>
+<td><p>Yes</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Network interface to configure through DHCP</p></td>
+<td><p>eth0</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Set the system’s default PATH</p></td>
+<td><p>/bin:/sbin:/usr/bin:/usr/sbin</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Purge unwanted locales</p></td>
+<td><p>yes</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Leave the default values for all others</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Custom scripts to run path <strong>before</strong> creating filesystem images</p></td>
+<td><p><strong>your path</strong>/buildroot-2025.02.20/board/raspberrypi4-64/post-build.sh</p></td>
+<td><p>your path -&gt; “/home/….” os where you have decompressed buildroot</p></td>
+</tr>
+<tr class="row-even"><td><p>Custom scripts to run inside the fakeroot environment</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Custom scripts to run <strong>after</strong> creating filesystem images</p></td>
+<td><p><strong>your path</strong>/buildroot-2025.02.20/board/raspberrypi4-64/post-image.sh</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="linux-kernel">
+<h3>Linux Kernel<a class="headerlink" href="#linux-kernel" title="Link to this heading"></a></h3>
+<p>This is the configuration of the Linux kernel. The specific location and version is specified among other parameters (<a class="reference internal" href="#kernel"><span class="std std-numref">Table 4</span></a>). See third column for details of git repo to use.</p>
+<table class="docutils align-default" id="kernel">
+<caption><span class="caption-number">Table 4 </span><span class="caption-text">kernel-configuration</span><a class="headerlink" href="#kernel" title="Link to this table"></a></caption>
+<tbody>
+<tr class="row-odd"><td><p>Kernel Version</p></td>
+<td><p>Custom tarball.</p></td>
+<td><p>$(call github,raspberrypi,linux,576cc10e1ed50a9eacffc7a05c796051d7343ea4)/linux-576cc10e1ed50a9eacffc7a05c796051d7343ea4.tar.gz</p></td>
+</tr>
+<tr class="row-even"><td><p>Kernel configuration</p></td>
+<td><p>Using and intree <a class="reference internal" href="glossary.html#term-defconfig"><span class="xref std std-term">defconfig</span></a> file</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Defconfigname</p></td>
+<td><p>bcm2711</p></td>
+<td><p>This file contains the specific configuration of the kernel for the RPI</p></td>
+</tr>
+<tr class="row-even"><td><p>Kernel binary format</p></td>
+<td><p>Image</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Kernel  compression format</p></td>
+<td><p>gzip compression</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Build a Device Tree Blob (DTB)</p></td>
+<td><p>Yes</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Intree Device Tree Source file name</p></td>
+<td><p>broadcom/bcm2711-rpi-4-b broadcom/bcm2711-rpi-400 broadcom/bcm2711-rpi-cm4 broadcom/bcm2711-rpi-cm4s</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Need host OpenSSL</p></td>
+<td><p>Yes</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Linux kernel Extensions</p></td>
+<td><p>Nothing</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Linux Kernel Tools</p></td>
+<td><p>Nothing</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="target-packages">
+<h3>Target Packages<a class="headerlink" href="#target-packages" title="Link to this heading"></a></h3>
+<p>Target <a class="reference internal" href="glossary.html#term-package"><span class="xref std std-term">packages</span></a> option allows to select the software elements that will be installed in the filesystem of the embedded Linux. Additionally, this option installs the busybox package that contains the basic Linux commands (<a class="reference internal" href="#busybox"><span class="std std-numref">Table 5</span></a>). Buildroot creates the filesystem hierarchy following the Linux standard organization.</p>
+<table class="docutils align-default" id="busybox">
+<caption><span class="caption-number">Table 5 </span><span class="caption-text">Busybox and target packages</span><a class="headerlink" href="#busybox" title="Link to this table"></a></caption>
+<tbody>
+<tr class="row-odd"><td><p>Busybox</p></td>
+<td><p>yes</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Busybox configuration file to use</p></td>
+<td><p>package/busybox/busybox.config</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Show packages that are also provided by busybox</p></td>
+<td><p>Yes</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Audio and video applications</p></td>
+<td><p>Default values</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Compresssors and decompressors</p></td>
+<td><p>xz-utils</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Debugging, profiling and benchmark</p></td>
+<td><p><strong>gdb, gdbserver, full debugger</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Developments tools</p></td>
+<td><p>Default values</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Filesystem  and flash utilities</p></td>
+<td><p>Default values</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Games</p></td>
+<td><p>Default values</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Graphic libraries and applications (graphic/text)</p></td>
+<td><p>Default values</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Hardware handling</p></td>
+<td><p><strong>Firmware&gt;rpifirmware</strong> <strong>rpi4 (default)</strong></p></td>
+<td><p>Path to a file stores as boot/config.txt: <strong>your path</strong>/board/raspberrypi4-64/config_4_64bit.txt</p></td>
+</tr>
+<tr class="row-even"><td><p>Hardware handling</p></td>
+<td><p><strong>Firmware&gt;rpifirmware</strong></p></td>
+<td><p>Path to a file stored as boot/cmdline.txt: <strong>your path</strong>/board/raspberrypi4-64/cmdline.txt</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hardware handling</p></td>
+<td><p><strong>Firmware&gt;rpifirmware</strong></p></td>
+<td><p><strong>install DTB  overlays</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Interpreters language and  scripting Libraries</p></td>
+<td><p>Python3</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Miscellaneous</p></td>
+<td><p>Default Values</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Libraries</p></td>
+<td><p>Default Values</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Networking applications</p></td>
+<td><p><strong>ifupdown scripts</strong>, <strong>openssh</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Package Managers</p></td>
+<td><p>Default values</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Real Time, Shell and  utilities</p></td>
+<td><p>Default Values</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>System Tools</p></td>
+<td><p>kmod, kmod utilities</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Text Editor and Viewers</p></td>
+<td><p>Default Values</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="file-system-images">
+<h3>File System Images<a class="headerlink" href="#file-system-images" title="Link to this heading"></a></h3>
+<p>This option selects the format of the <a class="reference internal" href="glossary.html#term-root-filesystem"><span class="xref std std-term">root filesystem</span></a> and the size (<a class="reference internal" href="#filesystemimage"><span class="std std-numref">Table 6</span></a>).</p>
+<table class="docutils align-default" id="filesystemimage">
+<caption><span class="caption-number">Table 6 </span><span class="caption-text">Filesystem images</span><a class="headerlink" href="#filesystemimage" title="Link to this table"></a></caption>
+<tbody>
+<tr class="row-odd"><td><p>ext2/3/4 root filesystem</p></td>
+<td><p>ext4</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>filesystem label</p></td>
+<td><p>rootfs</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>exact size</p></td>
+<td><p><strong>400M</strong> Leave the other default values</p></td>
+<td><p>Update this value with your specific needs</p></td>
+</tr>
+<tr class="row-even"><td><p>Compression method</p></td>
+<td><p>No compression</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="boot-loaders">
+<h3>Boot-loaders<a class="headerlink" href="#boot-loaders" title="Link to this heading"></a></h3>
+<p>The Raspberry PI does not need an specific bootloader because it is incorporated in the <a class="reference internal" href="glossary.html#term-firmware"><span class="xref std std-term">firmware</span></a> provided by Broadcom.</p>
+</section>
+<section id="host-utilities">
+<h3>Host Utilities<a class="headerlink" href="#host-utilities" title="Link to this heading"></a></h3>
+<p>Additional tools needed for ubuntu to create all the embedded images (<a class="reference internal" href="#hostutils"><span class="std std-numref">Table 7</span></a>).</p>
+<table class="docutils align-default" id="hostutils">
+<caption><span class="caption-number">Table 7 </span><span class="caption-text">Host utilities</span><a class="headerlink" href="#hostutils" title="Link to this table"></a></caption>
+<tbody>
+<tr class="row-odd"><td><p>host environment setup</p></td>
+<td><p>Yes</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>host genimage</p></td>
+<td><p>Yes</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>host dosfstools</p></td>
+<td><p>Yes</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>host kmod</p></td>
+<td><p>Yes, support <strong>xz-compressed modules</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>host mtools</p></td>
+<td><p>Yes</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Once you have configured all the menus, you need to exit, saving the
+values (File-&gt;Quit).</p>
+</section>
+</section>
+<section id="compiling-buildroot">
+<h2>Compiling Buildroot<a class="headerlink" href="#compiling-buildroot" title="Link to this heading"></a></h2>
+<p>In the <strong>build</strong> folder, execute:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>make<span class="w"> </span><span class="nv">O</span><span class="o">=</span><span class="nv">$PWD</span><span class="w"> </span>-C<span class="w"> </span>~/Documents/rpi/buildroot-2025.02.20/
+</pre></div>
+</div>
+<p>The results are in the folder “build/images”. If the build fails, these
+commands can help:</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 8 </span><span class="caption-text">Actions when the manual build fails</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<tbody>
+<tr class="row-odd"><td><p>make O=$PWD -C ~/Documents/rpi/buildroot-2025.02.20/ clean</p></td>
+<td><p>Build again buildroot</p></td>
+</tr>
+<tr class="row-even"><td><p>make O=$PWD -C ~/Documents/rpi/buildroot-2025.02.20/ distclean</p></td>
+<td><p>configure and build again buildroot</p></td>
+</tr>
+</tbody>
+</table>
+<p>With this method, the rest of the tutorial applies with these changes: run
+the commands in the <strong>build</strong> folder instead of <code class="docutils literal notranslate"><span class="pre">output</span></code>, and add files to
+the root filesystem by copying them to <code class="docutils literal notranslate"><span class="pre">${TARGET_DIR}</span></code> in
+<code class="docutils literal notranslate"><span class="pre">&lt;buildroot-folder&gt;/board/raspberrypi4-64/post-build.sh</span></code>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="virtualmachine.html" class="btn btn-neutral float-left" title="Appendix A. Preparing the Ubuntu virtual machine" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="eclipse.html" class="btn btn-neutral float-right" title="Appendix C. Eclipse/CDT" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Universidad Politécnica de Madrid.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
