@@ -3,14 +3,7 @@
 
 
 
-|image1|\ Embedded Linux Systems: Using Buildroot for building Embedded
-Linux Systems on Raspberry Pi 4 Model B by Mariano Ruiz is licensed
-under a `Creative Commons Attribution-ShareAlike 4.0 International
-License <http://creativecommons.org/licenses/by-sa/4.0/>`__.
 
-.. |image1| image:: rpi/media/image2.png
-   :width: 0.91667in
-   :height: 0.32292in
 
 
 .. _ch-buildroot:
